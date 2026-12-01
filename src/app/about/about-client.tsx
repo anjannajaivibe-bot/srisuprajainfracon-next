@@ -1,7 +1,6 @@
 "use client";
 
 import SmartImage from "@/components/shared/SmartImage";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRef } from "react";
 import {
@@ -12,7 +11,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Drama,
-  HandHeart,
   HeartPulse,
   MapPinned,
   ShieldCheck,
@@ -21,6 +19,7 @@ import {
 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.webp";
 import ownerPhoto from "@/assets/tudi-praveen.webp";
+import { projects } from "@/data/projects";
 
 const awards = Array.from({ length: 10 }, (_, index) => ({
   image:
@@ -97,7 +96,7 @@ const currentProjects = [
   {
     name: "Supraja IRIS",
     location: "Kamkole",
-    detail: "350-acre resort-style plotted development",
+    detail: "Approx. 350 acres and approx. 4,000 units in the resort-style master plan",
     href: "/projects/supraja-iris-resort-plots",
   },
   {
@@ -145,186 +144,177 @@ const milestones = [
 
 export default function AboutClient() {
   const awardsScrollRef = useRef<HTMLDivElement>(null);
-
   const scrollAwards = (direction: "left" | "right") => {
-    if (!awardsScrollRef.current) return;
-
-    awardsScrollRef.current.scrollBy({
-      left: direction === "left" ? -420 : 420,
+    awardsScrollRef.current?.scrollBy({
+      left: direction === "left" ? -380 : 380,
       behavior: "smooth",
     });
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F1]">
-      <section className="relative overflow-hidden pb-24 pt-32 lg:pb-28">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroBg.src})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#071531]/95 via-[#071531]/88 to-[#071531]/62" />
-
-        <div className="container-max relative px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid items-center gap-12 lg:grid-cols-[1fr_360px]">
-              <div>
-                <motion.p
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 text-xs font-bold uppercase tracking-[0.35em] text-[#E8D7A5]"
-                >
-                  About Sri Supraja Infracon
-                </motion.p>
-
-                <motion.h1
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="max-w-5xl font-display text-[42px] font-bold leading-[1.08] text-white md:text-[56px] lg:text-[68px]"
-                >
-                  Sri Supraja Infracon
-                  <br />
-                  <span className="text-[#C9A227]">Real Estate Development Since 2003</span>
-                </motion.h1>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-8 max-w-3xl text-lg leading-relaxed text-slate-200"
-                >
-                  Sri Supraja Infracon is the real estate development wing of Supraja Group,
-                  with experience across plotted developments, apartments and villas in and
-                  around Hyderabad. Current projects include approved open plot developments
-                  at Kamkole, Mominpet and Indrakaran.
-                </motion.p>
-
-                <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {companyFacts.map(([num, label]) => (
-                    <div
-                      key={label}
-                      className="rounded-2xl border border-white/15 bg-[#071531]/45 p-4 backdrop-blur"
-                    >
-                      <div className="text-2xl font-bold text-[#E8C85A] sm:text-3xl">
-                        {num}
-                      </div>
-                      <div className="mt-1 text-sm text-slate-200">{label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="hidden lg:block">
-                <div className="rounded-[30px] border border-[#C9A227]/35 bg-[#071531]/55 p-8 backdrop-blur-xl">
-                  <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#E8D7A5]">
-                    Current Portfolio
-                  </p>
-                  <div className="mt-6 space-y-5">
-                    {currentProjects.map((project) => (
-                      <Link
-                        key={project.name}
-                        href={project.href}
-                        className="block border-b border-white/10 pb-5 last:border-0 last:pb-0"
-                      >
-                        <p className="font-display text-xl font-bold text-white transition hover:text-[#E8C85A]">
-                          {project.name}
-                        </p>
-                        <p className="mt-1 text-sm text-slate-300">
-                          {project.location} · {project.detail}
-                        </p>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
+    <div className="min-h-screen overflow-hidden bg-[#FAF9F6] text-[#10233A]">
+      {/* Editorial cover: company identity and authentic architectural imagery */}
+      <section className="relative pt-20" aria-labelledby="about-heading">
+        <div className="grid lg:min-h-[710px] lg:grid-cols-[52%_48%]">
+          <div className="relative flex flex-col justify-center bg-[#FAF9F6] px-6 py-16 sm:px-10 lg:px-12 lg:py-24 xl:px-[max(3.5rem,calc((100vw-1440px)/2))]">
+            <div className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#95723A]">
+              <span className="h-px w-10 bg-[#B99A5A]" aria-hidden="true" />
+              About Sri Supraja Infracon
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 py-24">
-        <div className="container-max">
-          <div className="grid gap-12 lg:grid-cols-[380px_1fr] lg:items-start">
-            <div>
-              <SmartImage
-                src={ownerPhoto}
-                alt="Tudi Praveen Chairman and Managing Director of Sri Supraja Infracon"
-                className="h-[500px] w-full rounded-[16px] lg:h-[620px]"
-                imageClassName="object-cover object-top"
-              />
-            </div>
-
-            <div className="max-w-4xl">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#8A6500]">
-                FROM THE CHAIRMAN
-              </p>
-              <h2 className="font-display text-3xl font-bold leading-tight text-[#111827] sm:text-4xl">
-                Clear Project Information and Responsible Development
-              </h2>
-
-              <div className="mt-7 space-y-5 text-[17px] leading-8 text-[#4B5563]">
-                <p>
-                  Our approach to real estate is straightforward: choose locations carefully,
-                  plan the development properly and give buyers the information they need to
-                  evaluate a project for themselves.
-                </p>
-                <p>
-                  Over the years, Sri Supraja Infracon has worked across residential projects,
-                  plotted layouts and villas in Telangana. Today, our current portfolio includes
-                  Supraja IRIS, Bridge County, Sindhu Sarovar and Subhash Meadows.
-                </p>
-                <p>
-                  We continue to focus on project documentation, infrastructure planning,
-                  on-site progress and direct communication with customers. Buyers are encouraged
-                  to visit the site, review the applicable approvals and understand the project
-                  before making a decision.
-                </p>
-
-                <div className="pt-3">
-                  <p className="font-display text-xl font-semibold text-[#111827]">
-                    Tudi Praveen
-                  </p>
-                  <p className="mt-1 text-[15px] font-medium text-[#6B7280]">
-                    Chairman &amp; Managing Director
-                  </p>
-                  <p className="text-[15px] text-[#6B7280]">Sri Supraja Infracon</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#F8F6F1] px-6 py-24">
-        <div className="container-max">
-          <div className="mx-auto mb-14 max-w-4xl text-center">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#8A6500]">
-              HOW WE WORK WITH BUYERS
+            <h1 id="about-heading" className="max-w-[750px] font-display text-[clamp(3.3rem,5vw,6.3rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-[#10233A]">
+              Sri Supraja Infracon
+              <span className="mt-5 block font-display text-[0.45em] font-normal italic leading-[1.18] tracking-[-0.02em] text-[#9A773B]">
+                Real Estate Development Since 2003
+              </span>
+            </h1>
+            <p className="mt-8 max-w-xl text-base leading-[1.85] text-[#53606B] sm:text-lg">
+              Sri Supraja Infracon is the real estate development wing of Supraja Group,
+              with experience across plotted developments, apartments and villas in and
+              around Hyderabad. Current projects include approved open plot developments
+              at Kamkole, Mominpet and Indrakaran.
             </p>
-            <h2 className="font-display text-4xl font-bold leading-tight text-[#111827] md:text-5xl">
-              What Buyers Can Review Before Choosing a Project
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="#our-story" className="inline-flex min-h-12 items-center bg-[#10233A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#9A773B]">
+                Explore Our Story <span aria-hidden="true" className="ml-3">↗</span>
+              </Link>
+              <Link href="/projects" className="inline-flex min-h-12 items-center border border-[#C1AC81] px-6 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE8DB]">
+                Our Projects
+              </Link>
+            </div>
+            <p className="mt-12 text-xs uppercase tracking-[0.15em] text-[#8A8F91]">Sri Supraja Infracon / Company Profile</p>
+          </div>
+          <div className="relative isolate min-h-[350px] bg-[#071525] sm:min-h-[480px] lg:min-h-full">
+            <SmartImage
+              src={heroBg}
+              alt="Sri Supraja Infracon real estate development near Hyderabad"
+              priority
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              wrapperClassName="absolute inset-0 h-full w-full"
+              imageClassName="object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071525]/40 via-transparent to-transparent" aria-hidden="true" />
+            <div className="absolute bottom-7 left-7 border-l-2 border-[#C8AA67] bg-[#071525]/75 px-5 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-[#F5E7C8] backdrop-blur-sm">
+              Hyderabad &amp; Telangana
+            </div>
+          </div>
+        </div>
+        <div className="border-y border-[#DBD2C2] bg-white px-5 sm:px-8">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+            {companyFacts.map(([number, label]) => (
+              <div key={label} className="min-h-[110px] border-b border-r border-[#E9E2D8] px-5 py-6 last:border-r-0 lg:border-b-0 lg:px-8">
+                <p className="font-display text-2xl font-semibold text-[#10233A] sm:text-3xl">{number}</p>
+                <p className="mt-2 text-xs leading-5 text-[#66707A]">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our story and documented milestones: preserve all original timeline text */}
+      <section id="our-story" className="scroll-mt-24 bg-[#F7F6F2] px-6 py-20 sm:px-10 lg:py-32" aria-labelledby="story-heading">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">01 / Our Story</p>
+            <h2 id="story-heading" className="mt-6 font-display text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
+              From Established Business to Current Projects
             </h2>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-[#4B5563]">
-              Our project pages are designed to help buyers compare facts such as approvals,
-              location, plot options, current development and site-visit information.
+            <p className="mt-6 text-base leading-8 text-[#53606B]">
+              A concise view of the company&apos;s development history and the projects currently
+              represented on this website.
             </p>
           </div>
+          <div className="border-t border-[#C8BCA8]">
+            {milestones.map((item, index) => (
+              <article key={`${item.year}-${item.title}`} className="grid gap-4 border-b border-[#DCD5CA] py-8 sm:grid-cols-[135px_1fr] sm:gap-7">
+                <p className="font-display text-lg font-semibold text-[#97743B]">{item.year}</p>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#8D9295]">Chapter {String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-[#10233A] md:text-3xl">{item.title}</h3>
+                  <p className="mt-4 text-base leading-7 text-[#53606B]">{item.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {buyerFocus.map((item) => {
-              const Icon = item.icon;
+      {/* Leadership: unchanged portrait and unchanged existing statement */}
+      <section className="bg-white px-6 py-20 sm:px-10 lg:py-32" aria-labelledby="chairman-heading">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-24">
+          <div className="relative">
+            <div className="absolute -bottom-5 -left-5 hidden h-[55%] w-[70%] border border-[#CEBA8F] lg:block" aria-hidden="true" />
+            <SmartImage
+              src={ownerPhoto}
+              alt="Tudi Praveen Chairman and Managing Director of Sri Supraja Infracon"
+              className="relative h-[460px] w-full lg:h-[650px]"
+              imageClassName="object-cover object-top"
+            />
+            <p className="mt-5 border-l-2 border-[#B8995D] pl-4 text-xs uppercase tracking-[0.17em] text-[#7A7871]">Leadership / Sri Supraja Infracon</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">02 / From the Chairman</p>
+            <h2 id="chairman-heading" className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.13] tracking-tight md:text-5xl">
+              Clear Project Information and Responsible Development
+            </h2>
+            <div className="mt-8 space-y-6 border-t border-[#DFD8CC] pt-8 text-base leading-[1.9] text-[#53606B]">
+              <p>
+                Our approach to real estate is straightforward: choose locations carefully,
+                plan the development properly and give buyers the information they need to
+                evaluate a project for themselves.
+              </p>
+              <p>
+                Over the years, Sri Supraja Infracon has worked across residential projects,
+                plotted layouts and villas in Telangana. Today, our current portfolio includes
+                Supraja IRIS, Bridge County, Sindhu Sarovar and Subhash Meadows.
+              </p>
+              <p>
+                We continue to focus on project documentation, infrastructure planning,
+                on-site progress and direct communication with customers. Buyers are encouraged
+                to visit the site, review the applicable approvals and understand the project
+                before making a decision.
+              </p>
+            </div>
+            <div className="mt-9 border-l-[3px] border-[#AD8C50] pl-5">
+              <p className="font-display text-2xl font-semibold text-[#10233A]">Tudi Praveen</p>
+              <p className="mt-1 text-sm text-[#53606B]">Chairman &amp; Managing Director</p>
+              <p className="text-sm text-[#53606B]">Sri Supraja Infracon</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio with real existing project imagery and unchanged project destinations */}
+      <section className="bg-[#F7F6F2] px-6 py-20 sm:px-10 lg:py-32" aria-labelledby="portfolio-heading">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-end gap-6 border-b border-[#D4C7B2] pb-9 lg:grid-cols-[1fr_0.65fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">03 / Our Portfolio</p>
+              <h2 id="portfolio-heading" className="mt-5 max-w-2xl font-display text-4xl font-semibold leading-[1.1] tracking-tight md:text-6xl">
+                Developments That Tell Our Story
+              </h2>
+            </div>
+            <p className="max-w-md text-base leading-8 text-[#53606B] lg:justify-self-end">
+              Current plotted developments across Kamkole, Mominpet and Indrakaran. Explore each project&apos;s location, documentation and current development.
+            </p>
+          </div>
+          <div className="mt-12 space-y-12 lg:space-y-20">
+            {currentProjects.map((item, index) => {
+              const project = projects.find((entry) => entry.link === item.href);
               return (
-                <article
-                  key={item.title}
-                  className="rounded-[24px] border border-[#E6DDC5] bg-white p-7 shadow-[0_12px_35px_rgba(11,22,51,0.06)]"
-                >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#E8D7A5] bg-[#FFF9E8]">
-                    <Icon className="h-7 w-7 text-[#8A6500]" />
+                <article key={item.href} className={`grid items-center gap-7 lg:grid-cols-2 lg:gap-0 ${index % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+                  <Link href={item.href} aria-label={`Explore ${item.name}`} className="group relative block min-h-[280px] overflow-hidden bg-[#10233A] sm:min-h-[410px] lg:min-h-[490px]">
+                    {project && <SmartImage src={project.image} alt={project.imageAlt} sizes="(max-width: 1024px) 100vw, 50vw" wrapperClassName="absolute inset-0 h-full w-full" imageClassName="object-cover transition duration-700 group-hover:scale-[1.04]" />}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071525]/35 to-transparent" aria-hidden="true" />
+                    <span className="absolute bottom-5 left-6 text-xs font-semibold uppercase tracking-[0.18em] text-white">Project {String(index + 1).padStart(2, "0")}</span>
+                  </Link>
+                  <div className={`relative bg-white px-7 py-10 sm:px-10 lg:py-14 xl:px-14 ${index % 2 ? "lg:mr-[-35px] lg:border-r-[5px]" : "lg:ml-[-35px] lg:border-l-[5px]"} z-10 border-[#C1A166] shadow-[0_14px_50px_rgba(10,25,40,0.06)]`}>
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#98763C]">{item.location}</p>
+                    <h3 className="mt-5 font-display text-3xl font-semibold leading-tight text-[#10233A] sm:text-4xl">{item.name}</h3>
+                    <p className="mt-5 max-w-md text-base leading-8 text-[#53606B]">{item.detail}</p>
+                    <Link href={item.href} className="mt-8 inline-flex items-center border-b border-[#9C783D] pb-1 text-sm font-semibold text-[#10233A] transition hover:text-[#9C783D]">
+                      View project details <span className="ml-3" aria-hidden="true">↗</span>
+                    </Link>
                   </div>
-                  <h3 className="mt-6 font-display text-xl font-bold text-[#111827]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-7 text-[#4B5563]">
-                    {item.desc}
-                  </p>
                 </article>
               );
             })}
@@ -332,192 +322,114 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24">
-        <div className="container-max">
-          <div className="mx-auto mb-14 max-w-4xl text-center">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#2E7D32]">
-              COMMUNITY INITIATIVES
-            </p>
-            <h2 className="font-display text-4xl font-bold leading-tight text-[#111827] md:text-5xl">
-              Areas of Community Support
-            </h2>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-[#4B5563]">
-              Alongside real estate development, the group participates in community-focused
-              activities across education, health, skills, local infrastructure and culture.
-            </p>
-          </div>
-
-          <div className="grid gap-7 lg:grid-cols-[0.9fr_2fr]">
-            <div className="rounded-[28px] border border-[#0F5132]/30 bg-[#0F5132] p-8 text-white shadow-[0_20px_60px_rgba(15,81,50,0.20)] md:p-10">
-              <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-white/10">
-                <HandHeart className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="font-display text-3xl font-bold leading-tight">
-                Community Participation
-              </h3>
-              <p className="mt-6 text-[17px] leading-8 text-white/90">
-                These activities sit alongside the company&apos;s real estate work and reflect
-                its involvement with the communities around its operations.
+      {/* Buyer journey: typography-led numbered editorial columns */}
+      <section className="bg-white px-6 py-20 sm:px-10 lg:py-32" aria-labelledby="buyer-heading">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">04 / How We Work With Buyers</p>
+              <h2 id="buyer-heading" className="mt-5 font-display text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">
+                What Buyers Can Review Before Choosing a Project
+              </h2>
+              <p className="mt-6 text-base leading-8 text-[#53606B]">
+                Our project pages are designed to help buyers compare facts such as approvals,
+                location, plot options, current development and site-visit information.
               </p>
             </div>
-
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {socialWelfare.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <article
-                    key={item.title}
-                    className="rounded-[24px] border border-[#D6E7D8] bg-white p-6"
-                  >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C8DFC9] bg-[#F4FBF5]">
-                      <Icon className="h-7 w-7 text-[#2E7D32]" />
-                    </div>
-                    <h3 className="mt-5 font-display text-xl font-bold text-[#111827]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-[15px] leading-7 text-[#4B5563]">
-                      {item.desc}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#F8F6F1] px-6 py-24">
-        <div className="container-max">
-          <div className="mx-auto mb-14 max-w-4xl text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.3em] text-[#8A6500]">
-              COMPANY MILESTONES
-            </p>
-            <h2 className="font-display text-3xl font-bold leading-tight text-[#111827] sm:text-4xl lg:text-5xl">
-              From Established Business to Current Projects
-            </h2>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-[#4B5563]">
-              A concise view of the company&apos;s development history and the projects currently
-              represented on this website.
-            </p>
-          </div>
-
-          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-            {milestones.map((item) => (
-              <article
-                key={`${item.year}-${item.title}`}
-                className="rounded-[24px] border border-[#E6DDC5] bg-white p-7 shadow-[0_10px_30px_rgba(11,22,51,0.05)]"
-              >
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#8A6500]">
-                  {item.year}
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-bold text-[#111827]">
-                  {item.title}
-                </h3>
-                <p className="mt-4 leading-7 text-[#4B5563]">{item.desc}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {currentProjects.map((project) => (
-              <Link
-                key={project.name}
-                href={project.href}
-                className="rounded-[22px] border border-[#E6DDC5] bg-white p-6 transition hover:border-[#C9A227] hover:shadow-lg"
-              >
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8A6500]">
-                  {project.location}
-                </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-[#111827]">
-                  {project.name}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-[#4B5563]">
-                  {project.detail}
-                </p>
-                <span className="mt-5 inline-flex text-sm font-bold text-blue-700 underline">
-                  View project details
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 py-24">
-        <div className="container-max">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-[#8A6500]">
-              Awards &amp; Recognition
-            </p>
-            <h2 className="font-display text-3xl font-bold text-[#111827] sm:text-4xl">
-              Awards Received Over the Years
-            </h2>
-            <p className="mx-auto mt-4 max-w-3xl text-[#4B5563]">
-              A selection of award and recognition photographs from the company archive.
-            </p>
-          </div>
-
-          <div className="relative mt-12">
-            <button
-              type="button"
-              aria-label="Scroll awards left"
-              onClick={() => scrollAwards("left")}
-              className="absolute left-0 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#EFE7D3] bg-white p-4 text-[#111827] shadow-[0_16px_45px_rgba(11,22,51,0.18)] transition hover:bg-[#C9A227] lg:flex"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
-
-            <div
-              ref={awardsScrollRef}
-              className="flex gap-6 overflow-x-auto scroll-smooth pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {awards.map((award) => (
-                <figure
-                  key={award.image}
-                  className="min-w-[280px] overflow-hidden rounded-[22px] border border-[#EFE7D3] bg-[#F8F6F1] shadow-[0_12px_40px_rgba(11,22,51,0.08)] md:min-w-[360px]"
-                >
-                  <img
-                    src={award.image}
-                    alt={award.alt}
-                    loading="lazy"
-                    className="h-[260px] w-full object-cover md:h-[300px]"
-                  />
-                </figure>
+            <div className="grid gap-x-9 gap-y-0 sm:grid-cols-2">
+              {buyerFocus.map((item, index) => (
+                <article key={item.title} className="border-t border-[#D8CEBE] py-7">
+                  <p className="font-display text-3xl font-semibold text-[#AD8C50]">{String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-5 font-display text-xl font-semibold text-[#10233A]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#53606B]">{item.desc}</p>
+                </article>
               ))}
             </div>
-
-            <button
-              type="button"
-              aria-label="Scroll awards right"
-              onClick={() => scrollAwards("right")}
-              className="absolute right-0 top-1/2 z-20 hidden translate-x-1/2 -translate-y-1/2 rounded-full border border-[#EFE7D3] bg-white p-4 text-[#111827] shadow-[0_16px_45px_rgba(11,22,51,0.18)] transition hover:bg-[#C9A227] lg:flex"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#071531] px-6 py-20 text-white">
-        <div className="container-max text-center">
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">
-            Want to Review a Current Project?
-          </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-300">
-            Compare project locations, approval details, current development and available plot
-            options, or contact our team to arrange a site visit.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/projects"
-              className="rounded-full bg-[#C9A227] px-6 py-3 font-bold text-[#071531] transition hover:bg-white"
-            >
+      {/* Preserve all six community initiative descriptions without unverified numerical claims */}
+      <section className="bg-[#10233A] px-6 py-20 text-white sm:px-10 lg:py-28" aria-labelledby="community-heading">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-[0.74fr_1.26fr] lg:gap-24">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C485]">05 / Community Initiatives</p>
+              <h2 id="community-heading" className="mt-6 font-display text-4xl font-semibold leading-[1.1] md:text-5xl">
+                Areas of Community Support
+              </h2>
+              <p className="mt-6 text-base leading-8 text-slate-300">
+                Alongside real estate development, the group participates in community-focused
+                activities across education, health, skills, local infrastructure and culture.
+              </p>
+              <div className="mt-10 border-l-2 border-[#C9AA70] pl-6">
+                <h3 className="font-display text-2xl font-semibold">Community Participation</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-300">
+                  These activities sit alongside the company&apos;s real estate work and reflect
+                  its involvement with the communities around its operations.
+                </p>
+              </div>
+            </div>
+            <div className="grid gap-x-9 sm:grid-cols-2">
+              {socialWelfare.map((item, index) => (
+                <article key={item.title} className="border-t border-white/20 py-6">
+                  <p className="text-xs font-semibold text-[#DEBA79]">{String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 font-display text-xl font-semibold text-white">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-300">{item.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Archive carousel: retains existing ten award images and usable controls */}
+      <section className="bg-[#FAF9F6] px-6 py-20 sm:px-10 lg:py-28" aria-labelledby="awards-heading">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-7 border-b border-[#D8CCB9] pb-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">06 / Awards &amp; Recognition</p>
+              <h2 id="awards-heading" className="mt-5 font-display text-4xl font-semibold leading-tight md:text-5xl">Awards Received Over the Years</h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#53606B]">
+                A selection of award and recognition photographs from the company archive.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <button type="button" aria-label="Scroll awards left" onClick={() => scrollAwards("left")} className="grid h-11 w-11 place-items-center border border-[#CFC1A8] text-[#10233A] transition hover:bg-[#10233A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10233A]">
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button type="button" aria-label="Scroll awards right" onClick={() => scrollAwards("right")} className="grid h-11 w-11 place-items-center border border-[#CFC1A8] text-[#10233A] transition hover:bg-[#10233A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10233A]">
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+          <div ref={awardsScrollRef} aria-label="Company awards and recognition photo gallery" className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5">
+            {awards.map((award) => (
+              <figure key={award.image} className="min-w-[250px] snap-start overflow-hidden border border-[#E7DECF] bg-white sm:min-w-[330px]">
+                <img src={award.image} alt={award.alt} loading="lazy" className="h-[255px] w-full object-contain p-2 sm:h-[320px]" />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#071525] px-6 py-20 text-white sm:px-10 lg:py-24" aria-labelledby="about-cta-heading">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6B77B]">Explore Our Work</p>
+            <h2 id="about-cta-heading" className="mt-5 max-w-xl font-display text-4xl font-semibold leading-[1.1] md:text-5xl">
+              Want to Review a Current Project?
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-8 text-slate-300">
+              Compare project locations, approval details, current development and available plot
+              options, or contact our team to arrange a site visit.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 lg:justify-end">
+            <Link href="/projects" className="inline-flex min-h-12 items-center bg-[#D6B77B] px-6 py-3 text-sm font-semibold text-[#071525] transition hover:bg-white">
               View Projects
             </Link>
-            <Link
-              href="/contact-us"
-              className="rounded-full border border-[#C9A227] px-6 py-3 font-bold text-[#E8D7A5] transition hover:bg-[#C9A227] hover:text-[#071531]"
-            >
+            <Link href="/contact-us" className="inline-flex min-h-12 items-center border border-[#D6B77B] px-6 py-3 text-sm font-semibold text-[#F4E4C8] transition hover:bg-[#D6B77B] hover:text-[#071525]">
               Contact Our Team
             </Link>
           </div>
