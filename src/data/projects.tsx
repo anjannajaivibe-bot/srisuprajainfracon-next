@@ -41,7 +41,7 @@ export const projects: Project[] = [
     reraNo: "P02100009249",
 
     shortDescription:
-      "Resort-inspired plotted development at Kamkole near Woxsen University, with phase-specific DTCP/TG RERA records, a 350-acre master plan, Lemon Tree Resort under construction and planned leisure facilities.",
+      "Resort-inspired plotted development at Kamkole near Woxsen University, with phase-specific DTCP/TG RERA records, an approx. 350-acre master plan with approx. 4,000 units, Lemon Tree Resort under construction and planned leisure facilities.",
 
     image: irisImage,
 
@@ -50,9 +50,9 @@ export const projects: Project[] = [
 
     highlights: [
       "Adjacent to Woxsen University",
-      "Near NIMZ Zaheerabad corridor",
+      "RRR & NIMZ Growth Corridor",
       "Sales Open",
-      "350 Acres Resort Style Master Plan",
+      "Approx. 350 Acres | Approx. 4,000 Units",
       "Lemon Tree Resort under construction",
       "Water & Amusement Theme Park Under Development",
       "Go-Karting planned",
