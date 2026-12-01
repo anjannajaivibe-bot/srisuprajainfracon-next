@@ -260,6 +260,14 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
               <Link href="#supraja-iris-enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#10233A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]">
                 Request Plot Availability <Eye className="h-4 w-4" />
               </Link>
+              <a
+                href="https://suprajagroup.tranquilcrmp.in/mobileapp/newmaps/4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] bg-white px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]"
+              >
+                <Eye className="h-4 w-4" /> View Live Plot Availability
+              </a>
               <a href="/brochures/supraja-iris-brochure.pdf" download className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]">
                 <Download className="h-4 w-4" /> Download Brochure
               </a>
