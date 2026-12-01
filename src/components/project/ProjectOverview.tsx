@@ -111,10 +111,10 @@ const ProjectOverview = ({ project }: Props) => {
     <section className={project.slug === "supraja-iris-resort-plots" ? "bg-[#F7F6F2] px-5 py-20 sm:px-8 lg:py-28" : "bg-white px-6 py-20"}>
       <div className="mx-auto max-w-7xl">
         <div className="mb-14">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#9B773B]">
+          <p className={project.slug === "supraja-iris-resort-plots" ? "mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#9B773B]" : "mb-3 text-sm font-bold uppercase tracking-wide text-amber-600"}>
             {overview.label} · {project.location}
           </p>
-          <h2 className="mb-6 w-full max-w-4xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-[#10233A] md:text-6xl">
+          <h2 className={project.slug === "supraja-iris-resort-plots" ? "mb-6 w-full max-w-4xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-[#10233A] md:text-6xl" : "mb-6 w-full text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl"}>
             {overview.title}
           </h2>
           {availabilityMapUrl && (
@@ -179,7 +179,7 @@ const ProjectOverview = ({ project }: Props) => {
         </div>
 
         {map && (
-          <div className="mb-12 overflow-hidden rounded-xl border border-[#E7E0D5] bg-white shadow-sm">
+          <div className={project.slug === "supraja-iris-resort-plots" ? "mb-12 overflow-hidden rounded-xl border border-[#E7E0D5] bg-white shadow-sm" : "mb-12 overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-xl"}>
             <div className="border-b border-slate-200 bg-slate-50 px-6 py-5">
               <p className="mb-1 text-sm font-bold uppercase tracking-wide text-amber-600">
                 PROJECT LOCATION
@@ -201,7 +201,7 @@ const ProjectOverview = ({ project }: Props) => {
         )}
 
         {brochureUrl && (
-          <div className="overflow-hidden rounded-xl border border-[#E7E0D5] bg-white shadow-sm">
+          <div className={project.slug === "supraja-iris-resort-plots" ? "overflow-hidden rounded-xl border border-[#E7E0D5] bg-white shadow-sm" : "overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-2xl"}>
             <div className="flex flex-col gap-4 border-b border-slate-200 bg-slate-50 px-6 py-5 md:flex-row md:items-center md:justify-between">
               <div>
                 <h3 className="text-xl font-extrabold text-slate-950">
