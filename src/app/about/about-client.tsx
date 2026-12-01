@@ -63,33 +63,33 @@ const buyerFocus = [
 const socialWelfare = [
   {
     icon: BookOpen,
-    title: "Education",
-    desc: "Support for education and student-focused community initiatives.",
+    title: "Education Support",
+    desc: "Encouraging education and supporting students to build a brighter future.",
   },
   {
     icon: HeartPulse,
-    title: "Health & Well-being",
-    desc: "Participation in health and well-being initiatives where community support is needed.",
+    title: "Healthcare Support",
+    desc: "Initiatives that promote health, well-being, and stronger communities.",
   },
   {
     icon: Siren,
-    title: "Emergency Support",
-    desc: "Community assistance during urgent or difficult circumstances.",
+    title: "Emergency Relief",
+    desc: "Standing by communities and providing support during critical times.",
   },
   {
     icon: BriefcaseBusiness,
-    title: "Skills & Employment",
-    desc: "Encouragement of local skills, work opportunities and practical training.",
+    title: "Skill Encouragement",
+    desc: "Encouraging local employment and skill development for future growth.",
   },
   {
     icon: Building2,
-    title: "Local Infrastructure",
-    desc: "Support for facilities and infrastructure that improve day-to-day community life.",
+    title: "Community Infrastructure",
+    desc: "Supporting local infrastructure and facilities that improve everyday life.",
   },
   {
     icon: Drama,
-    title: "Culture & Community",
-    desc: "Participation in local cultural and community activities.",
+    title: "Cultural Development",
+    desc: "Preserving traditions and encouraging cultural and social development.",
   },
 ];
 
@@ -217,11 +217,10 @@ export default function AboutClient() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">01 / Our Story</p>
             <h2 id="story-heading" className="mt-6 font-display text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
-              From Established Business to Current Projects
+              Building History
             </h2>
             <p className="mt-6 text-base leading-8 text-[#53606B]">
-              A concise view of the company&apos;s development history and the projects currently
-              represented on this website.
+              From humble beginnings to landmark developments, Sri Supraja Infracon&apos;s journey reflects a steady commitment to approvals, transparency, customer confidence and responsible real estate development.
             </p>
           </div>
           <div className="border-t border-[#C8BCA8]">
@@ -253,27 +252,41 @@ export default function AboutClient() {
             <p className="mt-5 border-l-2 border-[#B8995D] pl-4 text-xs uppercase tracking-[0.17em] text-[#7A7871]">Leadership / Sri Supraja Infracon</p>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">02 / From the Chairman</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">02 / Chairman’s Message</p>
             <h2 id="chairman-heading" className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.13] tracking-tight md:text-5xl">
-              Clear Project Information and Responsible Development
+              A Message from the Chairman
             </h2>
             <div className="mt-8 space-y-6 border-t border-[#DFD8CC] pt-8 text-base leading-[1.9] text-[#53606B]">
-              <p>
-                Our approach to real estate is straightforward: choose locations carefully,
-                plan the development properly and give buyers the information they need to
-                evaluate a project for themselves.
-              </p>
-              <p>
-                Over the years, Sri Supraja Infracon has worked across residential projects,
-                plotted layouts and villas in Telangana. Today, our current portfolio includes
-                Supraja IRIS, Bridge County, Sindhu Sarovar and Subhash Meadows.
-              </p>
-              <p>
-                We continue to focus on project documentation, infrastructure planning,
-                on-site progress and direct communication with customers. Buyers are encouraged
-                to visit the site, review the applicable approvals and understand the project
-                before making a decision.
-              </p>
+                  <p>
+                    “Over the past 24 years, Sri Supraja Infracon has grown
+                    with a simple belief: trust is the foundation of every
+                    successful development.”
+                  </p>
+
+                  <p>
+                    What began as a vision to create quality communities has
+                    evolved into a mission to shape destinations that inspire
+                    growth, opportunity, and a better way of living.
+                  </p>
+
+                  <p>
+                    We have had the privilege of contributing to the growth of
+                    Hyderabad and Telangana through residential communities,
+                    approved layouts, plotted developments, and large-scale real
+                    estate ventures.
+                  </p>
+
+                  <p>
+                    Today, developments such as Supraja IRIS, Bridge County,
+                    Sindhu Sarovar, and Subhash Meadows represent the next
+                    chapter of our journey.
+                  </p>
+
+                  <p>
+                    As we look ahead, our commitment remains unwavering in
+                    upholding the highest standards of integrity, transparency,
+                    and customer trust.
+                  </p>
             </div>
             <div className="mt-9 border-l-[3px] border-[#AD8C50] pl-5">
               <p className="font-display text-2xl font-semibold text-[#10233A]">Tudi Praveen</p>
@@ -368,8 +381,7 @@ export default function AboutClient() {
                 Areas of Community Support
               </h2>
               <p className="mt-6 text-base leading-8 text-slate-300">
-                Alongside real estate development, the group participates in community-focused
-                activities across education, health, skills, local infrastructure and culture.
+                A project&apos;s value doesn&apos;t end at the boundary wall. Sri Supraja Infracon extends its commitment into the people and places it builds around, through education, healthcare access, local skilling and cultural preservation.
               </p>
               <div className="mt-10 border-l-2 border-[#C9AA70] pl-6">
                 <h3 className="font-display text-2xl font-semibold">Community Participation</h3>
@@ -398,9 +410,9 @@ export default function AboutClient() {
           <div className="flex flex-col justify-between gap-7 border-b border-[#D8CCB9] pb-8 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#97743B]">06 / Awards &amp; Recognition</p>
-              <h2 id="awards-heading" className="mt-5 font-display text-4xl font-semibold leading-tight md:text-5xl">Awards Received Over the Years</h2>
+              <h2 id="awards-heading" className="mt-5 font-display text-4xl font-semibold leading-tight md:text-5xl">Recognized for Excellence, Trusted for Integrity</h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-[#53606B]">
-                A selection of award and recognition photographs from the company archive.
+                These recognitions reflect our commitment to quality, transparency, customer satisfaction and responsible real estate development over the years.
               </p>
             </div>
             <div className="flex gap-2">
