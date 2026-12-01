@@ -37,7 +37,7 @@ const heroCopy: Record<
     badge: "SUPRAJA IRIS • KAMKOLE",
     h1: "Supraja IRIS Resort Plots at Kamkole",
     subtitle:
-      "350-acre plotted development adjacent to Woxsen University, with Lemon Tree Resort and water villas under construction.",
+      "An approx. 350-acre master plan with approx. 4,000 units, adjacent to Woxsen University, with Lemon Tree Resort and Water Villas under construction.",
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
@@ -55,7 +55,7 @@ const heroCopy: Record<
     badge: "SUPRAJA IRIS • KAMKOLE",
     h1: "Supraja IRIS Resort Plots at Kamkole",
     subtitle:
-      "350-acre plotted development adjacent to Woxsen University, with Lemon Tree Resort and water villas under construction.",
+      "An approx. 350-acre master plan with approx. 4,000 units, adjacent to Woxsen University, with Lemon Tree Resort and Water Villas under construction.",
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
@@ -171,11 +171,11 @@ const premiumHeroStats: Record<string, any[]> = {
 };
 
 const suprajaIrisStats = [
-  { icon: Ruler, value: "350", label: "Acres", text: "Master Plan" },
+  { icon: Ruler, value: "Approx. 350", label: "Acres", text: "Master Plan" },
   {
     icon: MapPinned,
-    value: "4000",
-    label: "Approx. Plots",
+    value: "Approx. 4,000",
+    label: "Units",
     text: "Overall Development",
   },
   {
@@ -213,136 +213,71 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
 
   if (isSuprajaIris) {
     return (
-      <section className="relative overflow-hidden bg-[#07111F]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_22%,rgba(214,177,92,0.14),transparent_34%),linear-gradient(135deg,#07111F_0%,#0B1633_58%,#12233D_100%)]" />
-
-        <div className="container-max relative z-10 px-4 pb-28 pt-28 sm:px-6 lg:px-8 lg:pb-36 lg:pt-32">
-          <div className="mb-10 flex flex-wrap items-center gap-2 text-sm text-slate-200">
-            <Link href="/" className="transition hover:text-[#D6B15C]">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/projects" className="transition hover:text-[#D6B15C]">
-              Projects
-            </Link>
-            <span>/</span>
-            <span className="text-[#E8D7A5]">{project.title}</span>
+      <section className="relative overflow-hidden bg-[#F7F6F2]" aria-labelledby="supraja-iris-heading">
+        <div className="grid lg:min-h-[660px] lg:grid-cols-[56%_44%]">
+          <div className="relative isolate min-h-[300px] overflow-hidden bg-[#071525] sm:min-h-[430px] lg:min-h-full">
+            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/videos/supraja-iris-hero-poster.webp')" }}>
+              <video
+                className="absolute inset-0 h-full w-full object-cover"
+                autoPlay muted loop playsInline preload="metadata"
+                poster="/videos/supraja-iris-hero-poster.webp"
+                aria-label={hero.imageAlt}
+              >
+                <source src="/videos/Supraja_IRIS_Hero_With_Lemon_Tree_HD.mp4" type="video/mp4" />
+                <source src="/videos/supraja-iris-hero.webm" type="video/webm" />
+              </video>
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071525]/30 via-transparent to-[#071525]/5" aria-hidden="true" />
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] xl:gap-14">
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55 }}
-            >
-              <div className="mb-6 inline-flex items-center gap-3">
-                <span className="text-sm font-bold uppercase tracking-[0.35em] text-[#D6B15C]">
-                  {hero.badge}
+          <div className="relative border-t-[5px] border-[#C5A15C] bg-[#FAF9F6] px-6 pb-12 pt-10 text-[#10233A] sm:px-10 lg:border-l-[7px] lg:border-t-0 lg:px-9 lg:pb-14 lg:pt-28 xl:px-14">
+            <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#5E6770]">
+              <Link href="/" className="hover:text-[#9B7132]">Home</Link><span>/</span>
+              <Link href="/projects" className="hover:text-[#9B7132]">Projects</Link><span>/</span>
+              <span className="text-[#8A692F]">{project.title}</span>
+            </nav>
+            <div className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#946F35]">
+              <span aria-hidden="true" className="h-px w-7 bg-[#B08B49]" />{hero.badge}
+            </div>
+            <h1 id="supraja-iris-heading" className="max-w-xl font-display text-[clamp(2.25rem,3.4vw,4.35rem)] font-semibold leading-[1.07] tracking-tight text-[#10233A]">
+              {hero.h1}
+            </h1>
+            <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-[#95723A]">
+              {hero.subtitle}
+            </p>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-[#475569]">
+              RRR &amp; NIMZ Growth Corridor. {hero.description}
+            </p>
+            <p className="mt-5 text-sm font-semibold text-[#10233A]">Contact Us for Current Pricing &amp; Availability</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {hero.tags.map((item) => (
+                <span key={item} className="border border-[#D8CDB8] bg-white px-3 py-2 text-xs font-semibold text-[#263749]">
+                  {item}
                 </span>
-                <span className="hidden h-px w-24 bg-[#D6B15C]/60 sm:block" />
-              </div>
-
-              <h1 className="max-w-4xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {hero.h1}
-              </h1>
-
-              <p className="mt-7 max-w-3xl text-xl font-semibold leading-snug text-[#E8D7A5] sm:text-2xl">
-                {hero.subtitle}
-              </p>
-
-              <div className="mt-6 inline-flex rounded-[18px] border border-[#D6B15C]/35 bg-white/10 px-5 py-3 backdrop-blur-md">
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-white">
-                  Plots starting from{" "}
-                  <span className="text-[#D6B15C]">₹22.3 Lakhs</span>
-                </p>
-              </div>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                {hero.tags.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[#D6B15C]/35 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur-md sm:text-sm"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="https://suprajagroup.tranquilcrmp.in/mobileapp/newmaps/4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6B15C] px-7 py-3.5 text-sm font-bold text-[#07111F] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#E4C97F]"
-                >
-                  <Eye className="h-5 w-5" />
-                  See Live Plot Availability
-                </a>
-
-                <a
-                  href="/brochures/supraja-iris-brochure.pdf"
-                  download
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-[#D6B15C]/60 hover:bg-white/15"
-                >
-                  <Download className="h-5 w-5" />
-                  Download Brochure
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.08 }}
-              className="relative"
-            >
-              <div className="absolute -inset-3 rounded-[32px] bg-[#D6B15C]/15 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[28px] border border-white/15 bg-black shadow-[0_28px_80px_rgba(0,0,0,0.35)]">
-                <div className="relative aspect-video w-full bg-black">
-                  <video
-                    className="h-full w-full object-contain"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    poster="/videos/supraja-iris-hero-poster.webp"
-                    aria-label={hero.imageAlt}
-                  >
-                    <source src="/videos/supraja-iris-hero.webm" type="video/webm" />
-                  </video>
-                </div>
-              </div>
-            </motion.div>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="#supraja-iris-enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#10233A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]">
+                Request Plot Availability <Eye className="h-4 w-4" />
+              </Link>
+              <a href="/brochures/supraja-iris-brochure.pdf" download className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]">
+                <Download className="h-4 w-4" /> Download Brochure
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="container-max relative z-20 -mt-20 px-4 pb-16 sm:px-6 lg:px-8">
-          <div className="grid gap-0 overflow-hidden rounded-[28px] bg-white shadow-[0_24px_80px_rgba(7,17,31,0.18)] sm:grid-cols-2 lg:grid-cols-5">
-            {suprajaIrisStats.map((item, index) => {
+        <div className="border-y border-[#DDD4C3] bg-white px-5 py-9 lg:px-10">
+          <div className="mx-auto grid max-w-7xl gap-0 overflow-hidden border-l border-t border-[#E5DED2] sm:grid-cols-2 lg:grid-cols-5">
+            {suprajaIrisStats.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={`${item.value}-${item.label}`}
-                  className={`flex items-center gap-4 px-6 py-7 ${
-                    index !== suprajaIrisStats.length - 1
-                      ? "border-b border-slate-200 lg:border-b-0 lg:border-r"
-                      : ""
-                  }`}
-                >
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#D6B15C]/50 bg-[#FFF8E5]">
-                    <Icon className="h-7 w-7 text-[#8A6500]" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-extrabold leading-none text-[#07111F]">
-                      {item.value}
-                    </p>
-                    <p className="mt-1 text-sm font-bold text-[#07111F]">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold leading-snug text-slate-600">
-                      {item.text}
-                    </p>
+                <div key={`${item.value}-${item.label}`} className="flex min-h-[148px] items-start gap-3 border-b border-r border-[#E5DED2] p-5 lg:p-6">
+                  <Icon className="mt-1 h-6 w-6 shrink-0 text-[#A98240]" strokeWidth={1.6} />
+                  <div className="min-w-0">
+                    <p className="font-display text-xl font-semibold leading-tight text-[#10233A]">{item.value}</p>
+                    <p className="mt-1 text-sm font-semibold text-[#10233A]">{item.label}</p>
+                    <p className="mt-2 text-xs leading-5 text-[#586574]">{item.text}</p>
                   </div>
                 </div>
               );
