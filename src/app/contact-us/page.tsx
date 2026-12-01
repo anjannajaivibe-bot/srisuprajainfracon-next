@@ -1,3 +1,4 @@
+import "../editorial-contact-partners.css";
 import type { Metadata } from "next";
 import ContactPageClient from "./contact-page-client";
 
