@@ -262,7 +262,7 @@ const ProjectGallery = ({ project }: Props) => {
   if (!gallery.length) return null;
 
   return (
-    <section className="relative overflow-hidden bg-white px-4 py-24 sm:px-6 lg:py-28">
+    <section className="relative overflow-hidden bg-[#FAF9F6] px-5 py-20 sm:px-8 lg:py-28">
       <div className="pointer-events-none absolute left-0 top-0 h-80 w-80 rounded-full bg-amber-100/40 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-slate-100 blur-3xl" />
 
@@ -274,7 +274,7 @@ const ProjectGallery = ({ project }: Props) => {
 
           <div className="mx-auto mb-5 h-px w-20 bg-amber-600/60" />
 
-          <h2 className="font-display text-4xl font-extrabold leading-tight text-slate-950 md:text-5xl lg:text-6xl">
+          <h2 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-[#10233A] md:text-5xl lg:text-6xl">
             {copy.title}
           </h2>
 
@@ -312,7 +312,7 @@ const ProjectGallery = ({ project }: Props) => {
             return (
               <article
                 key={image}
-                className={`group relative overflow-hidden rounded-[30px] border border-slate-100 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.10)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_28px_80px_rgba(15,23,42,0.16)] ${getCardClassName(
+                className={`group relative overflow-hidden rounded-lg border border-[#E5DED2] bg-white shadow-[0_10px_32px_rgba(15,23,42,0.07)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_45px_rgba(15,23,42,0.12)] ${getCardClassName(
                   index,
                   gallery.length,
                 )}`}

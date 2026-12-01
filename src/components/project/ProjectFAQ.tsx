@@ -220,7 +220,7 @@ const ProjectFAQ = ({ project }: Props) => {
 
   return (
     <section
-      className="bg-[#F8F6F1] px-5 py-20 sm:px-6 lg:py-24"
+      className="bg-[#F7F6F2] px-5 py-20 sm:px-8 lg:py-28"
       style={{ contentVisibility: "auto", containIntrinsicSize: "800px" }}
     >
       <script
@@ -236,7 +236,7 @@ const ProjectFAQ = ({ project }: Props) => {
             {copy.eyebrow}
           </p>
 
-          <h2 className="mx-auto max-w-4xl text-3xl font-extrabold leading-tight text-[#111827] md:text-5xl">
+          <h2 className="mx-auto max-w-4xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-[#10233A] md:text-6xl">
             {copy.title}
           </h2>
 
@@ -249,7 +249,7 @@ const ProjectFAQ = ({ project }: Props) => {
           {faqs.map((faq, index) => (
             <details
               key={`${faq.question}-${index}`}
-              className="group overflow-hidden rounded-[24px] border border-[#E8E2D5] bg-white shadow-[0_8px_28px_rgba(11,22,51,0.05)] transition-colors open:border-[#D6B84D]"
+              className="group overflow-hidden rounded-md border border-[#E5DED2] bg-white shadow-[0_6px_22px_rgba(11,22,51,0.035)] transition-colors open:border-[#B8995C]"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B88900] sm:px-7 sm:py-6 [&::-webkit-details-marker]:hidden">
                 <h3 className="text-[17px] font-extrabold leading-snug text-[#111827] sm:text-lg">

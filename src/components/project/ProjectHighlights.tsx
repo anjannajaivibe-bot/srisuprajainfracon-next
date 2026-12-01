@@ -298,14 +298,14 @@ const ProjectHighlights = ({ project }: Props) => {
     "Please verify current availability, approval details and development status before booking.";
 
   return (
-    <section className={isSuprajaIris ? "bg-[#F7F6F2] px-5 py-24 sm:px-8 lg:py-28" : "bg-white px-6 py-24"}>
+    <section className={"bg-[#F7F6F2] px-5 py-24 sm:px-8 lg:py-28"}>
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 text-center">
           <p
             className={
               isSuprajaIris
                 ? "mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#987737]"
-                : "mb-4 text-sm font-bold uppercase tracking-[0.25em] text-[#8A6500]"
+                : "mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#987737]"
             }
           >
             Project Highlights
@@ -315,7 +315,7 @@ const ProjectHighlights = ({ project }: Props) => {
             className={
               isSuprajaIris
                 ? "mx-auto max-w-5xl font-display text-4xl font-semibold leading-tight tracking-tight text-[#10233A] md:text-6xl"
-                : "mx-auto max-w-5xl text-3xl font-extrabold leading-tight text-[#111827] md:text-5xl"
+                : "mx-auto max-w-5xl font-display text-4xl font-semibold leading-tight tracking-tight text-[#10233A] md:text-6xl"
             }
           >
             {heading}
@@ -332,17 +332,17 @@ const ProjectHighlights = ({ project }: Props) => {
             return (
               <article
                 key={`${item.title}-${index}`}
-                className={isSuprajaIris ? "flex gap-5 rounded-lg border border-[#E5E0D6] bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.035)]" : "flex gap-5 rounded-[24px] border border-[#E5E7EB] bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.05)]"}
+                className={isSuprajaIris ? "flex gap-5 rounded-lg border border-[#E5E0D6] bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.035)]" : "flex gap-5 rounded-lg border border-[#E5E0D6] bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.035)]"}
               >
                 <div
                   className={
                     isSuprajaIris
                       ? "flex h-12 w-12 shrink-0 items-center justify-center border border-[#E5D6B7] bg-[#FFF8E9]"
-                      : "flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FFF8E7] ring-1 ring-[#E8D7A5]"
+                      : "flex h-12 w-12 shrink-0 items-center justify-center border border-[#E5D6B7] bg-[#FFF8E9]"
                   }
                 >
                   <Icon
-                    className={isSuprajaIris ? "h-6 w-6 text-[#987737]" : "h-7 w-7 text-[#8A6500]"}
+                    className={"h-6 w-6 text-[#987737]"}
                     strokeWidth={1.8}
                   />
                 </div>
