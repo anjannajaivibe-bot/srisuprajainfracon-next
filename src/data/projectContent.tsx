@@ -1,10 +1,10 @@
 export const projectContent = {
   "supraja-iris-resort-plots": {
     overview:
-      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across a 350-acre master plan with open plots, villa plot options, Lemon Tree Resort and water villas under construction, water theme park and amusement park development, planned go-karting and a proposed destination event venue. Sales are open for buyers comparing approved open plots near Hyderabad, Woxsen University and the NH-65 corridor.",
+      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across an approx. 350-acre master plan with approx. 4,000 units with open plots, villa plot options, Lemon Tree Resort and water villas under construction, water theme park and amusement park development, planned go-karting and a proposed destination event venue. Sales are open for buyers comparing approved open plots near Hyderabad, Woxsen University and the NH-65 corridor.",
 
     amenities: [
-      "Premium Plots at 13,500 per sq yard",
+      "Contact us for current pricing and plot availability",
       "Sales open for selected plots",
       "80, 60, 40 & 33 feet black top roads",
       "Underground electricity with street lighting",
@@ -30,7 +30,7 @@ export const projectContent = {
       "Located at Kamkole near Sangareddy",
       "Adjacent to Woxsen University",
       "Near NH-65 corridor",
-      "Access toward the Regional Ring Road influence zone",
+      "RRR & NIMZ Growth Corridor",
       "Connectivity toward NIMZ Zaheerabad",
       "20 minutes to IIT Hyderabad",
       "Connected to the Hyderabad-Mumbai highway corridor",
@@ -64,7 +64,7 @@ export const projectContent = {
       {
         question: "What location advantages does Supraja IRIS have?",
         answer:
-          "Supraja IRIS is at Kamkole, adjacent to Woxsen University, with access to NH-65 and connectivity toward the Regional Ring Road influence zone and NIMZ Zaheerabad.",
+          "Supraja IRIS is at Kamkole, adjacent to Woxsen University, with access to NH-65 and access toward the RRR & NIMZ Growth Corridor.",
       },
     ],
   },
