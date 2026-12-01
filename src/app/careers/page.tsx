@@ -1,3 +1,4 @@
+import "../editorial-contact-partners.css";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -112,13 +113,13 @@ const structuredData = {
 
 export default function CareersPage() {
   return (
-    <main className="overflow-hidden bg-white text-slate-900">
+    <main className="partners-editorial overflow-hidden bg-white text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <section className="relative isolate overflow-hidden bg-[#06142b] text-white">
+      <section className="partner-section-1 relative isolate overflow-hidden bg-[#06142b] text-white">
         <div className="absolute inset-y-0 right-0 hidden w-[62%] lg:block">
           <Image
             src="/uploads/careers/careers-hero-handshake-v2.webp"
@@ -170,7 +171,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="border-b border-slate-100 bg-white py-11 sm:py-14">
+      <section className="partner-section-2 border-b border-slate-100 bg-white py-11 sm:py-14">
         <div className="container-max px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">
@@ -201,7 +202,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-11 sm:py-14">
+      <section className="partner-section-3 bg-slate-50 py-11 sm:py-14">
         <div className="container-max grid gap-8 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-8">
           <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-200 shadow-sm">
             <Image
@@ -252,7 +253,7 @@ export default function CareersPage() {
       </section>
 
       <section
-        className="bg-white py-11 sm:py-14"
+        className="partner-section-4 bg-white py-11 sm:py-14"
         aria-labelledby="partner-start"
       >
         <div className="container-max px-4 sm:px-6 lg:px-8">
@@ -326,7 +327,7 @@ export default function CareersPage() {
         </div>
       </section>
       <section
-        className="bg-slate-50 py-11 sm:py-14"
+        className="partner-section-5 bg-slate-50 py-11 sm:py-14"
         aria-labelledby="partner-questions"
       >
         <div className="container-max px-4 sm:px-6 lg:px-8">
@@ -380,7 +381,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="py-11 sm:py-14">
+      <section className="partner-section-6 py-11 sm:py-14">
         <div className="container-max grid overflow-hidden rounded-xl border border-slate-200 bg-[#fffaf2] lg:grid-cols-[1fr_1fr] lg:items-stretch">
           <div className="flex flex-col justify-center px-6 py-8 sm:px-9 lg:px-10">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">
@@ -429,7 +430,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 px-4 py-4 text-white sm:px-6">
+      <section className="partner-section-7 bg-slate-950 px-4 py-4 text-white sm:px-6">
         <div className="container-max flex items-start gap-3 text-xs leading-5 text-slate-300 sm:text-sm">
           <Handshake className="mt-0.5 shrink-0 text-amber-300" size={18} />
           <p>

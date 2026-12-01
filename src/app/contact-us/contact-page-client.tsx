@@ -11,8 +11,8 @@ const WHATSAPP_URL = BUYER_WHATSAPP_URL;
 
 export default function ContactPageClient() {
   return (
-    <div className="min-h-screen bg-[#F8F6F1]">
-      <section className="relative overflow-hidden pb-20 pt-32">
+    <div className="contact-editorial min-h-screen bg-[#F8F6F1]">
+      <section className="contact-section-1 relative overflow-hidden pb-20 pt-32">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroBg.src})` }}
@@ -34,7 +34,7 @@ export default function ContactPageClient() {
         </div>
       </section>
 
-      <section className="bg-[#F8F6F1] px-6 py-24">
+      <section className="contact-section-2 bg-[#F8F6F1] px-6 py-24">
         <div className="container-max grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-[#C9A227]">
@@ -111,7 +111,7 @@ export default function ContactPageClient() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24">
+      <section className="contact-section-3 bg-white px-6 py-24">
         <div className="container-max text-center">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-[#C9A227]">
             Explore Projects
