@@ -1,6 +1,7 @@
 "use client";
 
 import SmartImage from "@/components/shared/SmartImage";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import {
@@ -184,13 +185,13 @@ export default function AboutClient() {
             <p className="mt-12 text-xs uppercase tracking-[0.15em] text-[#8A8F91]">Sri Supraja Infracon / Company Profile</p>
           </div>
           <div className="relative isolate min-h-[350px] bg-[#071525] sm:min-h-[480px] lg:min-h-full">
-            <SmartImage
+            <Image
               src={heroBg}
               alt="Sri Supraja Infracon real estate development near Hyderabad"
+              fill
               priority
               sizes="(max-width: 1024px) 100vw, 48vw"
-              wrapperClassName="absolute inset-0 h-full w-full"
-              imageClassName="object-cover"
+              className="object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071525]/40 via-transparent to-transparent" aria-hidden="true" />
             <div className="absolute bottom-7 left-7 border-l-2 border-[#C8AA67] bg-[#071525]/75 px-5 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-[#F5E7C8] backdrop-blur-sm">
@@ -303,7 +304,15 @@ export default function AboutClient() {
               return (
                 <article key={item.href} className={`grid items-center gap-7 lg:grid-cols-2 lg:gap-0 ${index % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
                   <Link href={item.href} aria-label={`Explore ${item.name}`} className="group relative block min-h-[280px] overflow-hidden bg-[#10233A] sm:min-h-[410px] lg:min-h-[490px]">
-                    {project && <SmartImage src={project.image} alt={project.imageAlt} sizes="(max-width: 1024px) 100vw, 50vw" wrapperClassName="absolute inset-0 h-full w-full" imageClassName="object-cover transition duration-700 group-hover:scale-[1.04]" />}
+                    {project && (
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                      />
+                    )}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071525]/35 to-transparent" aria-hidden="true" />
                     <span className="absolute bottom-5 left-6 text-xs font-semibold uppercase tracking-[0.18em] text-white">Project {String(index + 1).padStart(2, "0")}</span>
                   </Link>
