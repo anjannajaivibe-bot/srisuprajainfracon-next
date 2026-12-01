@@ -298,146 +298,109 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
 
   if (hasPremiumFullHero) {
     const stats = premiumHeroStats[project.slug] ?? [];
+    const isBridgeCounty = project.slug === "bridge-county";
 
     return (
-      <section className="relative overflow-hidden bg-[#07111F]">
-        <div className="absolute inset-0">
-          <SmartImage
-            src={project.heroImage || project.image}
-            alt={hero.imageAlt}
-            priority
-            sizes="100vw"
-            wrapperClassName="h-full w-full"
-            imageClassName="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07111F]/95 via-[#07111F]/72 to-[#07111F]/18" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07111F]/75 via-transparent to-[#07111F]/35" />
-        </div>
-
-        <div className="container-max relative z-10 px-4 pb-28 pt-28 sm:px-6 lg:px-8 lg:pb-36 lg:pt-32">
-          <div className="mb-10 flex flex-wrap items-center gap-2 text-sm text-slate-200">
-            <Link href="/" className="transition hover:text-[#D6B15C]">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/projects" className="transition hover:text-[#D6B15C]">
-              Projects
-            </Link>
-            <span>/</span>
-            <span className="text-[#E8D7A5]">{project.title}</span>
+      <section aria-labelledby="project-page-heading" className="relative overflow-hidden bg-[#F7F6F2]">
+        <div className="grid lg:min-h-[690px] lg:grid-cols-[56%_44%]">
+          <div className="relative min-h-[330px] overflow-hidden bg-[#071525] sm:min-h-[460px] lg:min-h-full">
+            <SmartImage
+              src={project.heroImage || project.image}
+              alt={hero.imageAlt}
+              priority
+              sizes="(max-width: 1024px) 100vw, 56vw"
+              wrapperClassName="absolute inset-0 h-full w-full"
+              imageClassName="object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071525]/25 via-transparent to-[#071525]/10" aria-hidden="true" />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="mb-6 inline-flex items-center gap-3"
-          >
-            <span className="text-sm font-bold uppercase tracking-[0.35em] text-[#D6B15C]">
-              {hero.badge}
-            </span>
-            <span className="h-px w-24 bg-[#D6B15C]/60" />
-          </motion.div>
+          <div className="relative flex min-w-0 flex-col justify-center border-t-[5px] border-[#C5A15C] bg-[#FAF9F6] px-6 pb-12 pt-10 text-[#10233A] sm:px-10 lg:border-l-[7px] lg:border-t-0 lg:px-9 lg:pb-14 lg:pt-28 xl:px-14">
+            <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2 text-xs text-[#5E6770]">
+              <Link href="/" className="hover:text-[#9B7132]">Home</Link><span>/</span>
+              <Link href="/projects" className="hover:text-[#9B7132]">Projects</Link><span>/</span>
+              <span className="text-[#8A692F]">{project.title}</span>
+            </nav>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-4xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl"
-          >
-            {hero.h1}
-          </motion.h1>
+            <div className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#946F35]">
+              <span aria-hidden="true" className="h-px w-7 shrink-0 bg-[#B08B49]" />{hero.badge}
+            </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="mt-8 max-w-3xl"
-          >
-            <p className="text-2xl font-semibold leading-snug text-white sm:text-3xl">
-              {project.slug === "bridge-county" ? (
-                <>
-                  15-Acre Plotted Enclave
-                  <br />
-                  Within <span className="text-[#D6B15C]">Supraja IRIS</span>
-                </>
-              ) : (
-                hero.subtitle
-              )}
+            <h1 id="project-page-heading" className="max-w-xl font-display text-[clamp(2.35rem,3.25vw,4.2rem)] font-semibold leading-[1.08] tracking-tight text-[#10233A]">
+              {hero.h1}
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-[#95723A]">
+              {hero.subtitle}
+            </p>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#475569]">
+              {hero.description}
             </p>
 
-            {project.slug === "bridge-county" && (
-              <div className="mt-8 max-w-xl rounded-[22px] border border-[#D6B15C]/35 bg-[#07111F]/65 p-6 shadow-2xl backdrop-blur-md">
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
-                  Flexible 0% Interest EMI*
+            {isBridgeCounty && (
+              <div className="mt-6 border-l-[3px] border-[#B3904F] bg-[#F1EBDE] px-5 py-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-[#815F2C]">Flexible 0% Interest EMI*</p>
+                <p className="mt-2 font-display text-2xl font-semibold text-[#10233A] sm:text-3xl">
+                  Starting from ₹25,000/Month*
                 </p>
-                <p className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                  Starting from{" "}
-                  <span className="text-[#D6B15C]">₹25,000/Month*</span>
-                </p>
-                <p className="mt-3 text-sm font-semibold leading-6 text-slate-300">
+                <p className="mt-2 text-xs leading-5 text-[#55616D]">
                   Ask about plot availability and the complete 0% interest payment schedule. Terms apply.
                 </p>
-
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href="tel:+919052996161"
-                    className="inline-flex rounded-full bg-[#D6B15C] px-5 py-2.5 text-sm font-extrabold text-[#07111F] transition hover:bg-[#E4C97F]"
-                  >
-                    Call for Details
-                  </a>
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
+                  <a href="tel:+919052996161" className="text-[#10233A] underline underline-offset-4 hover:text-[#987737]">Call for Details</a>
                   <a
                     href="https://wa.me/919052996161?text=Hi%2C%20I%20want%20complete%20details%20about%20the%20Bridge%20County%200%25%20Easy%20EMI%20offer."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-[#D6B15C] px-5 py-2.5 text-sm font-extrabold text-[#E8D7A5] transition hover:bg-[#D6B15C] hover:text-[#07111F]"
-                  >
-                    WhatsApp for Details
-                  </a>
+                    className="text-[#10233A] underline underline-offset-4 hover:text-[#987737]"
+                  >WhatsApp for Details</a>
                 </div>
               </div>
             )}
 
-            <p className="mt-6 max-w-2xl text-base font-medium leading-8 text-slate-200 sm:text-lg">
-              {hero.description}
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2">
               {hero.tags.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-[#D6B15C]/35 bg-[#07111F]/55 px-4 py-2 text-xs font-bold text-white backdrop-blur-md sm:text-sm"
-                >
+                <span key={item} className="border border-[#D8CDB8] bg-white px-3 py-2 text-[11px] font-semibold text-[#263749]">
                   {item}
                 </span>
               ))}
             </div>
-          </motion.div>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/contact-us"
+                className="inline-flex min-h-12 items-center justify-center bg-[#10233A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]"
+              >Request Plot Details</Link>
+              {project.availabilityMapUrl && (
+                <a
+                  href={project.availabilityMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center border border-[#A98240] bg-white px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]"
+                >View Plot Availability</a>
+              )}
+              {project.brochure && (
+                <a
+                  href={project.brochure}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center border-b border-[#A98240] px-2 py-3 text-sm font-semibold text-[#10233A] transition hover:text-[#987737]"
+                >View Brochure</a>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="container-max relative z-20 -mt-20 px-4 pb-16 sm:px-6 lg:px-8">
-          <div className="grid gap-0 overflow-hidden rounded-[28px] bg-white shadow-[0_24px_80px_rgba(7,17,31,0.18)] sm:grid-cols-2 lg:grid-cols-5">
-            {stats.map((item, index) => {
+        <div className="border-y border-[#DDD4C3] bg-white px-5 py-9 lg:px-10">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 overflow-hidden border-l border-t border-[#E5DED2] lg:grid-cols-5">
+            {stats.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={`${item.label}-${item.value}`}
-                  className={`flex items-center gap-4 px-6 py-7 ${
-                    index !== stats.length - 1
-                      ? "border-b border-slate-200 lg:border-b-0 lg:border-r"
-                      : ""
-                  }`}
-                >
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#D6B15C]/50 bg-[#FFF8E5]">
-                    <Icon className="h-7 w-7 text-[#8A6500]" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-extrabold leading-none text-[#07111F]">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold leading-snug text-slate-600">
-                      {item.value}
-                    </p>
+                <div key={`${item.label}-${item.value}`} className="flex min-h-[126px] min-w-0 items-start gap-3 border-b border-r border-[#E5DED2] p-4 sm:p-5 lg:p-6">
+                  <Icon className="mt-1 h-6 w-6 shrink-0 text-[#A98240]" strokeWidth={1.6} />
+                  <div className="min-w-0">
+                    <p className="font-display text-lg font-semibold leading-tight text-[#10233A] sm:text-xl">{item.label}</p>
+                    <p className="mt-2 text-xs leading-5 text-[#586574]">{item.value}</p>
                   </div>
                 </div>
               );

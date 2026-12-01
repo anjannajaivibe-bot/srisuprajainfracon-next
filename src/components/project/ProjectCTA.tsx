@@ -95,21 +95,21 @@ const ProjectCTA = ({ project }: Props) => {
   const guides = projectGuides[project.slug] ?? [];
 
   return (
-    <section className="bg-slate-950 px-6 py-20 text-white">
-      <div className="mx-auto max-w-5xl text-center">
+    <section className="bg-gradient-to-r from-[#071525] to-[#132D49] px-6 py-24 text-white lg:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 text-left lg:grid-cols-2 lg:gap-16">
         <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-amber-400">
           {copy.eyebrow}
         </p>
 
-        <h2 className="mb-5 text-3xl font-extrabold md:text-4xl">
+        <h2 className="mb-5 font-display text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl">
           {copy.title}
         </h2>
 
-        <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-slate-300">
+        <p className="mb-8 max-w-xl text-base leading-8 text-slate-300">
           {copy.text}
         </p>
 
-        <div className="flex flex-wrap justify-center gap-4 text-sm font-bold">
+        <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
           <a
             href={`tel:+${PHONE_NUMBER}`}
             className="rounded-full bg-amber-400 px-8 py-4 text-slate-950 transition hover:bg-white"
