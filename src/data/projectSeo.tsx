@@ -8,7 +8,7 @@ export const projectSeo = {
     description:
       "Supraja IRIS is a resort-inspired plotted project at Kamkole near Hyderabad, planned around lifestyle attractions, Lemon Tree Resort under construction, Water & Amusement Theme Park, Go-Karting, Water Villas, and strong growth corridor connectivity.",
     firstParagraph:
-      "Supraja IRIS brings together plotted ownership, lifestyle attractions, and high return potential linked to the location's growth prospects at Kamkole, adjacent to Woxsen University, with NH-65 connectivity and access to the RRR & NIMZ growth corridor.",
+      "Supraja IRIS brings together plotted ownership, lifestyle attractions, and high return potential linked to the location's growth prospects at Kamkole, adjacent to Woxsen University, abutting NH-65 (Mumbai Highway) in the RRR & NIMZ growth corridor.",
     lastParagraph:
       "For investors and families exploring resort plots near Hyderabad, Supraja IRIS offers a distinctive project environment shaped by recreation, infrastructure, and future growth potential.",
     synonyms: [
@@ -36,7 +36,7 @@ export const projectSeo = {
     description:
       "Supraja IRIS is a resort-inspired plotted project at Kamkole near Hyderabad, planned around lifestyle attractions, Lemon Tree Resort under construction, Water & Amusement Theme Park, Go-Karting, Water Villas, and strong growth corridor connectivity.",
     firstParagraph:
-      "Supraja IRIS brings together plotted ownership, lifestyle attractions, and high return potential linked to the location's growth prospects at Kamkole, adjacent to Woxsen University, with NH-65 connectivity and access to the RRR & NIMZ growth corridor.",
+      "Supraja IRIS brings together plotted ownership, lifestyle attractions, and high return potential linked to the location's growth prospects at Kamkole, adjacent to Woxsen University, abutting NH-65 (Mumbai Highway) in the RRR & NIMZ growth corridor.",
     lastParagraph:
       "For investors and families exploring resort plots near Hyderabad, Supraja IRIS offers a distinctive project environment shaped by recreation, infrastructure, and future growth potential.",
     synonyms: [

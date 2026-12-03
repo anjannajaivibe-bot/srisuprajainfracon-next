@@ -48,7 +48,7 @@ const projectSeo: Record<ProjectSlug, ProjectSeo> = {
     focusKeyword: "Supraja IRIS Resort Plots Near Hyderabad",
     title: "Supraja IRIS Resort Plots Near Hyderabad | Kamkole",
     description:
-      "Explore Supraja IRIS resort plots near Kamkole and NH-65. Review the current development, planned amenities and phase-specific approval records.",
+      "Explore Supraja IRIS resort plots at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway). Review the current development, planned amenities and phase-specific approval records.",
     ogImage: `${SITE_URL}/og/supraja-iris-og.webp`,
     location: "Marpalle, Vikarabad, Telangana",
     latitude: 17.631095215457595,
@@ -97,7 +97,7 @@ const projectSeo: Record<ProjectSlug, ProjectSeo> = {
     focusKeyword: "Bridge County Open Plots at Kamkole",
     title: "Bridge County Open Plots at Kamkole | Supraja IRIS",
     description:
-      "Explore Bridge County plots at Kamkole near NH-65. Request a current payment schedule, review phase-specific approval records and plan a site visit.",
+      "Explore Bridge County plots at Kamkole, adjacent to Woxsen University within the NH-65-abutting Supraja IRIS mega project. Request a current payment schedule, review phase-specific approval records and plan a site visit.",
     ogImage: `${SITE_URL}/og/bridge-county-og.webp`,
     location: "Kamkole, Telangana",
     latitude: 17.6377793524897,
@@ -137,7 +137,7 @@ const projectSeo: Record<ProjectSlug, ProjectSeo> = {
       {
         question: "Where is Bridge County located?",
         answer:
-          "Bridge County is located at Kamkole adjacent to Woxsen University with connectivity toward NH-65 and Hyderabad growth corridors.",
+          "Bridge County is located at Kamkole, adjacent to Woxsen University, within the NH-65-abutting Supraja IRIS mega project in the RRR & NIMZ growth corridor.",
       },
     ],
   },

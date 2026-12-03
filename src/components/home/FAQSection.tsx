@@ -14,7 +14,7 @@ const faqs = [
   {
     question: "Which open plots are adjacent to Woxsen University and connected to NH-65?",
     answer:
-      "Supraja IRIS and Bridge County are located at Kamkole near Sadashivapet, adjacent to Woxsen University with access to NH-65. Bridge County is a plotted enclave within the larger Supraja IRIS development.",
+      "Supraja IRIS is located at Kamkole near Sadashivapet, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway). Bridge County is a plotted enclave within this highway-abutting mega project, adjacent to Woxsen University.",
   },
   {
     question: "What documents should buyers verify before purchasing a plot?",

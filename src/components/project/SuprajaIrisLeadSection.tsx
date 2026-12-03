@@ -51,7 +51,7 @@ export default function SuprajaIrisLeadSection() {
                 Location
               </p>
               <p className="mt-1 font-bold text-[#07111F]">
-                Kamkole, near Sadashivapet and NH-65
+                Kamkole, adjacent to Woxsen University, abutting NH-65 (Mumbai Highway)
               </p>
             </div>
           </div>

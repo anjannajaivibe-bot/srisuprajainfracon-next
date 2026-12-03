@@ -41,7 +41,7 @@ export const projects: Project[] = [
     reraNo: "P02100009249",
 
     shortDescription:
-      "Own resort-inspired open plots at Supraja IRIS, an approximately 350-acre master-planned destination with around 4,000 units, adjacent to Woxsen University in the RRR & NIMZ growth corridor. Lemon Tree Resort and Water Villas are under construction, with leisure attractions planned.",
+      "Own resort-inspired open plots at Supraja IRIS, an approximately 350-acre master-planned destination with around 4,000 units, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway) in the RRR & NIMZ growth corridor. Lemon Tree Resort and Water Villas are under construction, with leisure attractions planned.",
 
     image: irisImage,
 
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       "Water & Amusement Theme Parks Planned",
       "Go-Karting planned",
       "Water Villas under construction",
-      "Adjacent to Woxsen University | NH-65 Connectivity",
+      "Adjacent to Woxsen University | Abutting NH-65 (Mumbai Highway)",
     ],
 
     link: "/projects/supraja-iris-resort-plots",
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     reraNo: "P01100009141",
 
     shortDescription:
-      "Own your plot in Bridge County, a 15-acre enclave with 211 plots within Supraja IRIS, adjacent to Woxsen University with access to NH-65. Explore the 0% interest Easy EMI plan starting from ₹25,000 per month, with upfront and periodic additional payments. Terms apply.",
+      "Own your plot in Bridge County, a 15-acre enclave with 211 plots within the NH-65-abutting Supraja IRIS mega project, adjacent to Woxsen University. Explore the 0% interest Easy EMI plan starting from ₹25,000 per month, with upfront and periodic additional payments. Terms apply.",
 
     image: bridgeImage,
 
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       "Sales Open",
       "15-acre plotted layout",
       "211 well-planned open plots",
-      "Adjacent to Woxsen University | NH-65 Connectivity",
+      "Adjacent to Woxsen University | Within NH-65-Abutting Supraja IRIS",
       "Near NIMZ Zaheerabad corridor",
     ],
 

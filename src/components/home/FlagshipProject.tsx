@@ -45,8 +45,8 @@ const attractions = [
   },
   {
     icon: "📍",
-    title: "Adjacent to Woxsen University | NH-65 Connectivity",
-    desc: "The project is at Kamkole, adjacent to Woxsen University and connected to the NH-65 corridor.",
+    title: "Adjacent to Woxsen University | Abutting NH-65 (Mumbai Highway)",
+    desc: "The project is at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway).",
   },
 ];
 
@@ -73,7 +73,7 @@ const FlagshipProject = () => {
 
           <p className="mx-auto mt-5 max-w-3xl text-muted-foreground">
             Supraja IRIS is a <strong>350-acre resort-style plotted development</strong>{" "}
-            at Kamkole, adjacent to Woxsen University and connected to NH-65. The
+            at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway). The
             project combines approved open plots with resort and recreation facilities
             at different stages of development.
           </p>
