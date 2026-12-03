@@ -41,7 +41,7 @@ const heroCopy: Record<
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
-      "Own a plot in a resort-inspired destination with Lemon Tree Resort and Water Villas under construction, and water theme park, amusement park and other leisure attractions planned.",
+      "Own a plot in a resort-inspired destination with Lemon Tree Resort and Water Villas under construction, and a Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting planned.",
     tags: [
       "DTCP Layout Record", 
       "TG RERA Record", 
@@ -59,7 +59,7 @@ const heroCopy: Record<
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
-      "Own a plot in a resort-inspired destination with Lemon Tree Resort and Water Villas under construction, and water theme park, amusement park and other leisure attractions planned.",
+      "Own a plot in a resort-inspired destination with Lemon Tree Resort and Water Villas under construction, and a Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting planned.",
     tags: [
       "DTCP Layout Record", 
       "TG RERA Record", 

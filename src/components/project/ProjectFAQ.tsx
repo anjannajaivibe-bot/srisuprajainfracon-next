@@ -17,13 +17,13 @@ const getExtraFaqs = (slug: string): FaqItem[] => {
         question:
           "Why should I consider Supraja IRIS plots near Sadashivapet?",
         answer:
-          "Supraja IRIS offers open plots in Kamkole near Sadashivapet for investors and families seeking plotted ownership, strong NH-65 connectivity, planned lifestyle attractions, and long-term growth potential.",
+          "Supraja IRIS offers open plots in Kamkole near Sadashivapet for investors and families seeking plotted ownership, a location abutting NH-65, planned lifestyle attractions, and long-term growth potential.",
       },
       {
         question:
           "What lifestyle attractions are planned within Supraja IRIS?",
         answer:
-          "The Supraja IRIS master plan includes Lemon Tree Resort under construction, Water Villas under construction, and a Water Theme and Amusement Park under construction. A Go-Kart track is planned. Buyers should confirm the latest on-site progress before making a decision.",
+          "Lemon Tree Resort and Water Villas are under construction. The wider vision includes a planned Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting, alongside luxury rooms, premium villas, dining, wellness and business facilities.",
       },
       {
         question: "What is the current status of Lemon Tree Resort?",
@@ -34,13 +34,13 @@ const getExtraFaqs = (slug: string): FaqItem[] => {
         question:
           "What is the status of the water park, Water Villas, and Go-Kart track?",
         answer:
-          "The Water Theme and Amusement Park and Water Villas are under construction, while the Go-Kart track is planned. Current progress and expected timelines should be verified directly with Supraja Management.",
+          "Water Villas are under construction. The Water Theme Park, Amusement Park and Go-Kart track are planned. Confirm current progress and timelines with Supraja Management.",
       },
       {
         question:
           "How is Supraja IRIS connected to Woxsen University, NH-65, and NIMZ?",
         answer:
-          "Supraja IRIS is located at Kamkole near Sadashivapet, with access to NH-65 and proximity to Woxsen University. The wider region also benefits from the NIMZ and other emerging infrastructure and employment corridors.",
+          "Supraja IRIS is located at Kamkole near Sadashivapet, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway). The wider region also benefits from the NIMZ and other emerging infrastructure and employment corridors.",
       },
     ];
   }
@@ -48,7 +48,7 @@ const getExtraFaqs = (slug: string): FaqItem[] => {
   if (slug === "bridge-county") {
     return [
       {
-        question: "What is Bridge County near Woxsen University?",
+        question: "What is Bridge County adjacent to Woxsen University?",
         answer:
           "Bridge County is a dedicated 15-acre plotted enclave within the larger Supraja IRIS development at Kamkole, adjacent to Woxsen University.",
       },
@@ -60,7 +60,7 @@ const getExtraFaqs = (slug: string): FaqItem[] => {
       {
         question: "Who should consider investing in Bridge County plots?",
         answer:
-          "Bridge County may suit investors and families looking for open plots near Woxsen University, NH-65 connectivity, and the emerging Kamkole and Sadashivapet growth corridor.",
+          "Bridge County may suit investors and families looking for open plots adjacent to Woxsen University within the NH-65-abutting Supraja IRIS mega project, and the emerging Kamkole and Sadashivapet growth corridor.",
       },
     ];
   }

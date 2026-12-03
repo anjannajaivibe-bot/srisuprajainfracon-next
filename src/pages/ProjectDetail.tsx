@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import ProjectHero from "@/components/project/ProjectHero";
 import ProjectOverview from "@/components/project/ProjectOverview";
 import ProjectHighlights from "@/components/project/ProjectHighlights";
+import SuprajaIrisAmenities from "@/components/project/SuprajaIrisAmenities";
 import LemonTreeProgress from "@/components/project/LemonTreeProgress";
 import ProjectCTA from "@/components/project/ProjectCTA";
 import ProjectTestimonials from "@/components/project/ProjectTestimonials";
@@ -147,6 +148,7 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
 
         <ProjectOverview project={project} />
         <ProjectHighlights project={project} />
+        {project.slug === "supraja-iris-resort-plots" && <SuprajaIrisAmenities />}
 
         {project.slug === "supraja-iris-resort-plots" && <LemonTreeProgress />}
 

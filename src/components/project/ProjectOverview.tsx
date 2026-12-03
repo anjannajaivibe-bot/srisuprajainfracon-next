@@ -20,21 +20,21 @@ const overviewCopy: Record<
     label: "Supraja IRIS at Kamkole",
     title: "Approx. 350 Acres | Approx. 4,000 Units",
     description:
-      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University, with documented phase-specific DTCP and TG RERA approvals. The approx. 350-acre master plan includes approx. 4,000 units and resort and recreation facilities at different stages of construction and planning. The project is positioned along the RRR & NIMZ Growth Corridor.",
+      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with documented phase-specific DTCP and TG RERA approvals. The approx. 350-acre master plan includes approx. 4,000 units and Lemon Tree Resort and Water Villas under construction, with a planned Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting. The project is positioned along the RRR & NIMZ Growth Corridor.",
     closing: "",
   },
   "supraja-iris-resort-plots": {
     label: "Supraja IRIS at Kamkole",
     title: "Approx. 350 Acres | Approx. 4,000 Units",
     description:
-      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University, with documented phase-specific DTCP and TG RERA approvals. The approx. 350-acre master plan includes approx. 4,000 units and resort and recreation facilities at different stages of construction and planning. The project is positioned along the RRR & NIMZ Growth Corridor.",
+      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with documented phase-specific DTCP and TG RERA approvals. The approx. 350-acre master plan includes approx. 4,000 units and Lemon Tree Resort and Water Villas under construction, with a planned Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting. The project is positioned along the RRR & NIMZ Growth Corridor.",
     closing: "",
   },
   "bridge-county": {
     label: "15-Acre Enclave within Supraja IRIS",
     title: "211 Open Plots at Kamkole",
     description:
-      "Bridge County is a 15-acre plotted enclave within the larger Supraja IRIS development at Kamkole. It includes 211 plots and is located near Woxsen University with access to NH-65.",
+      "Bridge County is a 15-acre plotted enclave within the larger Supraja IRIS development at Kamkole. It includes 211 plots, adjacent to Woxsen University within the NH-65-abutting Supraja IRIS mega project.",
     closing: "",
   },
   "sindhu-sarovar": {

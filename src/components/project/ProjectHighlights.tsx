@@ -48,7 +48,7 @@ const projectHighlights: Record<string, HighlightSection> = {
       },
       {
         icon: BadgeCheck,
-        title: "DTCP & RERA Approved",
+        title: "DTCP & RERA Project Records",
         description:
           "Project approval references are displayed on the project page so buyers can verify the applicable records.",
       },
@@ -66,9 +66,14 @@ const projectHighlights: Record<string, HighlightSection> = {
       },
       {
         icon: Building2,
-        title: "Water & Amusement Parks Under Development",
+        title: "Water Theme Park & Amusement Park Planned",
         description:
-          "The water theme park and amusement park are currently being developed within the project.",
+          "The master plan includes a Water Theme Park with 13 brochure-listed attractions and a planned Amusement Park.",
+      },
+      {
+        icon: Landmark,
+        title: "Destination Wedding & Convention Centre Planned",
+        description: "The resort vision includes a Convention Centre, Banquet Hall, Waiting Lounge and Raised Activity Lawn for celebrations and events.",
       },
       {
         icon: Compass,
@@ -92,7 +97,7 @@ const projectHighlights: Record<string, HighlightSection> = {
         icon: MapPin,
         title: "Adjacent to Woxsen University",
         description:
-          "Supraja IRIS is at Kamkole, adjacent to Woxsen University and connected to the NH-65 corridor.",
+          "Supraja IRIS is at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway).",
       },
     ],
   },
@@ -107,13 +112,13 @@ const projectHighlights: Record<string, HighlightSection> = {
   "bridge-county": {
     heading: "Bridge County Project Features at Kamkole",
     intro:
-      "Bridge County is a 15-acre plotted enclave within the larger Supraja IRIS development, with 211 plots and access toward Woxsen University and NH-65.",
+      "Bridge County is a 15-acre plotted enclave within the larger Supraja IRIS development, with 211 plots adjacent to Woxsen University within the NH-65-abutting master project.",
     note:
       "Check current plot availability, applicable approval documents and the latest quoted price before booking.",
     items: [
       {
         icon: ShieldCheck,
-        title: "DTCP & RERA Approved",
+        title: "DTCP & RERA Project Records",
         description:
           "Approval references are provided for buyer review and independent verification.",
       },
@@ -127,7 +132,7 @@ const projectHighlights: Record<string, HighlightSection> = {
         icon: MapPin,
         title: "Adjacent to Woxsen University",
         description:
-          "The project is located at Kamkole near Woxsen University and the NH-65 corridor.",
+          "The project is located at Kamkole, adjacent to Woxsen University within the NH-65-abutting Supraja IRIS mega project.",
       },
       {
         icon: Road,
