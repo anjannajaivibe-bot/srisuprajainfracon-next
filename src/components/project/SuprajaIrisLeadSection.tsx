@@ -5,13 +5,13 @@ import ContactForm from "@/app/contact-us/ContactForm";
 const highlights = [
   {
     icon: BadgeCheck,
-    title: "DTCP & RERA Approved",
+    title: "DTCP & RERA Project Records",
     text: "Review the active phase approval details before your visit.",
   },
   {
     icon: Building2,
     title: "Development in Progress",
-    text: "Lemon Tree Resort, Water Villas and recreation components are at different stages of development.",
+    text: "Lemon Tree Resort and Water Villas are under construction, with recreation attractions planned.",
   },
   {
     icon: CalendarDays,
@@ -37,13 +37,11 @@ export default function SuprajaIrisLeadSection() {
             id="supraja-iris-enquiry-heading"
             className="mt-4 max-w-2xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-[#10233A] sm:text-5xl"
           >
-            Get Supraja IRIS Price, Availability and Site Visit Details
+            Find Your Resort Plot at Supraja IRIS
           </h2>
 
           <p className="mt-5 max-w-2xl text-lg leading-8 text-[#334155]">
-            Plots start from 165 sq. yards. Share your details to check current
-            inventory, regular pricing, available plot options and the next site
-            visit schedule.
+            Plots start from 165 sq. yards. Connect with our team for current pricing, available plots and a personalised site visit.
           </p>
 
           <div className="mt-7 inline-flex items-center gap-3 rounded-lg border border-[#D8C99D] bg-white px-5 py-4">

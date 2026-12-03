@@ -24,12 +24,10 @@ export default function ContactPageClient() {
             Connect With Sri Supraja Infracon
           </p>
           <h1 className="mx-auto max-w-5xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-7xl">
-            Let&apos;s Start the Conversation
+            Plan Your Site Visit with Sri Supraja Infracon
           </h1>
           <p className="mx-auto mt-6 max-w-4xl text-lg leading-relaxed text-slate-200">
-            Whether you&apos;re evaluating project options, coordinating a site visit,
-            or seeking further clarity, our team is on hand to offer informed guidance
-            and prompt assistance.
+            Find the right plot for your future home or investment. Speak to our team for project details, available plots, payment options and personalised site visit assistance.
           </p>
         </div>
       </section>

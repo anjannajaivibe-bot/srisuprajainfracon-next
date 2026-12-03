@@ -19,31 +19,31 @@ const ctaCopy: Record<
   }
 > = {
   "supraja-iris": {
-    eyebrow: "Strategic Project Consultation",
-    title: "Understand the Larger Vision of Supraja IRIS",
+    eyebrow: "Discover Supraja IRIS",
+    title: "Find Your Plot at Supraja IRIS",
     text:
-      "Connect with our team to review current availability, development progress, location strength, lifestyle components, and the long-term value framework of the project.",
-    whatsappText: "Discuss Supraja IRIS",
+      "Explore available resort plots, experience the development progress and discover the location advantages of the RRR & NIMZ growth corridor. Book your site visit with our team.",
+    whatsappText: "Enquire About Supraja IRIS",
   },
 
   "supraja-iris-resort-plots": {
-    eyebrow: "Strategic Project Consultation",
-    title: "Understand the Larger Vision of Supraja IRIS",
+    eyebrow: "Discover Supraja IRIS",
+    title: "Find Your Plot at Supraja IRIS",
     text:
-      "Connect with our team to review current availability, development progress, location strength, lifestyle components, and the long-term value framework of the project.",
-    whatsappText: "Discuss Supraja IRIS",
+      "Explore available resort plots, experience the development progress and discover the location advantages of the RRR & NIMZ growth corridor. Book your site visit with our team.",
+    whatsappText: "Enquire About Supraja IRIS",
   },
 
   "bridge-county": {
-    eyebrow: "Focused Investment Enquiry",
-    title: "Explore Bridge County in Person",
+    eyebrow: "0% Interest Easy EMI",
+    title: "Take the Next Step Towards Plot Ownership",
     text:
       "Speak with our project advisors for current plot availability, the 0% Easy EMI offer, complete payment-plan details and site visit assistance. We will explain the applicable terms directly based on your preferred plot.",
-    whatsappText: "Discuss Bridge County",
+    whatsappText: "Get EMI Details",
   },
 
   "sindhu-sarovar": {
-    eyebrow: "Project Clarity Assistance",
+    eyebrow: "Find Your Ideal Plot",
     title: "Explore Supraja Sindhu Sarovar in Person",
     text:
       "Understand location advantages, layout planning, infrastructure features, and current plot availability through a guided site visit.",

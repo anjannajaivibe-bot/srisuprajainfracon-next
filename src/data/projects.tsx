@@ -41,7 +41,7 @@ export const projects: Project[] = [
     reraNo: "P02100009249",
 
     shortDescription:
-      "Resort-inspired plotted development at Kamkole near Woxsen University, with phase-specific DTCP/TG RERA records, an approx. 350-acre master plan with approx. 4,000 units, Lemon Tree Resort under construction and planned leisure facilities.",
+      "Own resort-inspired open plots at Supraja IRIS, an approximately 350-acre master-planned destination with around 4,000 units, adjacent to Woxsen University in the RRR & NIMZ growth corridor. Lemon Tree Resort and Water Villas are under construction, with leisure attractions planned.",
 
     image: irisImage,
 
@@ -54,7 +54,7 @@ export const projects: Project[] = [
       "Sales Open",
       "Approx. 350 Acres | Approx. 4,000 Units",
       "Lemon Tree Resort under construction",
-      "Water & Amusement Theme Park Under Development",
+      "Water & Amusement Theme Parks Planned",
       "Go-Karting planned",
       "Water Villas under construction",
       "Adjacent to Woxsen University and NH-65",
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     reraNo: "P01100009141",
 
     shortDescription:
-      "Plotted enclave at Kamkole within Supraja IRIS, near Woxsen University and NH-65. Ask for the current written EMI schedule and verify the latest project-phase approval status.",
+      "Own your plot in Bridge County, a 15-acre enclave with 211 plots within Supraja IRIS, near Woxsen University and NH-65. Explore the 0% interest Easy EMI plan starting from ₹25,000 per month, with upfront and periodic additional payments. Terms apply.",
 
     image: bridgeImage,
 
@@ -87,9 +87,9 @@ export const projects: Project[] = [
       "Bridge County plotted layout at Kamkole near Woxsen University",
 
     highlights: [
-      "EMI Options: Confirm Current Terms",
-      "Request Current EMI Schedule",
-      "Payment Schedule Subject to Confirmation",
+      "0% Interest Easy EMI*",
+      "EMI from ₹25,000/Month*",
+      "36-Month Payment Plan*",
       "Sales Open",
       "15-acre plotted layout",
       "211 well-planned open plots",
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     reraNo: "P02100009951",
 
     shortDescription:
-      "Open plots at Mominpet with documented phase-specific DTCP and RERA references and plot sizes from 150 to 569 sq. yards, gated community planning, wide internal roads, landscaped parks and 100 ft road connectivity.",
+      "Find your ideal open plot at Mominpet, with sizes from 150 to 569 sq. yards, 100 ft road connectivity and a layout designed around wide internal roads, gated community infrastructure and landscaped parks.",
 
     image: sindhuImage,
 
@@ -158,7 +158,7 @@ export const projects: Project[] = [
 
     highlights: [
       "Affordable open plots at Indrakaran",
-      "Request applicable approval documents",
+      "Planned Community Infrastructure",
       "40, 33 & 30 Ft Roads",
       "100% Vastu Plots",
       "5 minutes to Outer Ring Road",

@@ -138,12 +138,11 @@ export default function CareersPage() {
               <Handshake size={15} /> Channel Partner Opportunity
             </div>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.35rem]">
-              Join Sri Supraja Infracon as a{" "}
+              Grow Your Real Estate Business as a{" "}
               <span className="text-amber-400">Channel Partner</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-slate-200">
-              Represent established real estate projects, connect genuine buyers
-              with suitable opportunities and grow with the support of our team.
+              Partner with Sri Supraja Infracon to market our plotted developments, connect serious buyers with suitable properties and build your real estate business with our project and sales support.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a

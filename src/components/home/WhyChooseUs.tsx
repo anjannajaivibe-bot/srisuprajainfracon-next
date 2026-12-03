@@ -11,7 +11,7 @@ import {
 const stats = [
   {
     icon: Landmark,
-    value: "24+",
+    value: "20+",
     label: "Years",
     text: "of Real Estate Legacy",
   },
@@ -38,12 +38,12 @@ const stats = [
 const reasons = [
   {
     icon: Landmark,
-    title: "24+ Years in Real Estate",
+    title: "Real Estate Development Since 2003",
     desc: "Experience across plotted developments, apartments, villas and residential projects in and around Hyderabad.",
   },
   {
     icon: MapPinned,
-    title: "Locations Explained Clearly",
+    title: "Strategic Project Locations",
     desc: "Review road access, nearby employment and education hubs, and development activity around each project before you visit.",
   },
   {
@@ -53,7 +53,7 @@ const reasons = [
   },
   {
     icon: Handshake,
-    title: "Site Visits Before Decisions",
+    title: "Personalised Site Visits",
     desc: "Our team can walk you through the site, current development, available plot options and project information before you decide.",
   },
   {
@@ -87,11 +87,11 @@ const WhyChooseUs = () => {
           </div>
 
           <h2 className="max-w-[660px] font-display text-4xl font-semibold leading-[1.08] tracking-tight text-[#071525] md:text-6xl">
-            What Buyers Can <span className="text-[#C48912]">Review Before They Decide</span>
+            Why Buyers Choose <span className="text-[#C48912]">Sri Supraja Infracon</span>
           </h2>
 
           <p className="mt-6 max-w-[530px] text-base leading-8 text-[#55616D] lg:mt-0">
-            Clear approval information, real project updates, practical location details and site visits that help buyers compare projects on facts.
+            Over two decades of real estate experience, thoughtfully planned projects, transparent documentation and personal assistance throughout your property purchase.
           </p>
         </div>
 

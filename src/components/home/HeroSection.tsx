@@ -62,12 +62,11 @@ const HeroSection = () => {
               <span className="block">Near Hyderabad</span>
             </h1>
             <p className="mt-6 text-[14px] leading-[1.8] text-[#485461] xl:mt-8 xl:text-[15px]">
-              Explore plotted developments across Kamkole, Sangareddy, Mominpet and
-              Indrakaran. Compare project-wise DTCP and RERA records, payment options and on-site development before planning a visit.
+              Discover resort-inspired open plots and residential layouts across Kamkole, Sangareddy, Mominpet and Indrakaran. Find the right plot for your future home or land investment with Sri Supraja Infracon, established in 2003.
             </p>
             <div className="mt-7 flex flex-wrap gap-3 xl:mt-9">
               <Link href="/contact-us" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#10233A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10233A]">
-                Plan a Site Visit <span aria-hidden="true">↗</span>
+                Book Your Site Visit <span aria-hidden="true">↗</span>
               </Link>
               <Link href="/projects" className="inline-flex min-h-12 items-center justify-center gap-3 border border-[#A98240]/55 bg-transparent px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10233A]">
                 Explore Projects <span aria-hidden="true">→</span>

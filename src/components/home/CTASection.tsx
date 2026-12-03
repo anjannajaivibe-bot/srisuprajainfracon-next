@@ -12,11 +12,11 @@ const CTASection = () => {
         </p>
 
         <h2 className="mb-5 font-display text-4xl font-semibold leading-[1.1] tracking-tight md:text-6xl">
-          See the Project Before You Decide
+          Your Next Property Decision Starts with a Site Visit
         </h2>
 
         <p className="max-w-xl text-base leading-8 text-slate-300">
-          Visit the site, review current development, compare available plots and ask our team about approvals, pricing and registration before making a decision.
+          Experience our projects in person. Our team will guide you through the layouts, location advantages, available plots and purchase options to help you find the right property.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-5 text-sm font-semibold">

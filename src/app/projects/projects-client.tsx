@@ -57,9 +57,7 @@ export default function ProjectsClient() {
             <p
               className="mx-auto mt-7 max-w-4xl text-lg leading-relaxed text-[#4B5563]"
             >
-              Explore our plotted developments across Kamkole, Mominpet,
-              Sangareddy and Indrakaran. Compare approval details, plot sizes,
-              current availability, brochures and site-visit options before you choose a project.
+              Discover our resort-inspired and residential open plots across Kamkole, Mominpet, Sangareddy and Indrakaran. Explore location advantages, plot sizes and purchase options, and book a site visit to find your ideal property.
             </p>
 
             <div

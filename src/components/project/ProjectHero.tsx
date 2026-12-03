@@ -41,7 +41,7 @@ const heroCopy: Record<
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
-      "Review the approvals, current construction, available plots, pricing and location before planning a site visit.",
+      "Own a plot in a resort-inspired destination with Lemon Tree Resort and Water Villas under construction, and water theme park, amusement park and other leisure attractions planned.",
     tags: [
       "DTCP Layout Record", 
       "TG RERA Record", 
@@ -59,7 +59,7 @@ const heroCopy: Record<
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
-      "Review the approvals, current construction, available plots, pricing and location before planning a site visit.",
+      "Own a plot in a resort-inspired destination with Lemon Tree Resort and Water Villas under construction, and water theme park, amusement park and other leisure attractions planned.",
     tags: [
       "DTCP Layout Record", 
       "TG RERA Record", 
@@ -79,9 +79,9 @@ const heroCopy: Record<
     description:
       "The layout includes 211 plots, 50 and 33 ft roads, underground utility planning and access toward Woxsen University and NH-65.",
     tags: [
-      "Request Current EMI Terms", 
-      "Payment Schedule on Request", 
-      "Payment Schedule Available",
+      "0% Interest Easy EMI*", 
+      "From ₹25,000/Month*", 
+      "36-Month Payment Plan*",
       "15 Acre Enclave",
       "211 Plots",
       "Near Woxsen University",
@@ -99,7 +99,7 @@ const heroCopy: Record<
     firstParagraph:
       "Sindhu Sarovar is a plotted development at Mominpet with documented DTCP and RERA project records.",
     description:
-      "The layout includes wide roads, electricity and drainage planning, landscaped areas and gated access. Buyers should verify the latest RERA status before purchase.",
+      "Choose from a range of plot sizes in a layout designed with wide roads, electricity and drainage infrastructure, landscaped areas and gated access.",
     tags: [
       "150-569 Sq. Yard Plots",
       "100 Ft Road Access",
@@ -121,7 +121,7 @@ const heroCopy: Record<
     description:
       "The project has road access toward ORR, IIT Hyderabad, ICRISAT, BHEL and Sangareddy, with blacktop roads, drainage, lighting and park provisions.",
     tags: [
-      "Check Approval Records",
+      "Residential Open Plots",
       "5 Min to ORR",
       "15 Min to IIT Hyderabad",
       "40, 33 & 30 Ft Roads",
@@ -148,7 +148,7 @@ const fallbackHero = {
 
 const premiumHeroStats: Record<string, any[]> = {
   "bridge-county": [
-    { icon: BadgeCheck, label: "DTCP & RERA", value: "Approved" },
+    { icon: BadgeCheck, label: "DTCP & RERA", value: "Project Records" },
     { icon: Ruler, label: "15", value: "Acres" },
     { icon: Award, label: "211", value: "Plots" },
     { icon: GraduationCap, label: "Adjacent", value: "Woxsen University" },
@@ -162,7 +162,7 @@ const premiumHeroStats: Record<string, any[]> = {
     { icon: Route, label: "Mominpet", value: "Location" },
   ],
   "subhash-meadows": [
-    { icon: BadgeCheck, label: "Approvals", value: "Verify Records" },
+    { icon: BadgeCheck, label: "Layout", value: "Open Plots" },
     { icon: Ruler, label: "30 Ft+", value: "Blacktop Roads" },
     { icon: Award, label: "Planned", value: "Amenities" },
     { icon: MapPinned, label: "15 Min", value: "IIT Hyderabad" },
@@ -344,7 +344,7 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
                   Starting from ₹25,000/Month*
                 </p>
                 <p className="mt-2 text-xs leading-5 text-[#55616D]">
-                  Ask about plot availability and the complete 0% interest payment schedule. Terms apply.
+                  36-month plan includes upfront and periodic additional payments. Eligibility, charges and written payment terms apply.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
                   <a href="tel:+919052996161" className="text-[#10233A] underline underline-offset-4 hover:text-[#987737]">Call for Details</a>
@@ -370,7 +370,7 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
               <Link
                 href="/contact-us"
                 className="inline-flex min-h-12 items-center justify-center bg-[#10233A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]"
-              >Request Plot Details</Link>
+              >Book Your Site Visit</Link>
               {project.availabilityMapUrl && (
                 <a
                   href={project.availabilityMapUrl}

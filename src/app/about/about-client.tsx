@@ -171,7 +171,7 @@ export default function AboutClient() {
             <p className="mt-8 max-w-xl text-base leading-[1.85] text-[#53606B] sm:text-lg">
               Sri Supraja Infracon is the real estate development wing of Supraja Group,
               with experience across plotted developments, apartments and villas in and
-              around Hyderabad. Current projects include approved open plot developments
+              around Hyderabad. Current projects include open plot developments
               at Kamkole, Mominpet and Indrakaran.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">

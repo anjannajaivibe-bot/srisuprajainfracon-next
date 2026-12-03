@@ -51,9 +51,7 @@ const ProjectsSection = () => {
           </h2>
 
           <p className="mt-8 max-w-[680px] text-base leading-8 text-[#555D64] lg:ml-auto lg:max-w-[490px]">
-            Compare our current projects by location, approval status, plot size,
-            price, connectivity and on-site development. Each project page includes
-            the details you need before arranging a site visit.
+            Explore our distinctive plotted developments near Hyderabad, from resort-inspired destinations to well-connected residential layouts. Find the location, plot size and ownership opportunity that suit your plans.
           </p>
         </div>
       </div>
@@ -160,7 +158,7 @@ const ProjectsSection = () => {
                       href={project.link}
                       className="inline-flex items-center justify-center rounded-sm bg-[#071525] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#A57B30]"
                     >
-                      View Project Details
+                      Explore {project.title}
                     </Link>
 
                     {project.availabilityMapUrl && (

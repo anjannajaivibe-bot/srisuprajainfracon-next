@@ -1,7 +1,7 @@
 export const projectContent = {
   "supraja-iris-resort-plots": {
     overview:
-      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across an approx. 350-acre master plan with approx. 4,000 units with open plots, villa plot options, Lemon Tree Resort and water villas under construction, water theme park and amusement park development, planned go-karting and a proposed destination event venue. Sales are open for buyers comparing approved open plots near Hyderabad, Woxsen University and the NH-65 corridor.",
+      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across an approx. 350-acre master plan with approx. 4,000 units with open plots, villa plot options, Lemon Tree Resort and water villas under construction, planned water theme park and amusement park, planned go-karting and a proposed destination event venue. Explore resort-inspired open plots near Hyderabad, adjacent to Woxsen University and the NH-65 corridor.",
 
     amenities: [
       "Contact us for current pricing and plot availability",
@@ -20,7 +20,7 @@ export const projectContent = {
       "Bank loan assistance available",
       "Spot registration support",
       "Lemon Tree Resort under construction",
-      "Water theme park under development",
+      "Water theme park planned",
       "Water villas under construction",
       "Destination wedding convention concept planned",
       "SPA, fitness and swimming pool concepts",
@@ -74,9 +74,9 @@ export const projectContent = {
       "Bridge County is a plotted development at Kamkole by Sri Supraja Infracon with documented DTCP and TG RERA project records. Spread across 15 acres with 211 plotted units, the project is located within the larger Supraja IRIS development near Woxsen University and NH-65, with clear-title documentation, planned infrastructure and bank loan assistance.",
 
     amenities: [
-      "Ask about the current EMI option and eligibility",
-      "Request the current written monthly payment schedule",
-      "Confirm written EMI terms, plot availability and eligibility with the sales team",
+      "0% interest Easy EMI plan (terms apply)",
+      "Monthly EMI starting from ₹25,000",
+      "36-month plan with upfront and periodic additional payments",
       "Sales open for selected plots",
       "24 hours security",
       "100% Vastu compliant plots",
@@ -133,7 +133,7 @@ export const projectContent = {
       {
         question: "Does Bridge County have a 0% EMI payment plan?",
         answer:
-          "An EMI option has been advertised previously. Contact the sales team to confirm the current written payment schedule, eligible plots, down payment and conditions before making a booking.",
+          "Bridge County offers a 0% interest Easy EMI plan starting from ₹25,000 per month over 36 months, with upfront and periodic additional payments. Contact our sales team for eligible plots, applicable charges and the complete written payment schedule.",
       },
       {
         question: "Are Bridge County plots available for booking?",
