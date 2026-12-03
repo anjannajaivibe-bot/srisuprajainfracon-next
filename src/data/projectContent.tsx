@@ -1,7 +1,7 @@
 export const projectContent = {
   "supraja-iris-resort-plots": {
     overview:
-      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across an approx. 350-acre master plan with approx. 4,000 units with open plots, villa plot options, Lemon Tree Resort and water villas under construction, planned water theme park and amusement park, planned go-karting and a proposed destination event venue. Explore resort-inspired open plots near Hyderabad, adjacent to Woxsen University and the NH-65 corridor.",
+      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across an approx. 350-acre master plan with approx. 4,000 units with open plots, villa plot options, Lemon Tree Resort and water villas under construction, planned water theme park and amusement park, planned go-karting and a proposed destination event venue. Explore resort-inspired open plots near Hyderabad, adjacent to Woxsen University with access to the NH-65 corridor.",
 
     amenities: [
       "Contact us for current pricing and plot availability",
@@ -71,7 +71,7 @@ export const projectContent = {
 
   "bridge-county": {
     overview:
-      "Bridge County is a plotted development at Kamkole by Sri Supraja Infracon with documented DTCP and TG RERA project records. Spread across 15 acres with 211 plotted units, the project is located within the larger Supraja IRIS development near Woxsen University and NH-65, with clear-title documentation, planned infrastructure and bank loan assistance.",
+      "Bridge County is a plotted development at Kamkole by Sri Supraja Infracon with documented DTCP and TG RERA project records. Spread across 15 acres with 211 plotted units, the project is located within the larger Supraja IRIS development adjacent to Woxsen University with access to NH-65, with clear-title documentation, planned infrastructure and bank loan assistance.",
 
     amenities: [
       "0% interest Easy EMI plan (terms apply)",
@@ -128,7 +128,7 @@ export const projectContent = {
       {
         question: "Where is Bridge County located?",
         answer:
-          "Bridge County is located at Kamkole near Woxsen University, with connectivity to NH-65 and toward NIMZ Zaheerabad.",
+          "Bridge County is located at Kamkole adjacent to Woxsen University, with connectivity to NH-65 and toward NIMZ Zaheerabad.",
       },
       {
         question: "Does Bridge County have a 0% EMI payment plan?",

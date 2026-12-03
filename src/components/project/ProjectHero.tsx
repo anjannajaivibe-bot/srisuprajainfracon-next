@@ -49,7 +49,7 @@ const heroCopy: Record<
       "Near NH-65",
     ],
     imageAlt:
-      "Supraja IRIS resort-inspired plotted development at Kamkole near Woxsen University",
+      "Supraja IRIS resort-inspired plotted development at Kamkole adjacent to Woxsen University",
   },
   "supraja-iris": {
     badge: "SUPRAJA IRIS • KAMKOLE",
@@ -67,7 +67,7 @@ const heroCopy: Record<
       "Near NH-65",
     ],
     imageAlt:
-      "Supraja IRIS resort-inspired plotted development at Kamkole near Woxsen University",
+      "Supraja IRIS resort-inspired plotted development at Kamkole adjacent to Woxsen University",
   },
   "bridge-county": {
     badge: "BRIDGE COUNTY • KAMKOLE",
@@ -77,14 +77,14 @@ const heroCopy: Record<
     firstParagraph:
       "Bridge County is a 15-acre plotted enclave within the larger Supraja IRIS development at Kamkole.",
     description:
-      "The layout includes 211 plots, 50 and 33 ft roads, underground utility planning and access toward Woxsen University and NH-65.",
+      "The layout includes 211 plots, 50 and 33 ft roads, underground utility planning and a location adjacent to Woxsen University with access to NH-65.",
     tags: [
       "0% Interest Easy EMI*", 
       "From ₹25,000/Month*", 
       "36-Month Payment Plan*",
       "15 Acre Enclave",
       "211 Plots",
-      "Near Woxsen University",
+      "Adjacent to Woxsen University",
       "50 & 33 Ft Roads",
       "Underground Infrastructure",
     ],

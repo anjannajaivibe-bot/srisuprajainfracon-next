@@ -70,7 +70,7 @@ const projectSeo: Record<ProjectSlug, ProjectSeo> = {
     keywords: [
       "premium resort plots near Hyderabad",
       "Kamkole open plots",
-      "RERA approved plots near Woxsen University",
+      "RERA approved plots adjacent to Woxsen University",
       "villa plots near NH-65",
       "gated community plots near Hyderabad",
       "resort-style plotted development",
@@ -116,7 +116,7 @@ const projectSeo: Record<ProjectSlug, ProjectSeo> = {
         "The reviewed Bridge County certificate states a period ending 30 October 2026, unless extended. Confirm any current TG RERA extension and the applicable DTCP layout release before booking.",
     },
     keywords: [
-      "luxury open plots near Woxsen University",
+      "luxury open plots adjacent to Woxsen University",
       "Kamkole luxury plots",
       "premium plotted development near Hyderabad",
       "RERA approved open plots",
@@ -137,7 +137,7 @@ const projectSeo: Record<ProjectSlug, ProjectSeo> = {
       {
         question: "Where is Bridge County located?",
         answer:
-          "Bridge County is located at Kamkole near Woxsen University with connectivity toward NH-65 and Hyderabad growth corridors.",
+          "Bridge County is located at Kamkole adjacent to Woxsen University with connectivity toward NH-65 and Hyderabad growth corridors.",
       },
     ],
   },

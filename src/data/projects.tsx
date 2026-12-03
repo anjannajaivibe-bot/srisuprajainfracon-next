@@ -46,7 +46,7 @@ export const projects: Project[] = [
     image: irisImage,
 
     imageAlt:
-      "Supraja IRIS Resort Plots at Kamkole near Woxsen University with Lemon Tree Resort under construction",
+      "Supraja IRIS Resort Plots at Kamkole adjacent to Woxsen University with Lemon Tree Resort under construction",
 
     highlights: [
       "Adjacent to Woxsen University",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       "Water & Amusement Theme Parks Planned",
       "Go-Karting planned",
       "Water Villas under construction",
-      "Adjacent to Woxsen University and NH-65",
+      "Adjacent to Woxsen University | NH-65 Connectivity",
     ],
 
     link: "/projects/supraja-iris-resort-plots",
@@ -79,12 +79,12 @@ export const projects: Project[] = [
     reraNo: "P01100009141",
 
     shortDescription:
-      "Own your plot in Bridge County, a 15-acre enclave with 211 plots within Supraja IRIS, near Woxsen University and NH-65. Explore the 0% interest Easy EMI plan starting from ₹25,000 per month, with upfront and periodic additional payments. Terms apply.",
+      "Own your plot in Bridge County, a 15-acre enclave with 211 plots within Supraja IRIS, adjacent to Woxsen University with access to NH-65. Explore the 0% interest Easy EMI plan starting from ₹25,000 per month, with upfront and periodic additional payments. Terms apply.",
 
     image: bridgeImage,
 
     imageAlt:
-      "Bridge County plotted layout at Kamkole near Woxsen University",
+      "Bridge County plotted layout at Kamkole adjacent to Woxsen University",
 
     highlights: [
       "0% Interest Easy EMI*",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       "Sales Open",
       "15-acre plotted layout",
       "211 well-planned open plots",
-      "Near NH-65 and Woxsen University",
+      "Adjacent to Woxsen University | NH-65 Connectivity",
       "Near NIMZ Zaheerabad corridor",
     ],
 

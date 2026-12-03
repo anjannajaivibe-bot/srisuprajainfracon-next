@@ -10,7 +10,7 @@ const projects = [
     location: "Kamkole, near Sadashivapet",
     approval: "DTCP/RERA documents: verify current phase status",
     description:
-      "A resort-inspired plotted development near Woxsen University and the NH-65 Mumbai Highway corridor, with project-specific approval details published on the project page.",
+      "A resort-inspired plotted development adjacent to Woxsen University with access to the NH-65 Mumbai Highway corridor, with project-specific approval details published on the project page.",
   },
   {
     name: "Bridge County",
@@ -18,7 +18,7 @@ const projects = [
     location: "Kamkole",
     approval: "DTCP & RERA records available",
     description:
-      "A plotted enclave in the broader Supraja IRIS environment, positioned near Woxsen University with project-specific DTCP and Telangana RERA details.",
+      "A plotted enclave in the broader Supraja IRIS environment, positioned adjacent to Woxsen University with project-specific DTCP and Telangana RERA details.",
   },
   {
     name: "Sindhu Sarovar",
@@ -93,7 +93,7 @@ export default function OpenPlotsResortsClient() {
               <p>
                 Supraja IRIS and Bridge County are positioned at Kamkole near
                 Sadashivapet, with access to the NH-65 Mumbai Highway corridor and
-                proximity to Woxsen University. Sindhu Sarovar is at Mominpet,
+                a location adjacent to Woxsen University. Sindhu Sarovar is at Mominpet,
                 while Subhash Meadows is at Indrakaran with connectivity toward
                 Sangareddy and IIT Hyderabad.
               </p>

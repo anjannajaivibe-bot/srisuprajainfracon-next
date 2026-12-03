@@ -45,7 +45,7 @@ const attractions = [
   },
   {
     icon: "📍",
-    title: "Near Woxsen University & NH-65",
+    title: "Adjacent to Woxsen University | NH-65 Connectivity",
     desc: "The project is at Kamkole, adjacent to Woxsen University and connected to the NH-65 corridor.",
   },
 ];

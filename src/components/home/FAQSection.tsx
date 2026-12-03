@@ -12,9 +12,9 @@ const faqs = [
       "Check the project approvals, title documents, road access, current construction, plot dimensions, pricing and registration process. For resort or recreation features, confirm whether each facility is completed, under construction or planned rather than relying only on promotional visuals.",
   },
   {
-    question: "Which open plots are near Woxsen University and NH-65?",
+    question: "Which open plots are adjacent to Woxsen University and connected to NH-65?",
     answer:
-      "Supraja IRIS and Bridge County are located at Kamkole near Sadashivapet, with access to Woxsen University and NH-65. Bridge County is a plotted enclave within the larger Supraja IRIS development.",
+      "Supraja IRIS and Bridge County are located at Kamkole near Sadashivapet, adjacent to Woxsen University with access to NH-65. Bridge County is a plotted enclave within the larger Supraja IRIS development.",
   },
   {
     question: "What documents should buyers verify before purchasing a plot?",
