@@ -1,7 +1,7 @@
 export const projectContent = {
   "supraja-iris-resort-plots": {
     overview:
-      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across an approx. 350-acre master plan with approx. 4,000 units with open plots, villa plot options, Lemon Tree Resort and water villas under construction, planned water theme park and amusement park, planned go-karting and a planned Destination Wedding & Convention Centre. Explore resort-inspired open plots near Hyderabad, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway).",
+      "Supraja IRIS Resort Plots is a resort-inspired plotted development at Kamkole near Sangareddy with documented phase-specific DTCP and TG RERA references. The project is planned across a master plan with open plots, villa plot options, Lemon Tree Resort and water villas under construction, planned water theme park and amusement park, planned go-karting and a planned Destination Wedding & Convention Centre. Explore resort-inspired open plots near Hyderabad, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway).",
 
     amenities: [
       "Contact us for current pricing and plot availability",

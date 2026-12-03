@@ -10,11 +10,11 @@ const projectCardCopy: Record<
   }
 > = {
   "supraja-iris-resort-plots": {
-    badge: "Flagship Plotted Development",
+    badge: "Flagship Resort & Lifestyle Development",
     alt: "Supraja IRIS resort-inspired plots in Kamkole",
   },
   "supraja-iris": {
-    badge: "Flagship Plotted Development",
+    badge: "Flagship Resort & Lifestyle Development",
     alt: "Supraja IRIS resort plots in Kamkole",
   },
   "bridge-county": {
@@ -172,6 +172,11 @@ const ProjectsSection = () => {
                       </a>
                     )}
 
+                    {(project.slug === "supraja-iris-resort-plots" || project.slug === "bridge-county") && (
+                      <Link href={project.slug === "bridge-county" ? "/projects/supraja-iris-resort-plots" : "/projects/bridge-county"} className="inline-flex items-center border-b border-[#C9A227] py-2 text-xs font-semibold text-[#725700]">
+                        {project.slug === "bridge-county" ? "Discover the IRIS Mega Project" : "Explore Bridge County EMI Plan"}
+                      </Link>
+                    )}
                     {project.brochure && (
                       <a
                         href={project.brochure}

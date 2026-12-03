@@ -37,7 +37,7 @@ const heroCopy: Record<
     badge: "SUPRAJA IRIS • KAMKOLE",
     h1: "Supraja IRIS Resort Plots at Kamkole",
     subtitle:
-      "An approx. 350-acre master plan with approx. 4,000 units, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with Lemon Tree Resort and Water Villas under construction.",
+      "A resort-inspired master development, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with Lemon Tree Resort and Water Villas under construction.",
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
@@ -55,7 +55,7 @@ const heroCopy: Record<
     badge: "SUPRAJA IRIS • KAMKOLE",
     h1: "Supraja IRIS Resort Plots at Kamkole",
     subtitle:
-      "An approx. 350-acre master plan with approx. 4,000 units, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with Lemon Tree Resort and Water Villas under construction.",
+      "A resort-inspired master development, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with Lemon Tree Resort and Water Villas under construction.",
     firstParagraph:
       "Supraja IRIS is a large plotted development at Kamkole with documented phase-specific approval references and resort facilities at different stages of development.",
     description:
@@ -174,9 +174,9 @@ const suprajaIrisStats = [
   { icon: Ruler, value: "Approx. 350", label: "Acres", text: "Master Plan" },
   {
     icon: MapPinned,
-    value: "Approx. 4,000",
+    value: "Around 4,000",
     label: "Units",
-    text: "Overall Development",
+    text: "Master Plan Vision",
   },
   {
     icon: Building2,

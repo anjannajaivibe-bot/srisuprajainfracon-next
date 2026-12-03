@@ -97,7 +97,7 @@ const currentProjects = [
   {
     name: "Supraja IRIS",
     location: "Kamkole",
-    detail: "Approx. 350 acres and approx. 4,000 units in the resort-style master plan",
+    detail: "Resort-inspired master development with hospitality and recreation facilities",
     href: "/projects/supraja-iris-resort-plots",
   },
   {

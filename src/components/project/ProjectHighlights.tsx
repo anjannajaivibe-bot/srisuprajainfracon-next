@@ -36,15 +36,15 @@ const projectHighlights: Record<string, HighlightSection> = {
   "supraja-iris-resort-plots": {
     heading: "Supraja IRIS Amenities and Current Development Status",
     intro:
-      "Review what is approved, what is under construction and what is planned within the approx. 350-acre Supraja IRIS development at Kamkole.",
+      "Review what is approved, what is under construction and what is planned within the Supraja IRIS development at Kamkole.",
     note:
       "Construction status and plot availability can change. Confirm the latest position with the project team during your site visit.",
     items: [
       {
         icon: Trees,
-        title: "Approx. 350-Acre Master Plan",
+        title: "Integrated Resort Master Plan",
         description:
-          "A large plotted development at Kamkole with approx. 4,000 units in the overall master plan.",
+          "A resort-inspired plotted development at Kamkole with dedicated phases and planned hospitality and leisure facilities.",
       },
       {
         icon: BadgeCheck,
@@ -104,7 +104,7 @@ const projectHighlights: Record<string, HighlightSection> = {
   "supraja-iris": {
     heading: "Supraja IRIS Amenities and Current Development Status",
     intro:
-      "Review what is approved, what is under construction and what is planned within the approx. 350-acre Supraja IRIS development at Kamkole.",
+      "Review what is approved, what is under construction and what is planned within the Supraja IRIS development at Kamkole.",
     note:
       "Construction status and plot availability can change. Confirm the latest position with the project team during your site visit.",
     items: [],

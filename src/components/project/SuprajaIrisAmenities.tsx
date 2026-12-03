@@ -1,3 +1,12 @@
+import SmartImage from "@/components/shared/SmartImage";
+
+const amenityImages: Record<string, { src: string; alt: string; caption: string }> = {
+  "Destination Wedding & Convention Centre": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-5.webp", alt: "Supraja IRIS destination wedding and convention venue concept", caption: "Planned venue concept" },
+  "Lemon Tree Resort | Luxury Accommodation": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-3.webp", alt: "Supraja IRIS Water Villas and premium resort accommodation concept", caption: "Proposed accommodation concept" },
+  "Water Theme Park": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-6.webp", alt: "Planned water theme park and amusement attractions at Supraja IRIS", caption: "Planned recreation concept" },
+  "Amusement Park & Go-Karting": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-7.webp", alt: "Proposed Go-Karting attraction at Supraja IRIS", caption: "Planned go-karting concept" },
+};
+
 const amenityGroups = [
   {
     "title": "Destination Wedding & Convention Centre",
@@ -112,10 +121,11 @@ export default function SuprajaIrisAmenities() {
       <div className="mx-auto max-w-7xl">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#987737]">The Supraja IRIS Lifestyle</p>
         <h2 id="iris-amenities-heading" className="max-w-4xl font-display text-4xl font-semibold leading-tight text-[#10233A] md:text-6xl">A Destination for Weddings, Holidays, Recreation &amp; Everyday Living</h2>
-        <p className="mt-6 max-w-4xl text-base leading-8 text-[#475569]">The approximately 350-acre Supraja IRIS master plan brings together resort-inspired plots, the 5-acre Lemon Tree Resort, Water Villas, a planned Destination Wedding &amp; Convention Centre, Water Theme Park, Amusement Park and Go-Karting. Explore the complete brochure-listed facilities and wider project vision below.</p>
+        <p className="mt-6 max-w-4xl text-base leading-8 text-[#475569]">The Supraja IRIS master plan brings together resort-inspired plots, the 5-acre Lemon Tree Resort, Water Villas, a planned Destination Wedding &amp; Convention Centre, Water Theme Park, Amusement Park and Go-Karting. Explore the complete brochure-listed facilities and wider project vision below.</p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {amenityGroups.map((group) => (
             <article key={group.title} className="min-w-0 rounded-lg border border-[#E5DED2] bg-white p-6 sm:p-8">
+              {amenityImages[group.title] && <figure className="mb-5"><SmartImage src={amenityImages[group.title].src} alt={amenityImages[group.title].alt} wrapperClassName="aspect-[16/10] rounded-md" sizes="(max-width: 767px) 100vw, 50vw" /><figcaption className="mt-2 text-xs text-[#475569]">{amenityImages[group.title].caption}</figcaption></figure>}
               <h3 className="font-display text-2xl font-semibold leading-tight text-[#10233A]">{group.title}</h3>
               <p className="mt-2 text-xs font-semibold leading-5 text-[#815F2C]">{group.status}</p>
               <ul className="mt-5 grid gap-x-6 gap-y-3 text-sm leading-6 text-[#475569] sm:grid-cols-2">

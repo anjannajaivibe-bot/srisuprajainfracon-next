@@ -41,7 +41,7 @@ export const projects: Project[] = [
     reraNo: "P02100009249",
 
     shortDescription:
-      "Own resort-inspired open plots at Supraja IRIS, an approximately 350-acre master-planned destination with around 4,000 units, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway) in the RRR & NIMZ growth corridor. Lemon Tree Resort and Water Villas are under construction, with a Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting planned.",
+      "Own resort-inspired open plots at Supraja IRIS, a master-planned lifestyle destination, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway) in the RRR & NIMZ growth corridor. Lemon Tree Resort and Water Villas are under construction, with a Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting planned.",
 
     image: irisImage,
 

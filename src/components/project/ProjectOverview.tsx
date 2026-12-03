@@ -18,16 +18,16 @@ const overviewCopy: Record<
 > = {
   "supraja-iris": {
     label: "Supraja IRIS at Kamkole",
-    title: "Approx. 350 Acres | Approx. 4,000 Units",
+    title: "A Resort-Inspired Destination at Kamkole",
     description:
-      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with documented phase-specific DTCP and TG RERA approvals. The approx. 350-acre master plan includes approx. 4,000 units and Lemon Tree Resort and Water Villas under construction, with a planned Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting. The project is positioned along the RRR & NIMZ Growth Corridor.",
+      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with documented phase-specific DTCP and TG RERA approvals. The wider master plan includes Lemon Tree Resort and Water Villas under construction, with a planned Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting. The project is positioned along the RRR & NIMZ Growth Corridor.",
     closing: "",
   },
   "supraja-iris-resort-plots": {
     label: "Supraja IRIS at Kamkole",
-    title: "Approx. 350 Acres | Approx. 4,000 Units",
+    title: "A Resort-Inspired Destination at Kamkole",
     description:
-      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with documented phase-specific DTCP and TG RERA approvals. The approx. 350-acre master plan includes approx. 4,000 units and Lemon Tree Resort and Water Villas under construction, with a planned Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting. The project is positioned along the RRR & NIMZ Growth Corridor.",
+      "Supraja IRIS is a plotted development at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway), with documented phase-specific DTCP and TG RERA approvals. The wider master plan includes Lemon Tree Resort and Water Villas under construction, with a planned Destination Wedding & Convention Centre, Water Theme Park, Amusement Park and Go-Karting. The project is positioned along the RRR & NIMZ Growth Corridor.",
     closing: "",
   },
   "bridge-county": {

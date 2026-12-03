@@ -4,12 +4,12 @@ import projectIris from "@/assets/project-iris.webp";
 
 const stats = [
   {
-    value: "350",
+    value: "Approx. 350",
     label: "Acres in the Master Plan",
   },
   {
-    value: "4000",
-    label: "Approx. Plotted Units",
+    value: "Around 4,000",
+    label: "Units Envisaged in the Master Plan",
   },
   {
     value: "Sales",
@@ -30,13 +30,13 @@ const attractions = [
   },
   {
     icon: "💒",
-    title: "Convention & Event Venue Planned",
+    title: "Destination Wedding & Convention Centre Planned",
     desc: "A venue for weddings, celebrations and larger gatherings is planned within the project.",
   },
   {
     icon: "🎢",
-    title: "Water Theme Park & Amusement Park Under Construction",
-    desc: "Both recreation facilities are currently under development within Supraja IRIS.",
+    title: "Water Theme Park & Amusement Park Planned",
+    desc: "Both recreation facilities are planned within the wider Supraja IRIS development.",
   },
   {
     icon: "🏁",
@@ -72,7 +72,7 @@ const FlagshipProject = () => {
           </h2>
 
           <p className="mx-auto mt-5 max-w-3xl text-muted-foreground">
-            Supraja IRIS is a <strong>350-acre resort-style plotted development</strong>{" "}
+            Supraja IRIS is a <strong>resort-style plotted development</strong>{" "}
             at Kamkole, adjacent to Woxsen University and abutting NH-65 (Mumbai Highway). The
             project combines approved open plots with resort and recreation facilities
             at different stages of development.

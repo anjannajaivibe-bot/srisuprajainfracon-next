@@ -7,6 +7,7 @@ import ProjectHero from "@/components/project/ProjectHero";
 import ProjectOverview from "@/components/project/ProjectOverview";
 import ProjectHighlights from "@/components/project/ProjectHighlights";
 import SuprajaIrisAmenities from "@/components/project/SuprajaIrisAmenities";
+import { IrisPhaseBreakdown, IrisBridgeConnection } from "@/components/project/IrisRelatedDevelopments";
 import LemonTreeProgress from "@/components/project/LemonTreeProgress";
 import ProjectCTA from "@/components/project/ProjectCTA";
 import ProjectTestimonials from "@/components/project/ProjectTestimonials";
@@ -147,6 +148,7 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
         )}
 
         <ProjectOverview project={project} />
+        {project.slug === "supraja-iris-resort-plots" && <IrisPhaseBreakdown />}
         <ProjectHighlights project={project} />
         {project.slug === "supraja-iris-resort-plots" && <SuprajaIrisAmenities />}
 
@@ -193,6 +195,7 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
           </div>
         </section>
 
+        {isKamkoleCorridor && <IrisBridgeConnection from={project.slug === "bridge-county" ? "bridge" : "iris"} />}
         <ProjectCTA project={project} />
       </main>
     </div>

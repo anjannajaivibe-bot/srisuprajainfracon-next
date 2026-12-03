@@ -110,7 +110,7 @@ export default function ProjectsClient() {
               </div>
 
               <div className="rounded-3xl border border-[#EFE7D3] bg-white p-6 shadow-sm">
-                <p className="text-3xl font-extrabold text-[#B88900]">350</p>
+                <p className="text-3xl font-extrabold text-[#B88900]">Approx. 350</p>
                 <p className="mt-2 text-sm font-bold text-[#374151]">
                   Acre Supraja IRIS master plan
                 </p>
