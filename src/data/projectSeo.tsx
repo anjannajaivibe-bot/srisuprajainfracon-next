@@ -107,7 +107,7 @@ export const projectSeo = {
       "Sindhu Sarovar planned project in Mominpet by Sri Supraja Infracon",
     internalLinks: [
       { label: "View all Sri Supraja projects", href: "/projects" },
-      { label: "Request Sindhu Sarovar details", href: "/contact-us/" },
+      { label: "Request Sindhu Sarovar details", href: "/contact-us?intent=project-enquiry&project=sindhu-sarovar" },
     ],
   },
 
@@ -135,7 +135,7 @@ export const projectSeo = {
       "Subhash Meadows well-connected project at Indrakaran near ORR Hyderabad",
     internalLinks: [
       { label: "Explore all Sri Supraja projects", href: "/projects" },
-      { label: "Plan a Subhash Meadows site visit", href: "/contact-us/" },
+      { label: "Plan a Subhash Meadows site visit", href: "/contact-us?intent=site-visit&project=subhash-meadows" },
     ],
   },
 } as const;

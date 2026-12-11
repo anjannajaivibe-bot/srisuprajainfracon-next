@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import SmartImage from "@/components/shared/SmartImage";
 import { getProjectSeo } from "@/data/projectSeo";
+import { enquiryContactHref } from "@/lib/enquiry-context";
 
 type ProjectHeroProps = {
   project: any;
@@ -260,6 +261,9 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
               <Link href="#supraja-iris-enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#10233A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]">
                 Request Plot Availability <Eye className="h-4 w-4" />
               </Link>
+              <Link href={enquiryContactHref("site-visit", project.slug)} className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] bg-white px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]">
+                Request a Site Visit
+              </Link>
               <a
                 href="https://suprajagroup.tranquilcrmp.in/mobileapp/newmaps/4"
                 target="_blank"
@@ -368,7 +372,7 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/contact-us"
+                href={enquiryContactHref("site-visit", project.slug)}
                 className="inline-flex min-h-12 items-center justify-center bg-[#10233A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]"
               >Book Your Site Visit</Link>
               {project.availabilityMapUrl && (

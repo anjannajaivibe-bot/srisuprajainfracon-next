@@ -24,8 +24,8 @@ const CTASection = () => {
             View Projects
           </Link>
 
-          <Link href="/contact-us" className="text-amber-300 underline">
-            Speak to Our Team
+          <Link href="/contact-us?intent=site-visit" className="text-amber-300 underline">
+            Request a Site Visit
           </Link>
 
           <a
@@ -34,7 +34,7 @@ const CTASection = () => {
             rel="noopener noreferrer"
             className="text-amber-300 underline"
           >
-            Schedule a Site Visit
+            WhatsApp for a Site Visit
           </a>
         </div>
       </div>

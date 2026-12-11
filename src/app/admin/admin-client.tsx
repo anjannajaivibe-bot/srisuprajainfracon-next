@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { formatLeadReceivedAt } from "@/lib/lead-received-at";
 
 type Activity = {
   id: string;
@@ -482,7 +483,7 @@ export default function AdminClient() {
                     <th className="p-4 text-left">WhatsApp Templates</th>
                     <th className="sticky right-0 z-30 bg-slate-100 p-4 text-left">Actions</th>
                     <th className="p-4 text-left">Timeline</th>
-                    <th className="p-4 text-left">Date</th>
+                    <th className="p-4 text-left">Received (IST)</th>
                   </tr>
                 </thead>
 
@@ -491,6 +492,7 @@ export default function AdminClient() {
                     const callUrl = `tel:${lead.phone}`;
                     const whatsappUrl = buildWhatsappUrl(lead.phone, "Hello, this is from Sri Supraja Infracon. Thank you for your enquiry.");
                     const saveState = noteSaveState[lead.id] || "idle";
+                    const receivedAt = formatLeadReceivedAt(lead.created_at);
                     const draft = noteDrafts[lead.id] || "";
                     const canSaveNote = draft.trim().length > 0;
 
@@ -634,7 +636,9 @@ export default function AdminClient() {
                           )}
                         </td>
 
-                        <td className="p-4 text-sm text-slate-500">{new Date(lead.created_at).toLocaleDateString()}</td>
+                        <td className="p-4 text-sm text-slate-500">
+                          {receivedAt ? <time dateTime={lead.created_at}>{receivedAt}</time> : "-"}
+                        </td>
                       </tr>
                     );
                   })}

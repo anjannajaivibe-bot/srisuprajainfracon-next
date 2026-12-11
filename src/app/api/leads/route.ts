@@ -2,6 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase";
 import {
+  LEAD_NAME_PATTERN,
+  MIN_LEAD_FORM_COMPLETION_MS,
+  normalizeLeadName,
+  normalizeLeadPhone,
+} from "@/lib/lead-form-validation";
+import {
   getLoggedInCrmUser,
   PRIMARY_ADMIN_EMAIL,
 } from "@/lib/admin-auth";
@@ -11,7 +17,6 @@ const adminEmail = PRIMARY_ADMIN_EMAIL;
 const MAX_REQUEST_BYTES = 8 * 1024;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
-const MIN_FORM_COMPLETION_MS = 1500;
 
 type RateLimitEntry = {
   count: number;
@@ -30,12 +35,11 @@ const leadSchema = z
   .object({
     name: z
       .string()
-      .trim()
-      .min(2, "Please enter your full name.")
-      .max(100, "Name is too long.")
-      .regex(
-        /^[\p{L}\p{M}][\p{L}\p{M}\s.'-]*$/u,
-        "Please enter a valid name."
+      .transform(normalizeLeadName)
+      .pipe(z.string()
+        .min(2, "Please enter your full name.")
+        .max(100, "Name is too long.")
+        .regex(LEAD_NAME_PATTERN, "Please enter a valid name.")
       ),
     phone: z
       .string()
@@ -75,9 +79,9 @@ const leadSchema = z
   })
   .strict();
 
-function jsonError(message: string, status: number, headers?: HeadersInit) {
+function jsonError(message: string, status: number, headers?: HeadersInit, code?: string) {
   return NextResponse.json(
-    { success: false, message },
+    { success: false, message, ...(code ? { code } : {}) },
     { status, headers }
   );
 }
@@ -156,18 +160,6 @@ function withCors(response: NextResponse, request: NextRequest) {
   }
 
   return response;
-}
-
-function normalizePhone(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  const normalized =
-    digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
-
-  if (!/^[6-9]\d{9}$/.test(normalized)) {
-    return null;
-  }
-
-  return normalized;
 }
 
 const salesTeam = [
@@ -342,14 +334,14 @@ async function handleLeadSubmission(request: NextRequest): Promise<NextResponse>
     try {
       body = JSON.parse(rawBody);
     } catch {
-      return jsonError("Invalid request body.", 400);
+      return jsonError("Invalid request body.", 400, undefined, "invalid_json");
     }
 
     const parsed = leadSchema.safeParse(body);
     if (!parsed.success) {
       const message =
         parsed.error.issues[0]?.message || "Please check the submitted details.";
-      return jsonError(message, 400);
+      return jsonError(message, 400, undefined, "invalid_input");
     }
 
     const {
@@ -374,15 +366,17 @@ async function handleLeadSubmission(request: NextRequest): Promise<NextResponse>
     }
 
     const elapsed = Date.now() - formStartedAt;
-    if (elapsed < MIN_FORM_COMPLETION_MS || elapsed > 24 * 60 * 60 * 1000) {
-      return jsonError("Please refresh the form and try again.", 400);
+    if (elapsed < MIN_LEAD_FORM_COMPLETION_MS || elapsed > 24 * 60 * 60 * 1000) {
+      return jsonError("Please try submitting the form again.", 400, undefined, "invalid_form_timing");
     }
 
-    const phone = normalizePhone(parsed.data.phone);
+    const phone = normalizeLeadPhone(parsed.data.phone);
     if (!phone) {
       return jsonError(
-        "Please enter a valid 10-digit Indian mobile number.",
-        400
+        "Please enter a valid 10-digit Indian mobile number. +91 is optional.",
+        400,
+        undefined,
+        "invalid_phone"
       );
     }
 

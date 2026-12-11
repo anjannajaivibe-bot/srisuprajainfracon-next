@@ -105,7 +105,7 @@ export default function ContactPageClient() {
             </div>
           </div>
 
-          <ContactForm />
+          <ContactForm useLinkContext />
         </div>
       </section>
 

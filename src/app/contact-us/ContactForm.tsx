@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { readEnquiryContext } from "@/lib/enquiry-context";
 import { BUYER_WHATSAPP_URL } from "@/lib/whatsapp-links";
+import {
+  classifyLeadFormResponse,
+  LEAD_NETWORK_ERROR,
+  MIN_LEAD_FORM_COMPLETION_MS,
+  prepareLeadContact,
+} from "@/lib/lead-form-validation";
 
 type ContactFormProps = {
   source?: string;
@@ -10,10 +17,10 @@ type ContactFormProps = {
   eyebrow?: string;
   title?: string;
   compact?: boolean;
+  useLinkContext?: boolean;
 };
 
 const UTM_KEY = "supraja_click_utm";
-const MIN_FORM_COMPLETION_MS = 1500;
 
 const clip = (value: string | null | undefined, max: number) =>
   (value || "").trim().slice(0, max);
@@ -49,7 +56,7 @@ function getLeadAttribution() {
       (gclid ? "cpc" : ""),
     utm_campaign:
       clip(params.get("utm_campaign") || stored.utm_campaign, 120) ||
-      (campaignId ? `google-ads-${campaignId}` : ""),
+      clip(campaignId ? `google-ads-${campaignId}` : "", 120),
     utm_content: clip(params.get("utm_content") || stored.utm_content, 120),
     utm_term: clip(params.get("utm_term") || stored.utm_term, 120),
     utm_campaign_id: campaignId,
@@ -63,6 +70,7 @@ export default function ContactForm({
   eyebrow = "Enquiry Form",
   title = "Request Site Visit / Project Details",
   compact = false,
+  useLinkContext = false,
 }: ContactFormProps) {
   const [form, setForm] = useState({
     name: "",
@@ -72,12 +80,29 @@ export default function ContactForm({
     comments: ""
   });
 
+  const [intent, setIntent] = useState("");
+  const initialProject = useRef("");
+  const projectChanged = useRef(false);
+  const submissionSource = intent === "site-visit" ? "website-site-visit-form" : source;
+
+  useEffect(() => {
+    if (!useLinkContext) return;
+    const context = readEnquiryContext(new URLSearchParams(window.location.search));
+    initialProject.current = context.project;
+    setIntent(context.intent);
+    if (!projectChanged.current) {
+      setForm((current) => ({ ...current, projectInterest: context.project }));
+    }
+  }, [useLinkContext]);
+
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [formStartedAt, setFormStartedAt] = useState(() => Date.now());
   const pathname = usePathname();
   const formRef = useRef<HTMLFormElement>(null);
+  const fieldId = useId();
+  const submissionInFlight = useRef(false);
   const viewTracked = useRef(false);
   const startTracked = useRef(false);
 
@@ -88,7 +113,7 @@ export default function ContactForm({
       new CustomEvent("supraja:analytics", {
         detail: {
           event_type: eventType,
-          link_text: reason ? `${source}:${reason}` : source,
+          link_text: reason ? `${submissionSource}:${reason}` : submissionSource,
           element_type: "form",
           element_id: formId,
         },
@@ -119,7 +144,7 @@ export default function ContactForm({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [formId, source]);
+  }, [formId, submissionSource]);
 
   const updateField = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -138,19 +163,27 @@ export default function ContactForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
 
     setSubmitted(false);
     setError("");
+    const prepared = prepareLeadContact(form.name, form.phone);
+    if (!prepared.ok) {
+      setError(prepared.message);
+      trackFormEvent("form_validation_error", prepared.reason);
+      return;
+    }
+
+    submissionInFlight.current = true;
     setLoading(true);
     trackFormEvent("form_submit_attempt");
     let failureCode = "network_or_client_error";
 
     try {
       const elapsed = Date.now() - formStartedAt;
-      if (elapsed < MIN_FORM_COMPLETION_MS) {
-        await new Promise((resolve) =>
-          window.setTimeout(resolve, MIN_FORM_COMPLETION_MS - elapsed),
-        );
+      const timingDelay = MIN_LEAD_FORM_COMPLETION_MS + 100 - elapsed;
+      if (timingDelay > 0) {
+        await new Promise((resolve) => window.setTimeout(resolve, timingDelay));
       }
 
       const response = await fetch("/api/leads", {
@@ -159,23 +192,29 @@ export default function ContactForm({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name: form.name,
-          phone: form.phone,
-          email: form.email,
+          name: prepared.name,
+          phone: prepared.phone,
+          email: form.email.trim(),
           message: form.comments,
           project: form.projectInterest || getProjectName(pathname || ""),
-          source,
+          source: submissionSource,
           website: "",
           formStartedAt,
           ...getLeadAttribution(),
         }),
       });
 
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        failureCode = `http_${response.status}`;
-        throw new Error(result.message || "Unable to submit enquiry.");
+      const result = classifyLeadFormResponse(
+        response.ok,
+        response.status,
+        await response.json().catch(() => null),
+      );
+      if (!result.saved) {
+        failureCode = result.reason;
+        if (result.reason === "http_400_invalid_form_timing") {
+          setFormStartedAt(Date.now());
+        }
+        throw new Error(result.message);
       }
 
       trackFormEvent("form_submit_success");
@@ -184,7 +223,7 @@ export default function ContactForm({
       setForm({
         name: "",
         phone: "",
-        projectInterest: "",
+        projectInterest: initialProject.current,
         email: "",
         comments: "",
       });
@@ -197,11 +236,12 @@ export default function ContactForm({
     } catch (err) {
       trackFormEvent("form_submit_error", failureCode);
       setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again.",
+        failureCode === "network_or_client_error"
+          ? LEAD_NETWORK_ERROR
+          : err instanceof Error ? err.message : LEAD_NETWORK_ERROR,
       );
     } finally {
+      submissionInFlight.current = false;
       setLoading(false);
     }
   };
@@ -230,11 +270,12 @@ export default function ContactForm({
 
       <div className={compact ? "grid gap-4" : "grid gap-5"}>
         <div>
-          <label className="mb-2 block font-semibold text-[#111827]">
+          <label htmlFor={`${fieldId}-name`} className="mb-2 block font-semibold text-[#111827]">
             Name *
           </label>
 
           <input
+            id={`${fieldId}-name`}
             name="name"
             value={form.name}
             onChange={updateField}
@@ -248,11 +289,12 @@ export default function ContactForm({
         </div>
 
         <div>
-          <label className="mb-2 block font-semibold text-[#111827]">
+          <label htmlFor={`${fieldId}-phone`} className="mb-2 block font-semibold text-[#111827]">
             Phone *
           </label>
 
           <input
+            id={`${fieldId}-phone`}
             name="phone"
             type="tel"
             value={form.phone}
@@ -269,14 +311,17 @@ export default function ContactForm({
 
         {!compact && (
           <div>
-            <label htmlFor={`${formId}-interest`} className="mb-2 block font-semibold text-[#111827]">
+            <label htmlFor={`${fieldId}-interest`} className="mb-2 block font-semibold text-[#111827]">
               Project of interest <span className="text-xs font-normal text-slate-500">(optional)</span>
             </label>
             <select
-              id={`${formId}-interest`}
+              id={`${fieldId}-interest`}
               name="projectInterest"
               value={form.projectInterest}
-              onChange={updateField}
+              onChange={(event) => {
+                projectChanged.current = true;
+                updateField(event);
+              }}
               className="w-full rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-[#111827] outline-none transition focus:border-[#8A6A26] focus:ring-2 focus:ring-[#D6B15C]/25"
             >
               <option value="">Help me compare projects</option>
@@ -293,11 +338,12 @@ export default function ContactForm({
           </summary>
           <div className="mt-4 grid gap-4">
         <div>
-          <label className="mb-2 block font-semibold text-[#111827]">
+          <label htmlFor={`${fieldId}-email`} className="mb-2 block font-semibold text-[#111827]">
             Email
           </label>
 
           <input
+            id={`${fieldId}-email`}
             name="email"
             type="email"
             value={form.email}
@@ -310,11 +356,12 @@ export default function ContactForm({
         </div>
 
         <div>
-          <label className="mb-2 block font-semibold text-[#111827]">
+          <label htmlFor={`${fieldId}-comments`} className="mb-2 block font-semibold text-[#111827]">
             Comments
           </label>
 
           <textarea
+            id={`${fieldId}-comments`}
             name="comments"
             value={form.comments}
             onChange={updateField}
@@ -337,7 +384,7 @@ export default function ContactForm({
           data-track-click="false"
           className="rounded-full bg-[#C9A227] px-7 py-4 font-bold text-[#07111F] transition hover:bg-[#07111F] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Submitting..." : "Request Project Details"}
+          {loading ? "Submitting..." : intent === "site-visit" ? "Request a Site Visit" : "Request Project Details"}
         </button>
 
         {submitted && (
@@ -356,7 +403,11 @@ export default function ContactForm({
             className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800"
             role="alert"
           >
-            {error}
+            <p>{error}</p>
+            <div className="mt-2 flex flex-wrap gap-4">
+              <a href="tel:+919052996161" className="underline">Call our team</a>
+              <a href={BUYER_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline">Continue on WhatsApp</a>
+            </div>
           </div>
         )}
 

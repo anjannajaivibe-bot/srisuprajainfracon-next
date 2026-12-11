@@ -2,6 +2,7 @@ import "../editorial-contact-partners.css";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ChannelPartnerFormButton from "@/components/forms/ChannelPartnerFormButton";
 import {
   Building2,
   CheckCircle2,
@@ -144,7 +145,8 @@ export default function CareersPage() {
             <p className="mt-5 max-w-lg text-base leading-7 text-slate-200">
               Partner with Sri Supraja Infracon to market our plotted developments, connect serious buyers with suitable properties and build your real estate business with our project and sales support.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ChannelPartnerFormButton />
               <a
                 href={WHATSAPP_URL}
                 data-track-label="Channel partner enquiry: WhatsApp"
@@ -152,7 +154,7 @@ export default function CareersPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-green-800"
               >
-                <MessageCircle size={18} /> Join as Channel Partner
+                <MessageCircle size={18} /> Enquire on WhatsApp
               </a>
               <a
                 href={`tel:${PHONE_NUMBER}`}
@@ -394,6 +396,7 @@ export default function CareersPage() {
               coordination and the process for getting started.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ChannelPartnerFormButton />
               <a
                 href={WHATSAPP_URL}
                 data-track-label="Channel partner enquiry: WhatsApp"
