@@ -1,3 +1,4 @@
+import { createDurableLeadEnvelope, classifyDurableLeadResult } from "@/lib/durable-lead-server";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase";
@@ -64,6 +65,7 @@ const leadSchema = z
       .regex(/^[a-z0-9_-]+$/i, "Invalid source."),
     website: z.string().max(0).optional().default(""),
     formStartedAt: z.number().int().positive(),
+    requestKey: z.uuid().optional(),
     // Optional campaign tracking data from website and landing-page forms.
     utm_source: z.string().trim().max(120).optional().default(""),
     utm_medium: z.string().trim().max(120).optional().default(""),
@@ -380,6 +382,22 @@ async function handleLeadSubmission(request: NextRequest): Promise<NextResponse>
       );
     }
 
+    if (process.env.INFRACON_DURABLE_CAPTURE_ENABLED === "1") {
+      // Allowlist only validated canonical customer fields, never client assignment or auth data.
+      const customer = {
+        name, phone, email: email || null, project: project || null, message: message || null, source,
+        utm_source: utm_source || null, utm_medium: utm_medium || null, utm_campaign: utm_campaign || null,
+        utm_content: utm_content || null, utm_term: utm_term || null,
+        utm_campaign_id: utm_campaign_id || null, gclid: gclid || null,
+      };
+      const envelope = createDurableLeadEnvelope(customer, parsed.data.requestKey, process.env.INFRACON_DURABLE_CAPTURE_HMAC_KEY);
+      if (!envelope) return jsonError("Unable to confirm the saved enquiry.", 503);
+      const result = await supabaseAdmin.rpc("persist_website_lead_v2", envelope).single();
+      const submission = classifyDurableLeadResult(result.data, Boolean(result.error));
+      if (!submission.ok) return jsonError(submission.message, submission.status);
+      return NextResponse.json(submission.body, { headers: { "Cache-Control": "no-store" } });
+    }
+
     const duplicateLead = await findDuplicateLead(phone);
     const nextAssignee = await getNextAssignee();
 
@@ -413,8 +431,8 @@ async function handleLeadSubmission(request: NextRequest): Promise<NextResponse>
       .select()
       .single();
 
-    if (error) {
-      console.error("Supraja website lead insert failed", error.code || "database_error");
+    if (error || !data?.id) {
+      console.error("Supraja website lead insert failed", error?.code || "database_error");
       return jsonError("We could not save your enquiry. Please try again or call our team.", 503);
     }
 
@@ -425,7 +443,7 @@ async function handleLeadSubmission(request: NextRequest): Promise<NextResponse>
         : `Lead created and assigned to ${assigned_to}.`
     );
 
-    return NextResponse.json({ success: true, lead: data });
+    return NextResponse.json({ success: true, lead: { id: data.id } }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json(
       { success: false, message: "Something went wrong." },

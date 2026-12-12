@@ -1,5 +1,7 @@
 "use client";
 
+import { chooseLeadAttempt, type LeadAttemptState } from "@/lib/durable-lead-attempt";
+
 import { useEffect, useRef, useState } from "react";
 import { Handshake, Phone, X } from "lucide-react";
 import { classifyLeadFormResponse, MIN_LEAD_FORM_COMPLETION_MS } from "@/lib/lead-form-validation";
@@ -11,6 +13,7 @@ export default function ChannelPartnerFormPopup() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", email: "" });
   const [formStartedAt, setFormStartedAt] = useState(() => Date.now());
+  const leadAttempt = useRef<LeadAttemptState>(null);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -71,10 +74,7 @@ export default function ChannelPartnerFormPopup() {
     try {
       const remaining = MIN_LEAD_FORM_COMPLETION_MS + 100 - (Date.now() - formStartedAt);
       if (remaining > 0) await new Promise((resolve) => window.setTimeout(resolve, remaining));
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const payload = {
           name: form.name,
           phone: form.phone,
           email: form.email,
@@ -83,7 +83,13 @@ export default function ChannelPartnerFormPopup() {
           source: "channel-partner-form",
           website: "",
           formStartedAt,
-        }),
+      };
+      const attempt = chooseLeadAttempt(leadAttempt.current, payload);
+      leadAttempt.current = attempt;
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, requestKey: attempt.key }),
       });
       const result = classifyLeadFormResponse(response.ok, response.status, await response.json().catch(() => null));
       if (!result.saved) {
@@ -100,6 +106,7 @@ export default function ChannelPartnerFormPopup() {
         },
       }));
       setSubmitted(true);
+      leadAttempt.current = null;
       setForm({ name: "", phone: "", email: "" });
       setFormStartedAt(Date.now());
     } catch (err) {

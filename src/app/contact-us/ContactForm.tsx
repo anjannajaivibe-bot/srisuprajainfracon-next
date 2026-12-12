@@ -1,5 +1,7 @@
 "use client";
 
+import { chooseLeadAttempt, type LeadAttemptState } from "@/lib/durable-lead-attempt";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { readEnquiryContext } from "@/lib/enquiry-context";
@@ -99,6 +101,7 @@ export default function ContactForm({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [formStartedAt, setFormStartedAt] = useState(() => Date.now());
+  const leadAttempt = useRef<LeadAttemptState>(null);
   const pathname = usePathname();
   const formRef = useRef<HTMLFormElement>(null);
   const fieldId = useId();
@@ -186,12 +189,7 @@ export default function ContactForm({
         await new Promise((resolve) => window.setTimeout(resolve, timingDelay));
       }
 
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+      const payload = {
           name: prepared.name,
           phone: prepared.phone,
           email: form.email.trim(),
@@ -201,7 +199,13 @@ export default function ContactForm({
           website: "",
           formStartedAt,
           ...getLeadAttribution(),
-        }),
+      };
+      const attempt = chooseLeadAttempt(leadAttempt.current, payload);
+      leadAttempt.current = attempt;
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, requestKey: attempt.key }),
       });
 
       const result = classifyLeadFormResponse(
@@ -219,6 +223,7 @@ export default function ContactForm({
 
       trackFormEvent("form_submit_success");
       setSubmitted(true);
+      leadAttempt.current = null;
 
       setForm({
         name: "",
