@@ -240,6 +240,29 @@ export default function BlogPage() {
         </Link>
       </section>
 
+      <section className="mx-auto max-w-7xl px-6 pt-12" aria-labelledby="plot-plans">
+        <h2 id="plot-plans" className="mb-5 text-2xl font-semibold text-[#10233A] md:text-3xl">
+          Find the Right Plot for Your Plans
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Explore by Budget", "open-plots-near-sadashivapet-under-30-lakhs"],
+            ["Flexible EMI Options", "open-plots-on-emi-in-hyderabad"],
+            ["Resort & Lifestyle Plots", "supraja-iris-resort-destination-near-hyderabad"],
+            ["Buy with Confidence", "documents-required-before-buying-a-plot-in-telangana"],
+          ].map(([label, slug]) => (
+            <Link
+              key={slug}
+              href={`/blog/${slug}`}
+              className="flex min-h-20 items-center justify-between gap-3 rounded-2xl bg-[#10233A] p-5 font-semibold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10233A]"
+            >
+              {label}
+              <span aria-hidden="true" className="text-xl text-[#E5C078]">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {priorityGuides.length > 0 && (
         <section className="mx-auto max-w-7xl px-6 pt-12" aria-labelledby="essential-buyer-guides">
           <div className="rounded-3xl border border-[#e5dcc7] bg-white p-7 shadow-sm md:p-9">
