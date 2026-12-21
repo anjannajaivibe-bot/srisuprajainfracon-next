@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { buildProjectPackMessage, buildWhatsappUrl, type ShareProject } from "@/lib/admin-whatsapp";
 import { formatLeadReceivedAt } from "@/lib/lead-received-at";
 
 type Activity = {
@@ -96,7 +97,9 @@ const whatsappTemplates = [
   },
 ];
 
-export default function AdminClient() {
+const PAGE_SIZE = 50;
+
+export default function AdminClient({ shareProjects }: { shareProjects: ShareProject[] }) {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -110,12 +113,25 @@ export default function AdminClient() {
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [noteSaveState, setNoteSaveState] = useState<Record<string, NoteSaveState>>({});
 
-  const fetchLeads = async () => {
+  const [page, setPage] = useState(0);
+  const [activities, setActivities] = useState<Activity[] | null>(null);
+  const [timelineError, setTimelineError] = useState("");
+  const [refreshVersion, setRefreshVersion] = useState(0);
+  const activeFetch = useRef<AbortController | null>(null);
+  const lastFetch = useRef(0);
+
+  const fetchLeads = useCallback(async () => {
+    activeFetch.current?.abort();
+    const controller = new AbortController();
+    activeFetch.current = controller;
+    lastFetch.current = Date.now();
     try {
-      const res = await fetch("/api/leads", { cache: "no-store" });
+      const res = await fetch("/api/leads?view=summary", { cache: "no-store", signal: controller.signal });
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.message || "Unable to refresh leads.");
+      if (controller.signal.aborted) return;
       setLoadError("");
+      setRefreshVersion(value => value + 1);
       {
         const nextLeads: Lead[] = data.leads || [];
         setLeads(nextLeads);
@@ -131,31 +147,50 @@ export default function AdminClient() {
 
         if (data.user?.email) {
           setUserName(userMap[data.user.email] || data.user.name || "User");
-          setUserRole(data.user.role || "sales");
+          setUserRole(data.user.isAdmin ? "admin" : data.user.role || "sales");
         }
       }
     } catch (error) {
-      setLoadError(error instanceof Error ? error.message : "Unable to load leads.");
+      if (!controller.signal.aborted) setLoadError(error instanceof Error ? error.message : "Unable to load leads.");
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
+      if (activeFetch.current === controller) activeFetch.current = null;
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchLeads();
+    const initialLoad = window.setTimeout(() => void fetchLeads(), 0);
     // Avoid network requests in background tabs; refresh on return.
     const refreshOnVisibility = () => {
-      if (!document.hidden) void fetchLeads();
+      if (!document.hidden && !activeFetch.current && Date.now() - lastFetch.current >= 60000) void fetchLeads();
     };
     document.addEventListener("visibilitychange", refreshOnVisibility);
     const interval = window.setInterval(() => {
-      if (!document.hidden) void fetchLeads();
+      if (!document.hidden && !activeFetch.current && Date.now() - lastFetch.current >= 60000) void fetchLeads();
     }, 60000);
     return () => {
+      window.clearTimeout(initialLoad);
+      activeFetch.current?.abort();
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", refreshOnVisibility);
     };
-  }, []);
+  }, [fetchLeads]);
+
+  useEffect(() => {
+    if (!openTimeline) return;
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const res = await fetch(`/api/leads?leadId=${encodeURIComponent(openTimeline)}`, { cache: "no-store", signal: controller.signal });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error("Unable to load activity history.");
+        if (!controller.signal.aborted) { setActivities(data.activities || []); setTimelineError(""); }
+      } catch {
+        if (!controller.signal.aborted) setTimelineError("Unable to load activity history.");
+      }
+    })();
+    return () => controller.abort();
+  }, [openTimeline, refreshVersion]);
 
   const updateLead = async (
     id: string,
@@ -234,40 +269,29 @@ export default function AdminClient() {
       current.map((item) => (item.id === id ? updatedLead : item))
     );
 
-    await fetch("/api/leads", {
-      method: "PATCH",
-      keepalive: true,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id,
-        status: updatedLead.status,
-        notes: updatedLead.notes,
-        follow_up_date: updatedLead.follow_up_date,
-        assigned_to: updatedLead.assigned_to,
-        last_contacted_at: updatedLead.last_contacted_at,
-        contact_method: method,
-      }),
-    });
-
-    await fetchLeads();
+    try {
+      const res = await fetch("/api/leads", {
+        method: "PATCH",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id,
+          contact_method: method,
+          contact_only: true,
+        }),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) throw new Error("Contact activity could not be saved.");
+      await fetchLeads();
+    } catch {
+      await fetchLeads();
+      setLoadError("Contact activity could not be confirmed. Please check the timeline before retrying.");
+    }
   };
 
-  const handleContactClick = async (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    leadId: string,
-    method: "Call" | "WhatsApp",
-    url: string,
-    openInNewTab = false
-  ) => {
-    event.preventDefault();
-    await markContacted(leadId, method);
-
-    if (openInNewTab) {
-      window.open(url, "_blank", "noopener,noreferrer");
-      return;
-    }
-
-    window.location.href = url;
+  // Let the anchor open synchronously; saving CRM activity must not delay WhatsApp or Call.
+  const handleContactClick = (leadId: string, method: "Call" | "WhatsApp") => {
+    void markContacted(leadId, method);
   };
 
   const filteredLeads = useMemo(() => {
@@ -284,6 +308,10 @@ export default function AdminClient() {
       );
     });
   }, [leads, search, statusFilter, projectFilter, assigneeFilter]);
+
+  const pageCount = Math.max(1, Math.ceil(filteredLeads.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const visibleLeads = filteredLeads.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
 
   const stats = useMemo(() => {
     const today = new Date();
@@ -356,12 +384,6 @@ export default function AdminClient() {
   const logout = async () => {
     await fetch("/api/admin-logout", { method: "POST" });
     window.location.href = "/admin/login";
-  };
-
-  const buildWhatsappUrl = (phone: string, text: string) => {
-    const cleanPhone = phone.replace(/\D/g, "");
-    const whatsappPhone = cleanPhone.startsWith("91") ? cleanPhone : `91${cleanPhone}`;
-    return `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(text)}`;
   };
 
   const getStatusClassName = (status: string) => {
@@ -438,23 +460,23 @@ export default function AdminClient() {
         <div className="mb-6 grid gap-4 rounded-3xl bg-white p-5 shadow md:grid-cols-4">
           <input
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); setPage(0); }}
             placeholder="Search by name, phone, email, project or assignee"
             className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]"
           />
 
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
+          <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(0); }} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
             <option value="All">All Statuses</option>
             {statuses.map((status) => <option key={status} value={status}>{status}</option>)}
           </select>
 
-          <select value={projectFilter} onChange={(e) => setProjectFilter(e.target.value)} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
+          <select value={projectFilter} onChange={(e) => { setProjectFilter(e.target.value); setPage(0); }} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
             <option value="All">All Projects</option>
             {projects.map((project) => <option key={project} value={project}>{project}</option>)}
           </select>
 
           {userRole === "admin" && (
-            <select value={assigneeFilter} onChange={(e) => setAssigneeFilter(e.target.value)} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
+            <select value={assigneeFilter} onChange={(e) => { setAssigneeFilter(e.target.value); setPage(0); }} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
               <option value="All">All Assignees</option>
               {salesTeam.map((person) => <option key={person} value={person}>{person}</option>)}
             </select>
@@ -488,9 +510,9 @@ export default function AdminClient() {
                 </thead>
 
                 <tbody>
-                  {filteredLeads.map((lead) => {
+                  {visibleLeads.map((lead) => {
                     const callUrl = `tel:${lead.phone}`;
-                    const whatsappUrl = buildWhatsappUrl(lead.phone, "Hello, this is from Sri Supraja Infracon. Thank you for your enquiry.");
+                    const whatsappUrl = buildWhatsappUrl(lead.phone, shareProjects.length === 2 ? buildProjectPackMessage(lead.name, shareProjects) : "Hello, this is from Sri Supraja Infracon. Thank you for your enquiry.");
                     const saveState = noteSaveState[lead.id] || "idle";
                     const receivedAt = formatLeadReceivedAt(lead.created_at);
                     const draft = noteDrafts[lead.id] || "";
@@ -589,7 +611,7 @@ export default function AdminClient() {
                                   href={url}
                                   target="_blank"
                                   rel="noreferrer"
-                                  onClick={(event) => handleContactClick(event, lead.id, "WhatsApp", url, true)}
+                                  onClick={() => handleContactClick(lead.id, "WhatsApp")}
                                   className="rounded-full bg-green-600 px-4 py-2 text-center text-xs font-semibold text-white"
                                 >
                                   {template.label}
@@ -601,10 +623,10 @@ export default function AdminClient() {
 
                         <td className="sticky right-0 z-20 bg-white p-4">
                           <div className="flex flex-col gap-2">
-                            <a href={callUrl} onClick={(event) => handleContactClick(event, lead.id, "Call", callUrl, false)} className="rounded-full bg-slate-900 px-4 py-2 text-center text-sm font-semibold text-white">
+                            <a href={callUrl} onClick={() => handleContactClick(lead.id, "Call")} className="rounded-full bg-slate-900 px-4 py-2 text-center text-sm font-semibold text-white">
                               Call
                             </a>
-                            <a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={(event) => handleContactClick(event, lead.id, "WhatsApp", whatsappUrl, true)} className="rounded-full bg-green-600 px-4 py-2 text-center text-sm font-semibold text-white">
+                            <a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => handleContactClick(lead.id, "WhatsApp")} className="rounded-full bg-green-600 px-4 py-2 text-center text-sm font-semibold text-white">
                               WhatsApp
                             </a>
                           </div>
@@ -612,7 +634,7 @@ export default function AdminClient() {
 
                         <td className="p-4">
                           <button
-                            onClick={() => setOpenTimeline(openTimeline === lead.id ? null : lead.id)}
+                            onClick={() => { setActivities(null); setTimelineError(""); setOpenTimeline(openTimeline === lead.id ? null : lead.id); }}
                             className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700"
                           >
                             View
@@ -620,11 +642,15 @@ export default function AdminClient() {
 
                           {openTimeline === lead.id && (
                             <div className="mt-3 w-64 rounded-2xl border border-slate-200 bg-white p-3 shadow">
-                              {(lead.activities || []).length === 0 ? (
+                              {timelineError ? (
+                                <p role="alert" className="text-sm text-red-700">{timelineError}</p>
+                              ) : activities === null ? (
+                                <p className="text-sm text-slate-500">Loading activity…</p>
+                              ) : activities.length === 0 ? (
                                 <p className="text-sm text-slate-500">No activity yet.</p>
                               ) : (
                                 <div className="space-y-3">
-                                  {(lead.activities || []).map((activity) => (
+                                  {activities.map((activity) => (
                                     <div key={activity.id}>
                                       <p className="text-sm font-medium text-slate-800">{activity.activity}</p>
                                       <p className="text-xs text-slate-500">{new Date(activity.created_at).toLocaleString()}</p>
@@ -646,6 +672,16 @@ export default function AdminClient() {
               </table>
 
               {filteredLeads.length === 0 && <div className="p-10 text-center text-slate-500">No leads available.</div>}
+            </div>
+          )}
+          {!loading && filteredLeads.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t p-4 text-sm">
+              <span>Showing {currentPage * PAGE_SIZE + 1}–{Math.min((currentPage + 1) * PAGE_SIZE, filteredLeads.length)} of {filteredLeads.length} leads</span>
+              <div className="flex items-center gap-3">
+                <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="rounded-lg border px-3 py-2 disabled:opacity-40">Previous</button>
+                <span>Page {currentPage + 1} of {pageCount}</span>
+                <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)} className="rounded-lg border px-3 py-2 disabled:opacity-40">Next</button>
+              </div>
             </div>
           )}
         </div>

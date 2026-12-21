@@ -1,8 +1,15 @@
 import AdminClient from "./admin-client";
-import { getLoggedInCrmUser } from "@/lib/admin-auth";
+import { projects } from "@/data/projects";
+import type { ShareProject } from "@/lib/admin-whatsapp";
+import { PRIMARY_ADMIN_EMAIL, getLoggedInCrmUser } from "@/lib/admin-auth";
 
 export default async function AdminPage() {
   const currentUser = await getLoggedInCrmUser();
+  const shareProjects: ShareProject[] = currentUser?.email === PRIMARY_ADMIN_EMAIL
+    ? projects.filter(project => ["supraja-iris", "bridge-county"].includes(project.id))
+      .flatMap(({ title, link, brochure, availabilityMapUrl }) => brochure && availabilityMapUrl
+        ? [{ title, link, brochure, availabilityMapUrl }] : [])
+    : [];
   return (
     <>
       <nav className="border-b border-slate-800 bg-slate-950 px-6 py-3 text-sm text-white">
@@ -33,7 +40,7 @@ export default async function AdminPage() {
           )}
         </div>
       </nav>
-      <AdminClient />
+      <AdminClient shareProjects={shareProjects} />
     </>
   );
 }

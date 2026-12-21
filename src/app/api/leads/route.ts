@@ -216,7 +216,7 @@ async function findDuplicateLead(phone: string) {
   return data || null;
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const user = await getLoggedInCrmUser();
 
@@ -227,6 +227,22 @@ export async function GET() {
       );
     }
 
+    const leadId = request.nextUrl.searchParams.get("leadId");
+    if (leadId) {
+      let permitted = supabaseAdmin.from("leads").select("id").eq("id", leadId);
+      if (!user.isAdmin) permitted = permitted.eq("assigned_email", user.email);
+      const { data: lead, error: accessError } = await permitted.maybeSingle();
+      if (accessError || !lead) return jsonError("Lead not found or access denied.", 403);
+      const { data: activities, error: activityError } = await supabaseAdmin
+        .from("lead_activities").select("id, lead_id, activity, created_at")
+        .eq("lead_id", leadId).order("created_at", { ascending: false });
+      if (activityError) return jsonError("Unable to load activity history.", 500);
+      return NextResponse.json({ success: true, activities: activities || [] }, {
+        headers: { "Cache-Control": "private, no-store" },
+      });
+    }
+
+    const summaryOnly = request.nextUrl.searchParams.get("view") === "summary";
     let query = supabaseAdmin
       .from("leads")
       .select("*")
@@ -243,6 +259,12 @@ export async function GET() {
         { success: false, message: error.message },
         { status: 500 }
       );
+    }
+
+    if (summaryOnly) {
+      return NextResponse.json({ success: true, leads: leads || [], user: {
+        email: user.email, role: user.role, isAdmin: user.isAdmin,
+      } }, { headers: { "Cache-Control": "private, no-store" } });
     }
 
     const leadIds = (leads || []).map((lead) => lead.id);
@@ -493,6 +515,27 @@ export async function PATCH(request: Request) {
         { success: false, message: "Lead not found or access denied." },
         { status: 403 }
       );
+    }
+
+    // Contact clicks use a narrow update so asynchronous tracking never rewrites notes,
+    // follow-ups or assignments from a stale browser snapshot.
+    if (body.contact_only === true) {
+      if (contact_method !== "Call" && contact_method !== "WhatsApp") {
+        return jsonError("Invalid contact method.", 400);
+      }
+      const contactedAt = new Date().toISOString();
+      const nextStatus = previousLead.status === "New" ? "Contacted" : previousLead.status;
+      let contactUpdate = supabaseAdmin.from("leads").update({
+        last_contacted_at: contactedAt, status: nextStatus,
+      }).eq("id", id).eq("status", previousLead.status);
+      if (!user.isAdmin) contactUpdate = contactUpdate.eq("assigned_email", user.email);
+      const { data: updated, error: contactError } = await contactUpdate.select().maybeSingle();
+      if (contactError || !updated) return jsonError("Contact activity could not be saved. Refresh and retry.", 409);
+      if (previousLead.status !== updated.status) {
+        await addActivity(id, `Status changed from ${previousLead.status} to ${updated.status}.`);
+      }
+      await addActivity(id, `Lead contacted via ${contact_method}.`);
+      return NextResponse.json({ success: true, lead: updated });
     }
 
     const assigned_email = user.isAdmin
