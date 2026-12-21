@@ -22,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects/supraja-iris-resort-plots", "/projects/bridge-county", "/projects/sindhu-sarovar"
   ]);
   const siteRevisionDate = new Date("2026-11-09T15:30:00+05:30");
+  // Record actual substantive page revisions; retain earlier dates for untouched pages.
+  const commercialRevisionPaths = new Set([
+    "/open-plots-and-resorts-in-hyderabad", "/projects/supraja-iris-resort-plots", "/projects/bridge-county"
+  ]);
+  const commercialRevisionDate = new Date("2026-12-21");
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}`, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
@@ -97,9 +102,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages.map((page) =>
-      seoRevisedPaths.has(page.url.replace(baseUrl, ""))
-        ? { ...page, lastModified: siteRevisionDate }
-        : page
+      commercialRevisionPaths.has(page.url.replace(baseUrl, ""))
+        ? { ...page, lastModified: commercialRevisionDate }
+        : seoRevisedPaths.has(page.url.replace(baseUrl, ""))
+          ? { ...page, lastModified: siteRevisionDate }
+          : page
     ),
     ...blogPages,
   ];

@@ -48,7 +48,7 @@ const getExtraFaqs = (slug: string): FaqItem[] => {
   if (slug === "bridge-county") {
     return [
       {
-        question: "What is Bridge County adjacent to Woxsen University?",
+        question: "Where can buyers find open plots adjacent to Woxsen University?",
         answer:
           "Bridge County is a dedicated 15-acre plotted enclave within the larger Supraja IRIS development at Kamkole, adjacent to Woxsen University.",
       },
@@ -152,9 +152,9 @@ const faqCopy: Record<
 
   "bridge-county": {
     eyebrow: "PROJECT FAQs",
-    title: "Bridge County Near Woxsen University: FAQs",
+    title: "Bridge County Open Plots and EMI: FAQs",
     intro:
-      "Helpful details about this 15-acre plotted enclave within Supraja IRIS, its location, and what buyers should know before visiting.",
+      "Answers about open plots at Kamkole near Sadashivapet, the Easy EMI payment schedule and project verification before a site visit.",
   },
 
   "sindhu-sarovar": {

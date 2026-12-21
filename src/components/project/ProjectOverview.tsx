@@ -32,10 +32,10 @@ const overviewCopy: Record<
   },
   "bridge-county": {
     label: "15-Acre Enclave within Supraja IRIS",
-    title: "211 Open Plots at Kamkole",
+    title: "211 Open Plots at Kamkole with Easy EMI Options",
     description:
-      "Bridge County is a 15-acre plotted enclave within the larger Supraja IRIS development at Kamkole. It includes 211 plots, adjacent to Woxsen University within the NH-65-abutting Supraja IRIS mega project.",
-    closing: "",
+      "Bridge County is a 15-acre plotted enclave within the larger Supraja IRIS development at Kamkole. It includes 211 plots near Sadashivapet, adjacent to Woxsen University within the NH-65-abutting Supraja IRIS mega project.",
+    closing: "For buyers comparing open plots on EMI near Hyderabad, Bridge County offers a 36-month, 0% interest Easy EMI plan starting from ₹25,000 per month. Upfront and periodic additional payments, eligibility and charges apply. Request the current written payment schedule and confirm plot availability before booking.",
   },
   "sindhu-sarovar": {
     label: "Mominpet Plotted Development",
@@ -147,7 +147,7 @@ const ProjectOverview = ({ project }: Props) => {
               </div>
             )}
             <div className="mt-7 flex flex-wrap gap-4 text-sm font-bold">
-              {seo.internalLinks.map((link: any) => (
+              {seo.internalLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

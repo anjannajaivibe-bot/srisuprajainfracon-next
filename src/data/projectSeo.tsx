@@ -6,7 +6,7 @@ export const projectSeo = {
     h3: "Supraja IRIS Brochure and Project Details",
     subtitle: "Supraja IRIS at Kamkole by Sri Supraja Infracon",
     description:
-      "Supraja IRIS is a resort-inspired plotted project at Kamkole near Hyderabad, planned around lifestyle attractions, Lemon Tree Resort under construction, Water & Amusement Theme Park, Go-Karting, Water Villas, and strong growth corridor connectivity.",
+      "Supraja IRIS is a resort-inspired plotted project at Kamkole near Hyderabad, planned around lifestyle attractions, Lemon Tree Resort and Water Villas under construction, and planned Water Theme Park, Amusement Park and Go-Karting, with NH-65 connectivity.",
     firstParagraph:
       "Supraja IRIS brings together plotted ownership, lifestyle attractions, and high return potential linked to the location's growth prospects at Kamkole, adjacent to Woxsen University, abutting NH-65 (Mumbai Highway) in the RRR & NIMZ growth corridor.",
     lastParagraph:
@@ -24,6 +24,7 @@ export const projectSeo = {
     internalLinks: [
       { label: "View all Sri Supraja projects", href: "/projects" },
       { label: "Compare open and resort plot options", href: "/open-plots-and-resorts-in-hyderabad" },
+      { label: "Read the Supraja IRIS resort destination guide", href: "/blog/supraja-iris-resort-destination-near-hyderabad" },
     ],
   },
 
@@ -34,7 +35,7 @@ export const projectSeo = {
     h3: "Supraja IRIS Brochure and Project Details",
     subtitle: "Supraja IRIS at Kamkole by Sri Supraja Infracon",
     description:
-      "Supraja IRIS is a resort-inspired plotted project at Kamkole near Hyderabad, planned around lifestyle attractions, Lemon Tree Resort under construction, Water & Amusement Theme Park, Go-Karting, Water Villas, and strong growth corridor connectivity.",
+      "Supraja IRIS is a resort-inspired plotted project at Kamkole near Hyderabad, planned around lifestyle attractions, Lemon Tree Resort and Water Villas under construction, and planned Water Theme Park, Amusement Park and Go-Karting, with NH-65 connectivity.",
     firstParagraph:
       "Supraja IRIS brings together plotted ownership, lifestyle attractions, and high return potential linked to the location's growth prospects at Kamkole, adjacent to Woxsen University, abutting NH-65 (Mumbai Highway) in the RRR & NIMZ growth corridor.",
     lastParagraph:
@@ -79,7 +80,9 @@ export const projectSeo = {
       "Bridge County 15-acre plotted enclave within Supraja IRIS at Kamkole",
     internalLinks: [
       { label: "View all Sri Supraja projects", href: "/projects" },
-      { label: "Understand the wider Supraja IRIS destination", href: "/open-plots-and-resorts-in-hyderabad" },
+      { label: "Compare open plot options near Hyderabad", href: "/open-plots-and-resorts-in-hyderabad" },
+      { label: "Understand plot EMI payment schedules", href: "/blog/open-plots-on-emi-in-hyderabad" },
+      { label: "Read the Sadashivapet plot budget guide", href: "/blog/open-plots-near-sadashivapet-under-30-lakhs" },
     ],
   },
 

@@ -6,7 +6,7 @@ const canonical = `${SITE_URL}/open-plots-and-resorts-in-hyderabad`;
 const pageTitle =
   "Open Plots in Hyderabad for Sale | Compare Project Approvals";
 const pageDescription =
-  "Explore open plots in Hyderabad for sale with project-wise DTCP and RERA records, EMI options and location details across Kamkole, Mominpet and Indrakaran.";
+  "Compare open plots near Hyderabad, including Kamkole near Sadashivapet, resort plots and Bridge County EMI options. Review project-wise approval records.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -54,8 +54,8 @@ export default function Page() {
         about: [
           { "@type": "Thing", name: "Open plots in Hyderabad" },
           { "@type": "Thing", name: "Residential plots in Hyderabad" },
-          { "@type": "Thing", name: "DTCP approved plots" },
-          { "@type": "Thing", name: "RERA approved plots" },
+          { "@type": "Thing", name: "DTCP layout verification" },
+          { "@type": "Thing", name: "TG RERA project verification" },
         ],
         mainEntity: {
           "@type": "ItemList",
@@ -66,25 +66,25 @@ export default function Page() {
               "@type": "ListItem",
               position: 1,
               name: "Supraja IRIS",
-              url: `${SITE_URL}/projects/supraja-iris-resort-plots/`,
+              url: `${SITE_URL}/projects/supraja-iris-resort-plots`,
             },
             {
               "@type": "ListItem",
               position: 2,
               name: "Bridge County",
-              url: `${SITE_URL}/projects/bridge-county/`,
+              url: `${SITE_URL}/projects/bridge-county`,
             },
             {
               "@type": "ListItem",
               position: 3,
               name: "Sindhu Sarovar",
-              url: `${SITE_URL}/projects/sindhu-sarovar/`,
+              url: `${SITE_URL}/projects/sindhu-sarovar`,
             },
             {
               "@type": "ListItem",
               position: 4,
               name: "Subhash Meadows",
-              url: `${SITE_URL}/projects/subhash-meadows/`,
+              url: `${SITE_URL}/projects/subhash-meadows`,
             },
           ],
         },

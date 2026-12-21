@@ -23,7 +23,7 @@ const CONSOLIDATED_BLOG_DESTINATIONS: Record<string, string> = {
 
 const SEARCH_BUYER_PATHS: Record<
   string,
-  { title: string; description: string; projectHref: string; projectLabel: string; campaign: string }
+  { title: string; description: string; projectHref: string; projectLabel: string; campaign: string; projectSlug?: string; keepAcquisition?: boolean }
 > = {
   "what-is-dtcp-approval-in-hyderabad": {
     title: "Apply this approval checklist to a real project",
@@ -45,6 +45,38 @@ const SEARCH_BUYER_PATHS: Record<
     projectHref: "/projects",
     projectLabel: "Compare Supraja Plotted Projects",
     campaign: "plot-size-guide"
+  },
+  "sale-deed-vs-title-deed-buying-a-plot": {
+    title: "Compare projects with documented title and approval references",
+    description: "Shortlist a project, then request the relevant title documents and verify the exact plot and phase with an independent professional.",
+    projectHref: "/project-verification",
+    projectLabel: "Review Project Documents",
+    campaign: "title-deed-guide",
+    keepAcquisition: true
+  },
+  "what-is-mother-deed-in-real-estate": {
+    title: "Put the ownership checklist into practice",
+    description: "Explore current plotted developments and ask for the title chain, survey details and applicable layout documents for your shortlisted plot.",
+    projectHref: "/open-plots-and-resorts-in-hyderabad",
+    projectLabel: "Compare Current Projects",
+    campaign: "mother-deed-guide",
+    keepAcquisition: true
+  },
+  "open-plots-on-emi-in-hyderabad": {
+    title: "Explore the Bridge County Easy EMI plan",
+    description: "See the project at Kamkole and request the complete written payment schedule, including upfront and periodic payments, charges and eligible plots.",
+    projectHref: "/projects/bridge-county",
+    projectLabel: "Explore Bridge County",
+    campaign: "plot-emi-guide",
+    projectSlug: "bridge-county"
+  },
+  "open-plots-near-sadashivapet-under-30-lakhs": {
+    title: "Compare actual plot options near Sadashivapet",
+    description: "Explore plots at Bridge County within the Supraja IRIS development and request current availability and a written quotation. The budget examples in this guide are not current project quotations.",
+    projectHref: "/projects/bridge-county",
+    projectLabel: "View Bridge County",
+    campaign: "sadashivapet-budget-guide",
+    projectSlug: "bridge-county"
   },
   "what-is-property-tax-assessment-number": {
     title: "Researching the documents for your next plot?",
@@ -574,12 +606,17 @@ export default async function BlogDetailPage({
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
                     href={buyerPath.projectHref}
+                    data-track-label={`Blog project exploration: ${buyerPath.campaign}`}
                     className="inline-flex min-h-11 items-center rounded-full bg-[#0B1633] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#765D00]"
                   >
                     {buyerPath.projectLabel}
                   </Link>
                   <Link
-                    href={`/contact-us?utm_source=blog&utm_medium=internal&utm_campaign=${buyerPath.campaign}`}
+                    href={buyerPath.projectSlug
+                      ? `/contact-us?intent=site-visit&project=${buyerPath.projectSlug}`
+                      : buyerPath.keepAcquisition
+                        ? "/contact-us?intent=site-visit"
+                        : `/contact-us?utm_source=blog&utm_medium=internal&utm_campaign=${buyerPath.campaign}`}
                     data-track-label={`Blog qualified site visit: ${buyerPath.campaign}`}
                     className="inline-flex min-h-11 items-center rounded-full border border-[#B79B65] bg-white px-5 py-3 text-sm font-semibold text-[#12251d] transition hover:bg-[#F8F6F1]"
                   >

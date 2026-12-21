@@ -131,7 +131,7 @@ export const projectContent = {
           "Bridge County is located at Kamkole, adjacent to Woxsen University, within the NH-65-abutting Supraja IRIS mega project, in the RRR & NIMZ growth corridor.",
       },
       {
-        question: "Does Bridge County have a 0% EMI payment plan?",
+        question: "Can I buy open plots on EMI near Sadashivapet at Bridge County?",
         answer:
           "Bridge County offers a 0% interest Easy EMI plan starting from ₹25,000 per month over 36 months, with upfront and periodic additional payments. Contact our sales team for eligible plots, applicable charges and the complete written payment schedule.",
       },

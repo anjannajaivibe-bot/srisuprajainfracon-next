@@ -18,13 +18,13 @@ export default function LemonTreeProgress({ compact = false }: { compact?: boole
             />
           </div>
           <div className="flex flex-col justify-center p-8 text-white sm:p-14 lg:p-20">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E5C078]">Latest Construction Update · October 2026</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E5C078]">Construction Update · October 2026</p>
             <h2 className="mt-5 font-display text-4xl font-semibold leading-tight text-white md:text-5xl">Lemon Tree Resort Construction Progress</h2>
             <p className="mt-5 text-base leading-8 text-slate-200">
-              Approximately 60% construction completed at the Lemon Tree Resort component within Supraja IRIS, based on the latest project update.
+              Approximately 60% construction completed at the Lemon Tree Resort component within Supraja IRIS, as reported in the October 2026 project update.
             </p>
             <Link href="/projects/supraja-iris-resort-plots#construction-progress" className="mt-8 inline-flex w-fit items-center gap-2 border-b border-[#E5C078] pb-1 text-sm font-semibold text-[#E5C078] transition hover:text-white">
-              View Latest Project Progress <span aria-hidden="true">→</span>
+              View October 2026 Progress <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default function LemonTreeProgress({ compact = false }: { compact?: boole
           <div className="relative aspect-[16/9]">
             <Image
               src={IMAGE}
-              alt="Latest Lemon Tree Resort construction progress at Supraja IRIS, October 2026"
+              alt="Lemon Tree Resort construction progress at Supraja IRIS, October 2026"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover"
@@ -47,15 +47,15 @@ export default function LemonTreeProgress({ compact = false }: { compact?: boole
           </div>
           <div className="flex items-center justify-between gap-4 border-t border-slate-100 bg-white px-5 py-4 text-sm">
             <span className="font-bold text-slate-900">Lemon Tree Resort</span>
-            <span className="rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800">Approx. 60% Completed</span>
+            <span className="rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800">Approx. 60% · Oct 2026</span>
           </div>
         </div>
 
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Latest Construction Progress</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Construction Progress · October 2026</p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Visible on-site progress at Lemon Tree Resort</h2>
           <p className="mt-5 text-base leading-8 text-slate-600">
-            Approximately 60% construction completed at the Lemon Tree Resort component within Supraja IRIS, according to the latest project update. The photograph documents visible site progress in October 2026.
+            Approximately 60% construction completed at the Lemon Tree Resort component within Supraja IRIS, as reported in the October 2026 project update. The photograph documents visible site progress in October 2026.
           </p>
 
           <dl className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -64,7 +64,7 @@ export default function LemonTreeProgress({ compact = false }: { compact?: boole
               <dd className="mt-1 font-bold text-slate-950">Under Construction</dd>
             </div>
             <div className="border-l-2 border-amber-500 pl-4">
-              <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Latest Update</dt>
+              <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Reported Update</dt>
               <dd className="mt-1 font-bold text-slate-950">October 2026</dd>
             </div>
           </dl>
