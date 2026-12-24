@@ -28,10 +28,16 @@ const legacyProjects = [
   "Many more projects completed",
 ];
 
+function filmTime(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
+  return [minutes, seconds % 60].map(value => String(value).padStart(2, "0")).join(":");
+}
+
 const HeroSection = () => {
   const film = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [duration, setDuration] = useState(263);
 
   useEffect(() => {
     const video = film.current;
@@ -65,9 +71,10 @@ const HeroSection = () => {
     <section aria-labelledby="homepage-hero-title" className="relative overflow-hidden bg-[#071525]" data-paused={!playing}>
       <div className={styles.stage}>
         <video ref={film} className={styles.film} muted loop playsInline preload="metadata"
-          poster="/videos/iris-resort-poster.webp" src="/videos/iris-resort-720p.mp4"
+          poster="/videos/iris-resort-poster.webp" src="/videos/iris-walkthrough-720p.mp4"
           disablePictureInPicture aria-hidden="true" tabIndex={-1}
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          onLoadedMetadata={event => setDuration(Math.floor(event.currentTarget.duration))}
           onTimeUpdate={event => setSeconds(Math.floor(event.currentTarget.currentTime))} />
         <div className={styles.kicker}>Supraja IRIS &nbsp; / &nbsp; Kamkole · NH-65</div>
         <h1 id="homepage-hero-title" className={styles.title}>
@@ -81,7 +88,7 @@ const HeroSection = () => {
           </Link>
           <a className={styles.watch} href="https://www.youtube.com/watch?v=RDu6yV2rIFU" target="_blank" rel="noopener noreferrer">
             <span className={styles.circle}><Play size={16} fill="currentColor" aria-hidden="true" /></span>
-            Watch Full Walkthrough
+            Watch on YouTube
           </a>
         </div>
         <div className={styles.bar}>
@@ -90,7 +97,7 @@ const HeroSection = () => {
             {playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}
             {!playing && <span>Play video</span>}
           </button>
-          <span aria-hidden="true" className={styles.clock}>00:{String(seconds).padStart(2, "0")} / 00:16</span>
+          <span aria-hidden="true" className={styles.clock}>{filmTime(seconds)} / {filmTime(duration)}</span>
           <span>Architectural visualization</span>
         </div>
       </div>
