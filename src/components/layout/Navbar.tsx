@@ -59,14 +59,16 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navTextClass = scrolled
+  const overHero = pathname === "/" && !scrolled;
+  const lightText = scrolled || overHero;
+  const navTextClass = lightText
     ? "text-white/85 hover:text-amber-300"
     : "text-slate-900/80 hover:text-amber-600";
 
-  const activeClass = scrolled ? "text-amber-300" : "text-amber-700";
-  const brandClass = scrolled ? "text-white" : "text-slate-950";
-  const brandSubClass = scrolled ? "text-amber-300" : "text-amber-700";
-  const menuIconClass = scrolled ? "text-white" : "text-slate-950";
+  const activeClass = lightText ? "text-amber-300" : "text-amber-700";
+  const brandClass = lightText ? "text-white" : "text-slate-950";
+  const brandSubClass = lightText ? "text-amber-300" : "text-amber-700";
+  const menuIconClass = lightText ? "text-white" : "text-slate-950";
 
   const getNavClass = (href: string) =>
     `text-sm font-semibold transition-colors ${
@@ -82,7 +84,7 @@ export default function Navbar() {
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-slate-950/95 shadow-xl backdrop-blur-md"
-          : "bg-white/90 shadow-sm backdrop-blur-md"
+          : overHero ? "border-b border-white/20 bg-transparent" : "bg-white/90 shadow-sm backdrop-blur-md"
       }`}
     >
       <div className="container-max flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
@@ -171,8 +173,8 @@ export default function Navbar() {
             Channel Partners
           </Link>
 
-          <Link href="/contact-us" className={getNavClass("/contact-us")}>
-            Contact Us
+          <Link href="/contact-us" className={overHero ? "rounded border border-[#F2CE88] px-4 py-2 text-sm font-semibold text-white hover:bg-[#F2CE88] hover:text-slate-950" : getNavClass("/contact-us")}>
+            {overHero ? "Enquire Now" : "Contact Us"}
           </Link>
 
           <div className="flex items-center gap-3">
@@ -196,6 +198,7 @@ export default function Navbar() {
           </div>
         </div>
 
+        {overHero && <Link href="/contact-us" className="ml-auto mr-4 hidden rounded border border-[#F2CE88] px-3 py-2 text-xs font-bold text-white min-[390px]:inline-block xl:hidden">Enquire Now</Link>}
         <button
           onClick={() => setMobileOpen((current) => !current)}
           className={`xl:hidden ${menuIconClass}`}
@@ -297,3 +300,4 @@ export default function Navbar() {
     </motion.nav>
   );
 }
+
