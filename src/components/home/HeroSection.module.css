@@ -32,7 +32,7 @@
   z-index: -2;
   pointer-events: none;
 }
-.film { object-position: center; }
+.film { transform: scale(1.085); object-position: 58% 50%; }
 .stage::before {
   content: "";
   z-index: -1;
@@ -111,23 +111,4 @@ section[data-paused="true"] .stage ~ div :global(.legacy-marquee-track) { animat
 @media (max-width: 700px) {
   .stage { padding-top: 108px; padding-bottom: 150px; }
   .bar { gap: 9px; font-size: 11px; }
-}
-
-/* Keep the full map and titles visible on portrait screens. */
-@media (max-width: 1024px) and (orientation: portrait) {
-  .stage {
-    padding-top: calc(104px + 56.25vw);
-    justify-content: flex-start;
-    min-height: 0;
-    background: linear-gradient(140deg, #071525 35%, #102e48);
-  }
-  .stage::before { background: none; }
-  .film {
-    inset: 76px 0 auto;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-  }
-  .bar { margin-top: 20px; flex-wrap: wrap; }
-  .clock { display: inline; }
 }

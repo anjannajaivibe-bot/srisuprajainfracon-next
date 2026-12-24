@@ -3,9 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/assemble-iris.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/verify-external-crm.mjs && node scripts/assemble-iris.mjs",
+    "prebuild": "node scripts/verify-external-crm.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
