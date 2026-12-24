@@ -67,9 +67,6 @@ export default function LemonTreeProgress({ compact = false }: { compact?: boole
       const rect = el.getBoundingClientRect();
       show(100 * (event.clientX - rect.left) / rect.width);
     };
-    el.addEventListener("pointerenter", e => {
-      if (e.pointerType === "mouse") { hover = true; pause(); }
-    }, options);
     el.addEventListener("pointerleave", e => {
       if (e.pointerType === "mouse") { hover = false; resume(); }
     }, options);
@@ -82,6 +79,11 @@ export default function LemonTreeProgress({ compact = false }: { compact?: boole
       point(e);
     }, options);
     el.addEventListener("pointermove", e => {
+      // Scrolling under a stationary cursor fires pointerenter without mouse intent.
+      if (e.pointerType === "mouse" && !hover) {
+        hover = true;
+        pause();
+      }
       if (pointer === e.pointerId) point(e);
     }, options);
     const release = (e: PointerEvent) => {
