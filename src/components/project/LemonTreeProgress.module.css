@@ -1,0 +1,75 @@
+.progress {
+  background: #071525;
+  color: white;
+  padding: clamp(14px, 3vw, 42px) 3% 52px;
+  text-align: center;
+  scroll-margin-top: 96px;
+}
+.slider {
+  --split: 50%;
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 1200px);
+  margin: auto;
+  aspect-ratio: 1.98;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #13293f;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.slider:focus-visible { outline: 3px solid #f9d591; outline-offset: 4px; }
+.panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--split);
+  overflow: hidden;
+}
+.panel + .panel { left: auto; right: 0; width: calc(100% - var(--split)); }
+.panel img, .panel b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.panel img { top: 0; width: 100cqw; max-width: none; height: 100%; object-fit: cover; }
+.panel b {
+  bottom: 5%;
+  white-space: nowrap;
+  background: #071f37ed;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: clamp(11px, 2cqw, 17px);
+}
+.divider {
+  position: absolute;
+  left: clamp(2px, var(--split), calc(100% - 2px));
+  height: 100%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: #f9d591;
+  pointer-events: none;
+}
+.divider svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(46px, 6cqw, 62px);
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #0005;
+}
+.hint { margin: 14px 0 32px; font-size: clamp(13px, 2vw, 16px); }
+.date { font-size: 12px; text-transform: uppercase; letter-spacing: .15em; font-weight: 600; color: #e5c078; }
+.progress h2 { margin: 14px auto; color: white; font-size: clamp(29px, 4vw, 48px); line-height: 1.15; text-wrap: balance; }
+.copy { font-size: clamp(16px, 2vw, 20px); line-height: 1.55; color: #e2e8f0; }
+.copy strong { color: #f9d591; }
+.note { margin: 12px auto 0; font-size: 14px; line-height: 1.6; color: #cbd5e1; }
+.progress a { display: inline-block; margin-top: 22px; color: #e5c078; border-bottom: 1px solid; font-weight: 600; }
+.progress a:hover { color: white; }
+@media (max-width: 600px) {
+  .slider { aspect-ratio: 1.19; }
+  .panel b { padding: 8px 4px; }
+}
