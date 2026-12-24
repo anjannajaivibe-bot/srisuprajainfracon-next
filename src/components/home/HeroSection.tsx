@@ -37,7 +37,11 @@ const HeroSection = () => {
     const video = film.current;
     if (!video) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
     const sync = () => {
+      video.autoplay = !reduced.matches;
       if (reduced.matches) video.pause();
       else void video.play().catch(() => setPlaying(false));
     };
@@ -49,15 +53,19 @@ const HeroSection = () => {
   function togglePlayback() {
     const video = film.current;
     if (!video) return;
-    if (video.paused) void video.play().catch(() => setPlaying(false));
+    if (video.paused) {
+      video.muted = true;
+      if (video.error) video.load();
+      void video.play().catch(() => setPlaying(false));
+    }
     else video.pause();
   }
 
   return (
     <section aria-labelledby="homepage-hero-title" className="relative overflow-hidden bg-[#071525]" data-paused={!playing}>
       <div className={styles.stage}>
-        <video ref={film} className={styles.film} muted loop playsInline preload="none"
-          poster="/videos/iris-resort-poster.webp" src="/videos/iris-resort-loop.mp4"
+        <video ref={film} className={styles.film} muted loop playsInline preload="metadata"
+          poster="/videos/iris-resort-poster.webp" src="/videos/iris-resort-720p.mp4"
           disablePictureInPicture aria-hidden="true" tabIndex={-1}
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onTimeUpdate={event => setSeconds(Math.floor(event.currentTarget.currentTime))} />
@@ -80,6 +88,7 @@ const HeroSection = () => {
           <button type="button" className={styles.circle} onClick={togglePlayback}
             aria-label={playing ? "Pause background video and marquee" : "Play background video and marquee"}>
             {playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}
+            {!playing && <span>Play video</span>}
           </button>
           <span aria-hidden="true" className={styles.clock}>00:{String(seconds).padStart(2, "0")} / 00:16</span>
           <span>Architectural visualization</span>
