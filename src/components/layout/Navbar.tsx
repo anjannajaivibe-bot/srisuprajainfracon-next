@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BUYER_WHATSAPP_URL } from "@/lib/whatsapp-links";
+import { projectWhatsapp } from "@/lib/whatsapp-links";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -36,7 +36,7 @@ const projectLinks = [
 
 const phoneNumber = "+919052996161";
 
-const whatsappUrl = BUYER_WHATSAPP_URL;
+
 const careersWhatsappUrl =
   "https://wa.me/919640753929?text=Hi%2C%20I%20am%20interested%20in%20joining%20Sri%20Supraja%20Infracon%20as%20a%20channel%20partner.%20Please%20share%20the%20details.";
 
@@ -47,7 +47,10 @@ export default function Navbar() {
   const [projectsOpen, setProjectsOpen] = useState(false);
 
   const pathname = usePathname() || "/";
-  const headerWhatsappUrl = pathname.startsWith("/careers") ? careersWhatsappUrl : whatsappUrl;
+  const headerWhatsappUrl = pathname.startsWith("/careers") ? careersWhatsappUrl : projectWhatsapp(pathname);
+  const enquiryAnchor = pathname === "/" ? "#home-inline"
+    : pathname === "/projects/bridge-county" ? "#bridge-emi"
+    : pathname === "/projects/supraja-iris-resort-plots" ? "#supraja-iris-inline-form" : "";
   const isProjectsActive = pathname.startsWith("/projects");
 
   useEffect(() => {
@@ -173,8 +176,8 @@ export default function Navbar() {
             Channel Partners
           </Link>
 
-          <Link href="/contact-us" className={overHero ? "rounded border border-[#F2CE88] px-4 py-2 text-sm font-semibold text-white hover:bg-[#F2CE88] hover:text-slate-950" : getNavClass("/contact-us")}>
-            {overHero ? "Enquire Now" : "Contact Us"}
+          <Link href={enquiryAnchor || "/contact-us"} className={overHero ? "rounded border border-[#F2CE88] px-4 py-2 text-sm font-semibold text-white hover:bg-[#F2CE88] hover:text-slate-950" : getNavClass("/contact-us")}>
+            {enquiryAnchor ? "Enquire Now" : "Contact Us"}
           </Link>
 
           <div className="flex items-center gap-3">
@@ -198,7 +201,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {overHero && <Link href="/contact-us" className="ml-auto mr-4 hidden rounded border border-[#F2CE88] px-3 py-2 text-xs font-bold text-white min-[390px]:inline-block xl:hidden">Enquire Now</Link>}
+        {enquiryAnchor && <a href={enquiryAnchor} onClick={()=>setMobileOpen(false)} className="ml-auto mr-2 inline-flex min-h-11 shrink-0 items-center rounded-lg bg-[#f2ce88] px-2 text-xs font-bold text-[#0b1633] xl:hidden">{enquiryAnchor === "#bridge-emi" ? "EMI Plan" : "Enquire"}</a>}
         <button
           onClick={() => setMobileOpen((current) => !current)}
           className={`xl:hidden ${menuIconClass}`}

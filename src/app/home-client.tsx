@@ -1,3 +1,4 @@
+import ContactForm from "./contact-us/ContactForm";
 import dynamic from "next/dynamic";
 import HeroSection from "@/components/home/HeroSection";
 import ProjectsSection from "@/components/home/ProjectsSection";
@@ -11,6 +12,9 @@ export default function HomeClient() {
   return (
     <main>
       <HeroSection />
+      <section aria-label="Plot enquiry" className="mx-auto max-w-4xl px-4 py-8">
+        <ContactForm compact source="home-inline" formId="home-inline" eyebrow="Plot enquiry" title="Request plot availability near Hyderabad" buttonLabel="Request a Callback" />
+      </section>
       <ProjectsSection />
       <LemonTreeProgress compact />
       <WhyChooseUs />

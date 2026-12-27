@@ -11,14 +11,11 @@ import { IrisPhaseBreakdown, IrisBridgeConnection } from "@/components/project/I
 import LemonTreeProgress from "@/components/project/LemonTreeProgress";
 import ProjectCTA from "@/components/project/ProjectCTA";
 import ProjectTestimonials from "@/components/project/ProjectTestimonials";
+import ContactForm from "@/app/contact-us/ContactForm";
 import SuprajaIrisLeadSection from "@/components/project/SuprajaIrisLeadSection";
 
 import { projects } from "@/data/projects";
 
-import {
-  projectContent,
-  type ProjectContentKey,
-} from "@/data/projectContent";
 
 const SITE_URL = "https://www.srisuprajainfracon.com";
 
@@ -76,9 +73,6 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
     );
   }
 
-  const content =
-    projectContent[project.slug as ProjectContentKey] ||
-    projectContent["supraja-iris-resort-plots"];
 
   const isKamkoleCorridor =
     project.slug === "supraja-iris-resort-plots" ||
@@ -147,6 +141,11 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
           <SuprajaIrisLeadSection />
         )}
 
+        {project.slug === "bridge-county" && (
+          <section className="mx-auto max-w-4xl px-4 py-8" aria-label="Bridge County EMI enquiry">
+            <ContactForm compact formId="bridge-emi" source="bridge-emi" eyebrow="Bridge County" title="Get the EMI schedule and upfront payment details" buttonLabel="Request the EMI Plan" />
+          </section>
+        )}
         <ProjectOverview project={project} />
         {project.slug === "supraja-iris-resort-plots" && <IrisPhaseBreakdown />}
         <ProjectHighlights project={project} />

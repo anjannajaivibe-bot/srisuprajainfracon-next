@@ -170,3 +170,8 @@ section[class*="bg-[#07111F]"] > .container-max.relative.z-10 {
 @media (prefers-reduced-motion: reduce) {
   .legacy-marquee-track { animation: none; }
 }
+
+@media(max-width: 639px) {
+  body:has(form:focus-within) .buyer-actions:not(:has(dialog[open])) {visibility:hidden}
+  form input, form select, form textarea, form button {scroll-margin-block:6rem}
+}

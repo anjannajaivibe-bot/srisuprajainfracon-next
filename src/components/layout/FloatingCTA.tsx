@@ -1,13 +1,14 @@
 "use client";
+import BuyerAssistant from "@/components/forms/BuyerAssistant";
 
-import { BUYER_WHATSAPP_URL } from "@/lib/whatsapp-links";
+import { projectWhatsapp } from "@/lib/whatsapp-links";
 
 import { usePathname } from "next/navigation";
 import { MessageCircle, Phone } from "lucide-react";
 
 const defaultPhoneNumber = "+919052996161";
 const careersPhoneNumber = defaultPhoneNumber;
-const defaultWhatsappUrl = BUYER_WHATSAPP_URL;
+
 const careersWhatsappUrl =
   "https://wa.me/919640753929?text=Hi%2C%20I%20am%20interested%20in%20joining%20Sri%20Supraja%20Infracon%20as%20a%20channel%20partner.%20Please%20share%20the%20details.";
 
@@ -15,10 +16,11 @@ export default function FloatingCTA() {
   const pathname = usePathname() || "";
   const isCareers = pathname.startsWith("/careers");
   const phoneNumber = isCareers ? careersPhoneNumber : defaultPhoneNumber;
-  const whatsappUrl = isCareers ? careersWhatsappUrl : defaultWhatsappUrl;
+  const whatsappUrl = isCareers ? careersWhatsappUrl : projectWhatsapp(pathname);
 
   return (
-    <div className="fixed bottom-5 right-5 z-[9999] flex flex-col gap-4">
+    <div className="buyer-actions fixed bottom-3 right-3 z-[9999] flex items-center gap-2 sm:flex-col">
+      {!isCareers && !pathname.startsWith("/channel-partner") && <BuyerAssistant key={pathname} bridge={pathname.includes("bridge-county")} />}
       <a
         href={whatsappUrl}
         target="_blank"
