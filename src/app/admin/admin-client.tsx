@@ -1,4 +1,5 @@
 "use client";
+import CaptureHealth from "./CaptureHealth";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildProjectPackMessage, buildWhatsappUrl, type ShareProject } from "@/lib/admin-whatsapp";
@@ -430,6 +431,7 @@ export default function AdminClient({ shareProjects }: { shareProjects: SharePro
           </div>
         </div>
 
+        {userRole === "admin" && <CaptureHealth />}
         {loadError && (
           <div role="alert" className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-red-300 bg-red-50 p-4 text-red-900">
             <span><strong>CRM refresh failed.</strong> {loadError}. Previously loaded leads may be stale.</span>

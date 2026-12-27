@@ -1,7 +1,7 @@
 const site = "https://www.srisuprajainfracon.com";
 
 // Match the Google Maps destinations already used on the project pages.
-const projectLocationMaps: Readonly<Record<string, string>> = {
+export const projectLocationMaps: Readonly<Record<string, string>> = {
   "/projects/supraja-iris-resort-plots": "https://www.google.com/maps/search/?api=1&query=Supraja%20IRIS%20Resorts",
   "/projects/bridge-county": "https://www.google.com/maps/search/?api=1&query=Supraja%20Bridge%20County",
 };

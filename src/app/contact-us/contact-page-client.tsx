@@ -105,7 +105,7 @@ export default function ContactPageClient() {
             </div>
           </div>
 
-          <ContactForm useLinkContext />
+          <div className="order-first lg:order-last"><ContactForm useLinkContext /></div>
         </div>
       </section>
 

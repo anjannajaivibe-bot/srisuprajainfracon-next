@@ -29,8 +29,7 @@ export default function ContactFormPopup() {
 
   useEffect(() => {
     // Recruitment pages use a different contact flow from plot-buyer enquiries.
-    if (pathname.startsWith("/careers") || pathname.startsWith("/admin")) {
-      setOpen(false);
+    if (["/", "/contact-us", "/projects/bridge-county", "/projects/supraja-iris-resort-plots"].includes(pathname) || pathname.startsWith("/careers") || pathname.startsWith("/admin")) {
       return;
     }
     if (sessionStorage.getItem(SESSION_KEY)) {
@@ -53,7 +52,7 @@ export default function ContactFormPopup() {
     };
 
     const openPopupWhenEligible = () => {
-      if (popupOpened || !delayCompleted) {
+      if (popupOpened || !delayCompleted || document.querySelector("dialog[open], form:focus-within")) {
         return;
       }
 

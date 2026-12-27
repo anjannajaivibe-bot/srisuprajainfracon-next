@@ -1,5 +1,6 @@
 import { createDurableLeadEnvelope, classifyDurableLeadResult } from "@/lib/durable-lead-server";
-import { NextRequest, NextResponse } from "next/server";
+import { drainLeadNotifications } from "@/lib/lead-notifications";
+import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase";
 import {
@@ -417,6 +418,10 @@ async function handleLeadSubmission(request: NextRequest): Promise<NextResponse>
       const result = await supabaseAdmin.rpc("persist_website_lead_v2", envelope).single();
       const submission = classifyDurableLeadResult(result.data, Boolean(result.error));
       if (!submission.ok) return jsonError(submission.message, submission.status);
+      after(async () => {
+        try { await drainLeadNotifications(submission.body.lead.id); }
+        catch { console.error("Lead saved but notification processing needs attention"); }
+      });
       return NextResponse.json(submission.body, { headers: { "Cache-Control": "no-store" } });
     }
 

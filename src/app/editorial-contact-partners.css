@@ -68,3 +68,15 @@
 .partners-editorial .partner-section-4 ol li{border-right:0;padding-left:0}
 }
 @media(max-width:640px){.contact-editorial .contact-section-2,.contact-editorial .contact-section-3,.partners-editorial .partner-section-3{padding:4rem 1.25rem}.contact-editorial .contact-section-2 form{padding:1.5rem}}
+
+/* Keep the first input within reach on smaller screens. */
+.contact-editorial .contact-section-1 {min-height:0;padding:0}
+.contact-editorial .contact-section-1>.container-max {padding:2rem 5%}
+.contact-editorial .contact-section-1 h1 {font-size:clamp(1.75rem,3vw,3rem);margin:.25rem 0}
+.contact-editorial .contact-section-1 h1+p {margin-top:.75rem;line-height:1.5}
+.contact-editorial .contact-section-2 {padding:1rem 4% 3rem}
+@media(max-width:1023px){
+ .contact-editorial .contact-section-1>div:nth-child(-n+2){display:none}
+ .contact-editorial .contact-section-1>.container-max{width:100%;padding:1.25rem}
+ .contact-editorial .contact-section-2>.container-max>div:last-child{order:-1}
+}

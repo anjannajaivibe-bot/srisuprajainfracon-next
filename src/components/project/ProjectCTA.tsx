@@ -1,4 +1,4 @@
-import { BUYER_WHATSAPP_URL } from "@/lib/whatsapp-links";
+import { projectWhatsapp } from "@/lib/whatsapp-links";
 import type { Project } from "@/data/projects";
 import Link from "next/link";
 
@@ -7,7 +7,7 @@ type Props = {
 };
 
 const PHONE_NUMBER = "919052996161";
-const WHATSAPP_URL = BUYER_WHATSAPP_URL;
+
 
 const ctaCopy: Record<
   string,
@@ -118,7 +118,7 @@ const ProjectCTA = ({ project }: Props) => {
           </a>
 
           <a
-            href={WHATSAPP_URL}
+            href={projectWhatsapp(project.slug)}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full border border-amber-400 px-8 py-4 text-amber-300 transition hover:bg-amber-400 hover:text-slate-950"

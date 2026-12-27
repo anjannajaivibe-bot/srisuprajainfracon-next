@@ -95,9 +95,9 @@ const projectSeo: Record<ProjectSlug, ProjectSeo> = {
   },
   "bridge-county": {
     focusKeyword: "Bridge County Open Plots at Kamkole",
-    title: "Bridge County Open Plots at Kamkole | Supraja IRIS",
+    title: "Bridge County Open Plots at Kamkole | EMI Payment Plan",
     description:
-      "Explore Bridge County open plots at Kamkole near Sadashivapet, adjacent to Woxsen University. Easy EMI starts from ₹25,000/month; upfront and periodic payments and terms apply.",
+      "Compare Bridge County open plots at Kamkole, adjacent to Woxsen University. Request the EMI schedule, upfront amount and periodic payments for available plots.",
     ogImage: `${SITE_URL}/og/bridge-county-og.webp`,
     location: "Kamkole, Telangana",
     latitude: 17.6377793524897,

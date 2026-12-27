@@ -2,7 +2,7 @@
 
 import { chooseLeadAttempt, type LeadAttemptState } from "@/lib/durable-lead-attempt";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { readEnquiryContext } from "@/lib/enquiry-context";
 import { BUYER_WHATSAPP_URL } from "@/lib/whatsapp-links";
@@ -14,6 +14,8 @@ import {
 } from "@/lib/lead-form-validation";
 
 type ContactFormProps = {
+  onSaved?: (reference: string) => void;
+  buttonLabel?: string;
   source?: string;
   formId?: string;
   eyebrow?: string;
@@ -71,7 +73,7 @@ export default function ContactForm({
   formId = "website-contact-form",
   eyebrow = "Enquiry Form",
   title = "Request Site Visit / Project Details",
-  compact = false,
+  compact = false, onSaved, buttonLabel,
   useLinkContext = false,
 }: ContactFormProps) {
   const [form, setForm] = useState({
@@ -89,12 +91,20 @@ export default function ContactForm({
 
   useEffect(() => {
     if (!useLinkContext) return;
-    const context = readEnquiryContext(new URLSearchParams(window.location.search));
-    initialProject.current = context.project;
-    setIntent(context.intent);
-    if (!projectChanged.current) {
-      setForm((current) => ({ ...current, projectInterest: context.project }));
-    }
+    const syncLink = () => {
+      const context = readEnquiryContext(new URLSearchParams(window.location.search));
+      initialProject.current = context.project;
+      setIntent(context.intent);
+      if (!projectChanged.current) {
+        setForm((current) => ({ ...current, projectInterest: context.project }));
+      }
+    };
+    const frame = window.requestAnimationFrame(syncLink);
+    window.addEventListener("popstate",syncLink);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("popstate",syncLink);
+    };
   }, [useLinkContext]);
 
   const [submitted, setSubmitted] = useState(false);
@@ -109,7 +119,7 @@ export default function ContactForm({
   const viewTracked = useRef(false);
   const startTracked = useRef(false);
 
-  const trackFormEvent = (eventType: string, reason?: string) => {
+  const trackFormEvent = useCallback((eventType: string, reason?: string) => {
     if (typeof window === "undefined") return;
 
     window.dispatchEvent(
@@ -122,7 +132,7 @@ export default function ContactForm({
         },
       }),
     );
-  };
+  }, [formId, submissionSource]);
 
   useEffect(() => {
     const element = formRef.current;
@@ -147,7 +157,7 @@ export default function ContactForm({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [formId, submissionSource]);
+  }, [trackFormEvent]);
 
   const updateField = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -205,13 +215,15 @@ export default function ContactForm({
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(18000),
         body: JSON.stringify({ ...payload, requestKey: attempt.key }),
       });
 
+      const receipt = await response.json().catch(() => null);
       const result = classifyLeadFormResponse(
         response.ok,
         response.status,
-        await response.json().catch(() => null),
+        receipt,
       );
       if (!result.saved) {
         failureCode = result.reason;
@@ -223,6 +235,7 @@ export default function ContactForm({
 
       trackFormEvent("form_submit_success");
       setSubmitted(true);
+      onSaved?.(receipt.reference || "");
       leadAttempt.current = null;
 
       setForm({
@@ -257,8 +270,15 @@ export default function ContactForm({
       data-clarity-mask="true"
       id={formId}
       onSubmit={handleSubmit}
+      onInvalidCapture={(event) => {
+        if (event.target instanceof HTMLInputElement) {
+          const details = event.target.closest("details");
+          if (details) details.open = true;
+          trackFormEvent("form_validation_error", "native_" + event.target.name);
+        }
+      }}
       className={`rounded-[32px] border border-[#EFE7D3] bg-white shadow-[0_15px_40px_rgba(11,22,51,0.08)] ${
-        compact ? "p-6 md:p-7" : "p-8"
+        compact ? "p-4 md:p-6" : "p-8"
       }`}
     >
       <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-[#8A6A26]">
@@ -273,7 +293,7 @@ export default function ContactForm({
         {title}
       </h3>
 
-      <div className={compact ? "grid gap-4" : "grid gap-5"}>
+      <div className={compact ? "grid gap-3 md:grid-cols-2 [&>*:nth-child(n+3)]:md:col-span-2" : "grid gap-5"}>
         <div>
           <label htmlFor={`${fieldId}-name`} className="mb-2 block font-semibold text-[#111827]">
             Name *
@@ -337,7 +357,7 @@ export default function ContactForm({
             </select>
           </div>
         )}
-        <details className="rounded-xl border border-[#E5DDD0] bg-[#FBFAF6] p-4">
+        {!onSaved && <details className="rounded-xl border border-[#E5DDD0] bg-[#FBFAF6] p-4">
           <summary className="cursor-pointer text-sm font-semibold text-[#243D42]">
             Add an email address or project question (optional)
           </summary>
@@ -378,9 +398,9 @@ export default function ContactForm({
         </div>
 
           </div>
-        </details>
+        </details>}
         <p className="text-xs leading-5 text-slate-600">
-          Name and phone number are sufficient to request project information. Current pricing, payment plans and availability will be confirmed by the team.
+          {onSaved ? "Your details and selected requests will be saved for follow-up." : "Only your name and mobile number are required."}
         </p>
 
         <button
@@ -389,7 +409,7 @@ export default function ContactForm({
           data-track-click="false"
           className="rounded-full bg-[#C9A227] px-7 py-4 font-bold text-[#07111F] transition hover:bg-[#07111F] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Submitting..." : intent === "site-visit" ? "Request a Site Visit" : "Request Project Details"}
+          {loading ? "Submitting..." : intent === "site-visit" ? "Request a Site Visit" : buttonLabel || "Request Project Details"}
         </button>
 
         {submitted && (

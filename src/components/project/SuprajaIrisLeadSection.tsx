@@ -24,11 +24,11 @@ export default function SuprajaIrisLeadSection() {
   return (
     <section
       id="supraja-iris-enquiry"
-      className="scroll-mt-24 bg-[#FAF9F6] px-5 py-16 sm:px-8 lg:px-10 lg:py-24"
+      className="scroll-mt-24 bg-[#FAF9F6] px-5 py-6 sm:px-8 lg:px-10 lg:py-12"
       aria-labelledby="supraja-iris-enquiry-heading"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
-        <div className="pt-2 lg:pt-6">
+        <div className="order-last pt-2 lg:order-first lg:pt-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9B773B]">
             Current Plot Enquiry
           </p>
