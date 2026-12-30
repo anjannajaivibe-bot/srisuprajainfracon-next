@@ -33,7 +33,7 @@ export default function IrisFilms({
   const visible = useRef(false);
   const seen = useRef(new Set<string>());
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const [full, setFull] = useState(false);
   const [failed, setFailed] = useState(false);
   const [fallback, setFallback] = useState(false);
@@ -43,14 +43,14 @@ export default function IrisFilms({
     const video = player.current;
     if (!video || !wanted.current || document.hidden || !visible.current)
       return;
-    // Enable native inline autoplay only after checking motion and data preferences.
+    // Preserve muted inline playback across source changes and page restores.
     video.defaultMuted = true;
     video.muted = true;
     video.playsInline = true;
     video.autoplay = true;
     if (!video.paused) return;
-    void video.play().catch(() => {
-      if (video.paused) setPlaying(false);
+    void video.play().catch((error: DOMException) => {
+      if (video.paused && error.name !== "AbortError") setPlaying(false);
     });
   }
 
@@ -58,14 +58,16 @@ export default function IrisFilms({
     const video = player.current!;
     const area = frame.current!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    wanted.current = !motion.matches && !connection?.saveData;
+    // Let the browser decide whether the connection supports autoplay.
+    wanted.current = !motion.matches;
     function sync() {
       if (document.hidden || !visible.current || !wanted.current) {
         video.autoplay = false;
         video.pause();
+        setPlaying(false);
+      } else if (!video.paused) {
+        // Native playback can begin before React attaches media listeners.
+        setPlaying(true);
       } else play();
     }
     function reduce() {
@@ -121,7 +123,6 @@ export default function IrisFilms({
       else video.currentTime = 0;
       play();
     } else {
-      setPlaying(false);
       setIndex(next);
     }
   }
@@ -147,7 +148,8 @@ export default function IrisFilms({
         ref={player}
         muted
         playsInline
-        preload="none"
+        autoPlay
+        preload="auto"
         poster={film.poster}
         src={!index && fallback ? "/videos/supraja-iris-hero.webm" : film.src}
         aria-label={
@@ -170,7 +172,7 @@ export default function IrisFilms({
             }),
           );
         }}
-        onPause={() => setPlaying(false)}
+        onPause={(event) => { if (!event.currentTarget.ended) setPlaying(false); }}
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
           if (progress.current && v.duration)
