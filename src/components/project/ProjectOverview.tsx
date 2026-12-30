@@ -231,6 +231,7 @@ const ProjectOverview = ({ project }: Props) => {
               </div>
             </div>
             <iframe
+              loading={project.slug === "supraja-iris-resort-plots" ? "lazy" : undefined}
               src={`${brochureUrl}#toolbar=0&navpanes=0&scrollbar=1`}
               title={`${project.title} Brochure`}
               className="hidden h-[900px] w-full md:block"

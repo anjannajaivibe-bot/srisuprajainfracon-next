@@ -78,7 +78,7 @@ const galleryOverlayText: Record<string, string[]> = {
     "Lemon Tree Resort After Completion",
     "Water Villas Under Construction",
     "Adjacent to Woxsen University",
-    "Destination Wedding Hall - Under Construction",
+    "Destination Wedding & Convention Centre · Concept",
     "Water & Amusement Park Planned",
     "Go-Karting Planned",
   ],

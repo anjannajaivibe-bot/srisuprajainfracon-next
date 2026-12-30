@@ -1,0 +1,226 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Maximize, Minimize, Pause, Play, RotateCcw } from "lucide-react";
+import styles from "./Iris.module.css";
+
+const films = [
+  {
+    id: "walkthrough",
+    label: "Site walkthrough",
+    src: "/videos/Supraja_IRIS_Hero_With_Lemon_Tree_HD.mp4",
+    poster: "/videos/supraja-iris-hero-poster.webp",
+  },
+  {
+    id: "projection",
+    label: "After completion",
+    src: "/videos/iris-resort-720p.mp4",
+    poster: "/videos/iris-resort-poster.webp",
+  },
+];
+
+export default function IrisFilms({
+  children,
+  description,
+}: {
+  children: ReactNode;
+  description: string;
+}) {
+  const player = useRef<HTMLVideoElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
+  const wanted = useRef(true);
+  const visible = useRef(false);
+  const seen = useRef(new Set<string>());
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [full, setFull] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [fallback, setFallback] = useState(false);
+  const film = films[index];
+
+  function play() {
+    const video = player.current;
+    if (!video || !wanted.current || document.hidden || !visible.current)
+      return;
+    video.muted = true;
+    void video.play().catch(() => {
+      if (video.paused) setPlaying(false);
+    });
+  }
+
+  useEffect(() => {
+    const video = player.current!;
+    const area = frame.current!;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    wanted.current = !motion.matches && !connection?.saveData;
+    function sync() {
+      if (document.hidden || !visible.current || !wanted.current) video.pause();
+      else play();
+    }
+    function reduce() {
+      if (motion.matches) {
+        wanted.current = false;
+        sync();
+      }
+    }
+    function resize() {
+      setFull(document.fullscreenElement === area);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible.current = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(area);
+    document.addEventListener("visibilitychange", sync);
+    document.addEventListener("fullscreenchange", resize);
+    motion.addEventListener("change", reduce);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      document.removeEventListener("fullscreenchange", resize);
+      motion.removeEventListener("change", reduce);
+      video.pause();
+    };
+  }, []);
+
+  useEffect(() => {
+    play();
+  }, [index, fallback]);
+
+  function choose(next: number) {
+    const video = player.current!;
+    setFailed(false);
+    wanted.current = true;
+    if (progress.current) progress.current.style.transform = "scaleX(0)";
+    if (next === index) {
+      if (video.error) video.load();
+      else video.currentTime = 0;
+      play();
+    } else {
+      setPlaying(false);
+      setIndex(next);
+    }
+  }
+
+  async function expand() {
+    const video = player.current as HTMLVideoElement & {
+      webkitEnterFullscreen?: () => void;
+    };
+    try {
+      if (full) await document.exitFullscreen();
+      else if (frame.current?.requestFullscreen)
+        await frame.current.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      else video.controls = true;
+    } catch {
+      video.controls = true;
+    }
+  }
+
+  return (
+    <div className={styles.stage} ref={frame}>
+      <video
+        ref={player}
+        muted
+        playsInline
+        preload="none"
+        poster={film.poster}
+        src={!index && fallback ? "/videos/supraja-iris-hero.webm" : film.src}
+        aria-label={
+          index
+            ? "Architectural visualisation of the proposed resort after completion"
+            : description
+        }
+        onPlaying={() => {
+          setPlaying(true);
+          if (seen.current.has(film.id)) return;
+          seen.current.add(film.id);
+          window.dispatchEvent(
+            new CustomEvent("supraja:analytics", {
+              detail: {
+                event_type: "iris_video_play",
+                element_type: "video",
+                element_id: film.id,
+                link_text: film.label,
+              },
+            }),
+          );
+        }}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(e) => {
+          const v = e.currentTarget;
+          if (progress.current && v.duration)
+            progress.current.style.transform =
+              "scaleX(" + v.currentTime / v.duration + ")";
+        }}
+        onEnded={() => {
+          if (wanted.current) choose(1 - index);
+        }}
+        onError={() => {
+          if (!index && !fallback) setFallback(true);
+          else {
+            setFailed(true);
+            setPlaying(false);
+          }
+        }}
+      />
+      <div className={styles.copy}>{children}</div>
+      <div className={styles.console}>
+        <div className={styles.controls}>
+          {films.map((item, i) => (
+            <button
+              type="button"
+              key={item.id}
+              aria-pressed={index === i}
+              onClick={() => choose(i)}
+            >
+              <span>0{i + 1}</span>
+              {item.label}
+            </button>
+          ))}
+          <div className={styles.tools}>
+            <button
+              type="button"
+              aria-label={playing ? "Pause film" : "Play film"}
+              onClick={() => {
+                if (failed) return choose(index);
+                wanted.current = !playing;
+                if (playing) player.current?.pause();
+                else play();
+              }}
+            >
+              {playing ? <Pause /> : <Play />}
+            </button>
+            <button
+              type="button"
+              aria-label="Replay film"
+              onClick={() => choose(index)}
+            >
+              <RotateCcw />
+            </button>
+            <button
+              type="button"
+              aria-label={full ? "Exit fullscreen" : "Fullscreen"}
+              onClick={expand}
+            >
+              {full ? <Minimize /> : <Maximize />}
+            </button>
+          </div>
+        </div>
+        <div className={styles.track}>
+          <div ref={progress} />
+        </div>
+        <p>
+          {index
+            ? "Architectural visualisation · Proposed design"
+            : "Actual site footage · Kamkole"}
+          {failed && " · Unavailable. Press play to retry."}
+        </p>
+      </div>
+    </div>
+  );
+}

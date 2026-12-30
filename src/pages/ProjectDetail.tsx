@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 
 import Navbar from "@/components/layout/Navbar";
 
+import styles from "@/components/project/Iris.module.css";
 import ProjectHero from "@/components/project/ProjectHero";
 import ProjectOverview from "@/components/project/ProjectOverview";
 import ProjectHighlights from "@/components/project/ProjectHighlights";
@@ -74,6 +75,7 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
   }
 
 
+  const iris = project.slug === "supraja-iris-resort-plots";
   const isKamkoleCorridor =
     project.slug === "supraja-iris-resort-plots" ||
     project.slug === "bridge-county";
@@ -114,9 +116,9 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
         />
       )}
 
-      <Navbar />
+      {!iris && <Navbar />}
 
-      <main>
+      <main className={iris ? styles.page : undefined}>
         <ProjectHero project={project} />
 
         {reviewedRecord && (
@@ -146,12 +148,11 @@ const ProjectDetail = ({ slug }: { slug: string }) => {
             <ContactForm compact formId="bridge-emi" source="bridge-emi" eyebrow="Bridge County" title="Get the EMI schedule and upfront payment details" buttonLabel="Request the EMI Plan" />
           </section>
         )}
+        {iris && <LemonTreeProgress />}
         <ProjectOverview project={project} />
         {project.slug === "supraja-iris-resort-plots" && <IrisPhaseBreakdown />}
         <ProjectHighlights project={project} />
         {project.slug === "supraja-iris-resort-plots" && <SuprajaIrisAmenities />}
-
-        {project.slug === "supraja-iris-resort-plots" && <LemonTreeProgress />}
 
         <ProjectGallery project={project} />
 

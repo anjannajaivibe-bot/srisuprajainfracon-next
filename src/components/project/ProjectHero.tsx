@@ -1,5 +1,8 @@
 "use client";
 
+import type { Project } from "@/data/projects";
+import IrisFilms from "./IrisFilms";
+import styles from "./Iris.module.css";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -19,7 +22,7 @@ import { getProjectSeo } from "@/data/projectSeo";
 import { enquiryContactHref } from "@/lib/enquiry-context";
 
 type ProjectHeroProps = {
-  project: any;
+  project: Project & { heroImage?: Project["image"] };
 };
 
 const heroCopy: Record<
@@ -147,7 +150,7 @@ const fallbackHero = {
   imageAlt: "Sri Supraja Infracon plotted development",
 };
 
-const premiumHeroStats: Record<string, any[]> = {
+const premiumHeroStats: Record<string, { icon: typeof Ruler; label: string; value: string }[]> = {
   "bridge-county": [
     { icon: BadgeCheck, label: "DTCP & RERA", value: "Project Records" },
     { icon: Ruler, label: "15", value: "Acres" },
@@ -213,73 +216,30 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
     project.slug === "subhash-meadows";
 
   if (isSuprajaIris) {
+    const brand = "Supraja IRIS";
     return (
-      <section className="relative overflow-hidden bg-[#F7F6F2]" aria-labelledby="supraja-iris-heading">
-        <div className="grid lg:min-h-[660px] lg:grid-cols-[56%_44%]">
-          <div className="relative isolate min-h-[300px] overflow-hidden bg-[#071525] sm:min-h-[430px] lg:min-h-full">
-            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/videos/supraja-iris-hero-poster.webp')" }}>
-              <video
-                className="absolute inset-0 h-full w-full object-cover"
-                autoPlay muted loop playsInline preload="metadata"
-                poster="/videos/supraja-iris-hero-poster.webp"
-                aria-label={hero.imageAlt}
-              >
-                <source src="/videos/Supraja_IRIS_Hero_With_Lemon_Tree_HD.mp4" type="video/mp4" />
-                <source src="/videos/supraja-iris-hero.webm" type="video/webm" />
-              </video>
-            </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071525]/30 via-transparent to-[#071525]/5" aria-hidden="true" />
-          </div>
-
-          <div className="relative border-t-[5px] border-[#C5A15C] bg-[#FAF9F6] px-6 pb-12 pt-10 text-[#10233A] sm:px-10 lg:border-l-[7px] lg:border-t-0 lg:px-9 lg:pb-14 lg:pt-28 xl:px-14">
-            <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#5E6770]">
-              <Link href="/" className="hover:text-[#9B7132]">Home</Link><span>/</span>
-              <Link href="/projects" className="hover:text-[#9B7132]">Projects</Link><span>/</span>
-              <span className="text-[#8A692F]">{project.title}</span>
-            </nav>
-            <div className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#946F35]">
-              <span aria-hidden="true" className="h-px w-7 bg-[#B08B49]" />{hero.badge}
-            </div>
-            <h1 id="supraja-iris-heading" className="max-w-xl font-display text-[clamp(2.25rem,3.4vw,4.35rem)] font-semibold leading-[1.07] tracking-tight text-[#10233A]">
-              {hero.h1}
-            </h1>
-            <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-[#95723A]">
-              {hero.subtitle}
-            </p>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-[#475569]">
-              RRR &amp; NIMZ Growth Corridor. {hero.description}
-            </p>
-            <p className="mt-5 text-sm font-semibold text-[#10233A]">Contact Us for Current Pricing &amp; Availability</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {hero.tags.map((item) => (
-                <span key={item} className="border border-[#D8CDB8] bg-white px-3 py-2 text-xs font-semibold text-[#263749]">
-                  {item}
-                </span>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#supraja-iris-enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#10233A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]">
-                Request Plot Availability <Eye className="h-4 w-4" />
-              </Link>
-              <Link href={enquiryContactHref("site-visit", project.slug)} className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] bg-white px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]">
+      <section className={styles.hero} aria-labelledby="supraja-iris-heading">
+        <IrisFilms description={hero.imageAlt}>
+          <div className={styles.eyebrow}>{hero.badge}</div>
+          <h1 id="supraja-iris-heading">
+            {brand}{" "}<span>{hero.h1.slice(brand.length).trim()}</span>
+          </h1>
+          <p>Adjacent to Woxsen University on NH-65, Mumbai Highway.</p>
+          <div className={styles.actions}>
+              <Link href={enquiryContactHref("site-visit", project.slug)} className={styles.action}>
                 Request a Site Visit
               </Link>
               <a
                 href="https://suprajagroup.tranquilcrmp.in/mobileapp/newmaps/4"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] bg-white px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]"
+                className={styles.action}
               >
                 <Eye className="h-4 w-4" /> View Live Plot Availability
               </a>
-              <a href="/brochures/supraja-iris-brochure.pdf" download className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]">
-                <Download className="h-4 w-4" /> Download Brochure
-              </a>
-            </div>
           </div>
-        </div>
-
-        <div className="border-y border-[#DDD4C3] bg-white px-5 py-9 lg:px-10">
+        </IrisFilms>
+        <div className={styles.stats}>
           <div className="mx-auto grid max-w-7xl gap-0 overflow-hidden border-l border-t border-[#E5DED2] sm:grid-cols-2 lg:grid-cols-5">
             {suprajaIrisStats.map((item) => {
               const Icon = item.icon;
@@ -294,6 +254,45 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
                 </div>
               );
             })}
+          </div>
+        </div>
+        <nav aria-label="Explore Supraja IRIS" className={styles.jump}>
+          <a href="#construction-progress">Construction progress</a>
+          <a href="#supraja-iris-amenities">Resort amenities</a>
+          <a href="/brochures/supraja-iris-brochure.pdf#page=2" target="_blank" rel="noopener noreferrer">Master plan ↗</a>
+          <a href="#iris-phase-heading">Project phases</a>
+        </nav>
+        <div className={styles.intro}>
+          <div>
+            <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-xs text-[#5E6770]">
+              <Link href="/">Home</Link><span>/</span>
+              <Link href="/projects">Projects</Link><span>/</span>
+              <span>{project.title}</span>
+            </nav>
+            <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-[#74572d]">
+              {hero.subtitle}
+            </p>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-[#475569]">
+              RRR &amp; NIMZ Growth Corridor. {hero.description}
+            </p>
+          </div>
+          <div>
+            <p className="mt-5 text-sm font-semibold text-[#10233A]">Contact Us for Current Pricing &amp; Availability</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {hero.tags.map((item) => (
+                <span key={item} className="border border-[#D8CDB8] bg-white px-3 py-2 text-xs font-semibold text-[#263749]">
+                  {item}
+                </span>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="#supraja-iris-enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#10233A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#A98240]">
+                Request Plot Availability <Eye className="h-4 w-4" />
+              </Link>
+              <a href="/brochures/supraja-iris-brochure.pdf" download className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#A98240] px-5 py-3 text-sm font-semibold text-[#10233A] transition hover:bg-[#EEE6D7]">
+                <Download className="h-4 w-4" /> Download Brochure
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -489,7 +488,7 @@ const ProjectHero = ({ project }: ProjectHeroProps) => {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-4 text-sm font-bold">
-              {seo.internalLinks.map((link: any) => (
+              {seo.internalLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

@@ -38,6 +38,9 @@ export default function FloatingCTA() {
       >
         <Phone size={26} />
       </a>
+      {pathname === "/projects/supraja-iris-resort-plots" && (
+        <a className="sm:hidden" href="#supraja-iris-enquiry">Site visit</a>
+      )}
     </div>
   );
 }

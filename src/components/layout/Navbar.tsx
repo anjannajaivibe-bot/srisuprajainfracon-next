@@ -62,7 +62,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const overHero = pathname === "/" && !scrolled;
+  const overHero = (pathname === "/" || pathname === "/projects/supraja-iris-resort-plots") && !scrolled;
   const lightText = scrolled || overHero;
   const navTextClass = lightText
     ? "text-white/85 hover:text-amber-300"
@@ -303,4 +303,3 @@ export default function Navbar() {
     </motion.nav>
   );
 }
-

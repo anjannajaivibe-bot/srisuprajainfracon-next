@@ -1,3 +1,4 @@
+import styles from "./Iris.module.css";
 import SmartImage from "@/components/shared/SmartImage";
 
 const amenityImages: Record<string, { src: string; alt: string; caption: string }> = {
@@ -122,15 +123,17 @@ export default function SuprajaIrisAmenities() {
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#987737]">The Supraja IRIS Lifestyle</p>
         <h2 id="iris-amenities-heading" className="max-w-4xl font-display text-4xl font-semibold leading-tight text-[#10233A] md:text-6xl">A Destination for Weddings, Holidays, Recreation &amp; Everyday Living</h2>
         <p className="mt-6 max-w-4xl text-base leading-8 text-[#475569]">The Supraja IRIS master plan brings together resort-inspired plots, the 5-acre Lemon Tree Resort, Water Villas, a planned Destination Wedding &amp; Convention Centre, Water Theme Park, Amusement Park and Go-Karting. Explore the complete brochure-listed facilities and wider project vision below.</p>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className={styles.chapters}>
           {amenityGroups.map((group) => (
-            <article key={group.title} className="min-w-0 rounded-lg border border-[#E5DED2] bg-white p-6 sm:p-8">
+            <article key={group.title} className={amenityImages[group.title] ? styles.feature : styles.list}>
               {amenityImages[group.title] && <figure className="mb-5"><SmartImage src={amenityImages[group.title].src} alt={amenityImages[group.title].alt} wrapperClassName="aspect-[16/10] rounded-md" sizes="(max-width: 767px) 100vw, 50vw" /><figcaption className="mt-2 text-xs text-[#475569]">{amenityImages[group.title].caption}</figcaption></figure>}
+              <div>
               <h3 className="font-display text-2xl font-semibold leading-tight text-[#10233A]">{group.title}</h3>
               <p className="mt-2 text-xs font-semibold leading-5 text-[#815F2C]">{group.status}</p>
               <ul className="mt-5 grid gap-x-6 gap-y-3 text-sm leading-6 text-[#475569] sm:grid-cols-2">
                 {group.items.map((item) => <li key={item} className="flex items-start gap-2"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A98240]" /><span>{item}</span></li>)}
               </ul>
+              </div>
             </article>
           ))}
         </div>
