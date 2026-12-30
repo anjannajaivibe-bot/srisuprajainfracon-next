@@ -43,7 +43,12 @@ export default function IrisFilms({
     const video = player.current;
     if (!video || !wanted.current || document.hidden || !visible.current)
       return;
+    // Enable native inline autoplay only after checking motion and data preferences.
+    video.defaultMuted = true;
     video.muted = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    if (!video.paused) return;
     void video.play().catch(() => {
       if (video.paused) setPlaying(false);
     });
@@ -58,8 +63,10 @@ export default function IrisFilms({
     ).connection;
     wanted.current = !motion.matches && !connection?.saveData;
     function sync() {
-      if (document.hidden || !visible.current || !wanted.current) video.pause();
-      else play();
+      if (document.hidden || !visible.current || !wanted.current) {
+        video.autoplay = false;
+        video.pause();
+      } else play();
     }
     function reduce() {
       if (motion.matches) {
@@ -70,16 +77,29 @@ export default function IrisFilms({
     function resize() {
       setFull(document.fullscreenElement === area);
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible.current = entry.isIntersecting;
+    function checkViewport() {
+      const rect = area.getBoundingClientRect();
+      visible.current = rect.bottom > 0 && rect.top < window.innerHeight;
       sync();
-    });
-    observer.observe(area);
+    }
+    // Start on first mount without waiting for the initial observer notification.
+    checkViewport();
+    const observer = typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver(checkViewport);
+    if (observer) observer.observe(area);
+    else window.addEventListener("scroll", checkViewport, { passive: true });
+    window.addEventListener("pageshow", checkViewport);
+    video.addEventListener("canplay", sync);
     document.addEventListener("visibilitychange", sync);
     document.addEventListener("fullscreenchange", resize);
     motion.addEventListener("change", reduce);
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
+      window.removeEventListener("scroll", checkViewport);
+      window.removeEventListener("pageshow", checkViewport);
+      video.removeEventListener("canplay", sync);
+      video.autoplay = false;
       document.removeEventListener("visibilitychange", sync);
       document.removeEventListener("fullscreenchange", resize);
       motion.removeEventListener("change", reduce);
@@ -189,8 +209,10 @@ export default function IrisFilms({
               onClick={() => {
                 if (failed) return choose(index);
                 wanted.current = !playing;
-                if (playing) player.current?.pause();
-                else play();
+                if (playing && player.current) {
+                  player.current.autoplay = false;
+                  player.current.pause();
+                } else play();
               }}
             >
               {playing ? <Pause /> : <Play />}
