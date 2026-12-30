@@ -4,8 +4,8 @@ import SmartImage from "@/components/shared/SmartImage";
 const amenityImages: Record<string, { src: string; alt: string; caption: string }> = {
   "Destination Wedding & Convention Centre": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-5.webp", alt: "Supraja IRIS destination wedding and convention venue concept", caption: "Planned venue concept" },
   "Lemon Tree Resort | Luxury Accommodation": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-3.webp", alt: "Supraja IRIS Water Villas and premium resort accommodation concept", caption: "Proposed accommodation concept" },
-  "Water Theme Park": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-6.webp", alt: "Planned water theme park and amusement attractions at Supraja IRIS", caption: "Planned recreation concept" },
-  "Amusement Park & Go-Karting": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-7.webp", alt: "Proposed Go-Karting attraction at Supraja IRIS", caption: "Planned go-karting concept" },
+  "Water Theme & Amusement Park": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-6.webp", alt: "Planned water theme park and amusement attractions at Supraja IRIS", caption: "Planned recreation concept" },
+  "Go-Karting": { src: "/projects/supraja-iris/gallery/supraja-iris-gallery-7.webp", alt: "Proposed Go-Karting attraction at Supraja IRIS", caption: "Planned go-karting concept" },
 };
 
 const amenityGroups = [
@@ -54,7 +54,7 @@ const amenityGroups = [
     ]
   },
   {
-    "title": "Water Theme Park",
+    "title": "Water Theme & Amusement Park",
     "status": "Planned attractions",
     "items": [
       "Water Slides",
@@ -69,15 +69,16 @@ const amenityGroups = [
       "Crazy Cruise High Speed",
       "Funnel Slides",
       "Multi-lane Slides",
-      "Whirl Slides"
+      "Whirl Slides",
+      "Amusement Park"
     ]
   },
   {
-    "title": "Amusement Park & Go-Karting",
-    "status": "Planned in the wider project vision",
+    "title": "Go-Karting",
+    "status": "Planned go-karting track",
     "items": [
-      "Amusement Park",
-      "Go-Karting Track"
+      "The thrill of cornering",
+      "Friendly competition"
     ]
   },
   {
