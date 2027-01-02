@@ -59,14 +59,14 @@ export default async function WhatsAppInboxPage() {
   const linked = messages.filter((item) => item.lead_id !== null).length;
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6">
+    <main className="min-h-screen bg-slate-50 px-3 py-4 text-slate-900 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.15em] text-amber-700">
               Sri Supraja Infracon / CRM
             </p>
-            <h1 className="mt-1 text-3xl font-bold text-slate-950">
+            <h1 className="mt-1 text-2xl font-bold sm:text-3xl text-slate-950">
               Incoming WhatsApp Enquiries
             </h1>
             <p className="mt-2 max-w-3xl text-sm text-slate-600">
@@ -99,19 +99,19 @@ export default async function WhatsAppInboxPage() {
                 : "Click-to-chat works without a Meta API plan, but confirmed conversations must be entered manually. Existing chats are untouched."}
             </span>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg bg-slate-50 p-4">
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="min-w-0 rounded-lg bg-slate-50 p-3 sm:p-4">
               <p className="text-xs font-medium text-slate-500">Latest inbound messages</p>
-              <p className="mt-1 text-3xl font-bold">{messages.length}</p>
+              <p className="mt-1 text-2xl font-bold sm:text-3xl">{messages.length}</p>
               <p className="text-xs text-slate-500">Up to 100 displayed</p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-4">
+            <div className="min-w-0 rounded-lg bg-slate-50 p-3 sm:p-4">
               <p className="text-xs font-medium text-slate-500">Linked to CRM leads</p>
-              <p className="mt-1 text-3xl font-bold">{linked}</p>
+              <p className="mt-1 text-2xl font-bold sm:text-3xl">{linked}</p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-4">
+            <div className="min-w-0 rounded-lg bg-slate-50 p-3 sm:p-4">
               <p className="text-xs font-medium text-slate-500">Require identity review</p>
-              <p className="mt-1 text-3xl font-bold">{needsReview}</p>
+              <p className="mt-1 text-2xl font-bold sm:text-3xl">{needsReview}</p>
             </div>
           </div>
         </div>
@@ -119,9 +119,9 @@ export default async function WhatsAppInboxPage() {
         <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
           <h2 className="text-lg font-bold text-slate-950">Website WhatsApp click activity, last 30 days</h2>
           <p className="mt-2 text-sm text-slate-600">Anonymous click attempts, not verified customer messages or phone numbers. Careers is reported separately from plot-buyer pages.</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg bg-green-50 p-4"><p className="text-sm font-semibold text-green-900">Buyer WhatsApp clicks</p><p className="mt-1 text-3xl font-bold">{buyerCountResult.count ?? 0}</p></div>
-            <div className="rounded-lg bg-amber-50 p-4"><p className="text-sm font-semibold text-amber-900">Channel Partner WhatsApp clicks</p><p className="mt-1 text-3xl font-bold">{partnerCountResult.count ?? 0}</p></div>
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
+            <div className="min-w-0 rounded-lg bg-green-50 p-3 sm:p-4"><p className="text-sm font-semibold text-green-900">Buyer WhatsApp clicks</p><p className="mt-1 text-2xl font-bold sm:text-3xl">{buyerCountResult.count ?? 0}</p></div>
+            <div className="min-w-0 rounded-lg bg-amber-50 p-3 sm:p-4"><p className="text-sm font-semibold text-amber-900">Channel Partner WhatsApp clicks</p><p className="mt-1 text-2xl font-bold sm:text-3xl">{partnerCountResult.count ?? 0}</p></div>
           </div>
           {(buyerCountResult.error || partnerCountResult.error || clickResult.error) && <p role="alert" className="mt-3 text-sm text-red-800">Click analytics could not be fully loaded. Check Website Clicks for details.</p>}
           {recentClicks.length > 0 && <div className="mt-4 overflow-x-auto"><table className="min-w-[580px] w-full text-left text-sm"><thead className="bg-slate-100"><tr><th className="p-3">Click time (IST)</th><th className="p-3">Page</th><th className="p-3">Campaign source</th></tr></thead><tbody>{recentClicks.map((item, index) => <tr key={index} className="border-t border-slate-100"><td className="p-3">{dateInIndia(item.created_at)}</td><td className="p-3">{item.page_path}</td><td className="p-3">{item.utm_source || "Direct / unknown"}</td></tr>)}</tbody></table></div>}

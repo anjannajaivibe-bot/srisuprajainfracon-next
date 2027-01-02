@@ -44,33 +44,33 @@ export default function ManualWhatsAppLeadForm() {
   }
 
   return (
-    <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+    <section className="mt-6 rounded-xl border border-slate-200 bg-white p-3 sm:p-5">
       <h2 className="text-lg font-bold text-slate-950">Record a confirmed WhatsApp enquiry</h2>
       <p className="mt-2 text-sm text-slate-600">
         Only enter a customer's details after a real WhatsApp conversation. Website clicks alone
         cannot supply a name or number. Existing leads are protected against duplicate entry.
       </p>
       <form onSubmit={submit} data-clarity-mask="true" className="mt-5 grid gap-4 md:grid-cols-2">
-        <label className="text-sm font-semibold text-slate-700">
+        <label className="min-w-0 text-sm font-semibold text-slate-700">
           Customer name *
-          <input className="mt-1 w-full rounded-lg border border-slate-300 p-3" value={name}
+          <input className="mt-1 min-h-11 min-w-0 w-full rounded-lg border border-slate-300 p-3 text-base" value={name}
             onChange={(event) => setName(event.target.value)} maxLength={100} minLength={2} required autoComplete="name" />
         </label>
-        <label className="text-sm font-semibold text-slate-700">
+        <label className="min-w-0 text-sm font-semibold text-slate-700">
           Customer mobile *
-          <input className="mt-1 w-full rounded-lg border border-slate-300 p-3" value={phone}
+          <input className="mt-1 min-h-11 min-w-0 w-full rounded-lg border border-slate-300 p-3 text-base" value={phone}
             onChange={(event) => setPhone(event.target.value)} type="tel" minLength={10} maxLength={18} inputMode="tel" required autoComplete="tel" />
         </label>
-        <label className="text-sm font-semibold text-slate-700">
+        <label className="min-w-0 text-sm font-semibold text-slate-700">
           Interested project
-          <select className="mt-1 w-full rounded-lg border border-slate-300 p-3" value={project}
+          <select className="mt-1 min-h-11 min-w-0 w-full rounded-lg border border-slate-300 p-3 text-base" value={project}
             onChange={(event) => setProject(event.target.value)}>
             {projects.map((option) => <option key={option}>{option}</option>)}
           </select>
         </label>
-        <label className="text-sm font-semibold text-slate-700">
+        <label className="min-w-0 text-sm font-semibold text-slate-700">
           Conversation notes (optional)
-          <input className="mt-1 w-full rounded-lg border border-slate-300 p-3" value={notes}
+          <textarea rows={3} className="mt-1 min-h-11 min-w-0 w-full rounded-lg border border-slate-300 p-3 text-base" value={notes}
             onChange={(event) => setNotes(event.target.value)} maxLength={1000} placeholder="Requested site visit, plot size or callback" />
         </label>
         <div className="flex flex-wrap items-center gap-4 md:col-span-2">

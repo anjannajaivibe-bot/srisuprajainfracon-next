@@ -343,14 +343,14 @@ export default function ClickAnalyticsClient() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:px-6">
+    <main className="min-h-screen bg-slate-50 px-3 py-4 text-slate-900 sm:px-6">
       <div className="mx-auto max-w-[1600px]">
         <header className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9A7A12]">
               Sri Supraja Infracon
             </p>
-            <h1 className="mt-1 text-3xl font-bold">Website Click Analytics</h1>
+            <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Website Click Analytics</h1>
             <p className="mt-2 text-slate-600">
               Human visitor behaviour is shown by default. Bot traffic remains
               available separately for SEO and GEO analysis.
@@ -382,7 +382,7 @@ export default function ClickAnalyticsClient() {
           </div>
         )}
 
-        <section className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="mb-4 grid grid-cols-2 gap-2 sm:gap-4 xl:grid-cols-4">
           <StatCard label="Page Views" value={stats.views} />
           <StatCard label="Unique Visitors" value={stats.visitors} />
           <StatCard label="Sessions" value={stats.sessions} />
@@ -463,7 +463,7 @@ export default function ClickAnalyticsClient() {
             </div>
           ) : (
             <>
-              <div className="max-h-[68vh] overflow-auto">
+              <div className="max-h-[68vh] overflow-auto overscroll-contain" tabIndex={0} role="region" aria-label="Scrollable records table">
               <table className="w-full min-w-[1760px] text-sm">
                 <thead className="sticky top-0 z-10 bg-slate-100">
                   <tr>

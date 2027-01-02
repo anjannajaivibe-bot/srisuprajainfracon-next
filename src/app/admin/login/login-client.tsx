@@ -54,27 +54,29 @@ export default function LoginClient() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
-      <div className="w-full max-w-md rounded-[32px] bg-white p-8 shadow-xl">
+    <main className="flex min-h-[100dvh] items-center justify-center bg-slate-100 px-4 py-6">
+      <div className="w-full max-w-md rounded-2xl bg-white p-5 sm:rounded-[32px] sm:p-8 shadow-xl">
         <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-[#C9A227]">
           CRM Login
         </p>
 
-        <h1 className="mb-2 font-display text-3xl font-bold text-[#0B1633]">
+        <h1 className="mb-2 font-display text-2xl font-bold sm:text-3xl text-[#0B1633]">
           Supraja Infracon CRM
         </h1>
 
-        <p className="mb-8 text-sm text-slate-500">
+        <p className="mb-6 text-sm text-slate-500">
           Login to manage assigned website leads and enquiries.
         </p>
 
         <form onSubmit={handleLogin} className="grid gap-5">
           <div>
-            <label className="mb-2 block font-semibold text-slate-900">
+            <label htmlFor="crm-email" className="mb-2 block font-semibold text-slate-900">
               Email
             </label>
 
             <input
+              id="crm-email"
+              autoComplete="username"
               name="email"
               type="email"
               value={form.email}
@@ -86,11 +88,13 @@ export default function LoginClient() {
           </div>
 
           <div>
-            <label className="mb-2 block font-semibold text-slate-900">
+            <label htmlFor="crm-password" className="mb-2 block font-semibold text-slate-900">
               Password
             </label>
 
             <input
+              id="crm-password"
+              autoComplete="current-password"
               name="password"
               type="password"
               value={form.password}
@@ -102,7 +106,7 @@ export default function LoginClient() {
           </div>
 
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">
               {error}
             </div>
           )}

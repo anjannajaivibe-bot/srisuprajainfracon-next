@@ -251,12 +251,12 @@ export default function SubscribersClient() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 sm:px-6">
       <div className="mx-auto w-full max-w-[1500px]">
         <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8A6600]">Sri Supraja Infracon CRM</p>
-            <h1 className="mt-1 text-3xl font-bold text-slate-950">Subscriber Communications</h1>
+            <h1 className="mt-1 text-2xl font-bold sm:text-3xl text-slate-950">Subscriber Communications</h1>
             <p className="mt-1 max-w-2xl text-sm text-slate-600">
               Manage subscribers and send project updates, social posts, announcements and campaigns from one place.
             </p>
@@ -267,7 +267,7 @@ export default function SubscribersClient() {
           </div>
         </div>
 
-        <div className="mb-6 inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm" role="tablist" aria-label="Subscriber tools">
+        <div className="mb-6 flex w-full max-w-fit flex-wrap rounded-xl border border-slate-200 bg-white p-1 shadow-sm" role="tablist" aria-label="Subscriber tools">
           <button
             type="button"
             onClick={() => setTab("subscribers")}
@@ -372,7 +372,7 @@ function SubscribersTab({
 }) {
   return (
     <>
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
         <StatCard label="Total Subscribers" value={stats.total} />
         <StatCard label="Active" value={stats.active} />
         <StatCard label="Unsubscribed" value={stats.unsubscribed} />
@@ -400,7 +400,7 @@ function SubscribersTab({
         ) : filteredSubscribers.length === 0 ? (
           <div className="p-10 text-center text-slate-500">No subscribers found.</div>
         ) : (
-          <div className="max-h-[68vh] overflow-auto">
+          <div className="max-h-[68vh] overflow-auto overscroll-contain" tabIndex={0} role="region" aria-label="Scrollable records table">
             <table className="w-full min-w-[900px] text-sm">
               <thead className="sticky top-0 z-10 bg-slate-100 text-slate-700">
                 <tr><th className="px-5 py-3 text-left">Subscriber</th><th className="px-5 py-3 text-left">Status</th><th className="px-5 py-3 text-left">Source</th><th className="px-5 py-3 text-left">Subscribed</th><th className="px-5 py-3 text-left">Unsubscribed</th></tr>

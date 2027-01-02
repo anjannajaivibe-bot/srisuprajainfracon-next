@@ -1,4 +1,5 @@
 "use client";
+import { Phone, MessageCircle, ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import CaptureHealth from "./CaptureHealth";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -72,6 +73,7 @@ const userMap: Record<string, string> = {
 };
 
 const projects = [
+  "Channel Partner",
   "Contact Page",
   "General Enquiry",
   "Supraja IRIS",
@@ -114,6 +116,8 @@ export default function AdminClient({ shareProjects }: { shareProjects: SharePro
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [noteSaveState, setNoteSaveState] = useState<Record<string, NoteSaveState>>({});
 
+  const [showMetrics, setShowMetrics] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState(0);
   const [activities, setActivities] = useState<Activity[] | null>(null);
   const [timelineError, setTimelineError] = useState("");
@@ -398,16 +402,16 @@ export default function AdminClient({ shareProjects }: { shareProjects: SharePro
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6">
-      <div className="w-full px-6 py-8">
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 sm:px-6 xl:py-6">
+      <div className="mx-auto w-full max-w-[1800px] xl:px-6 xl:py-8">
+        <div className="mb-4 flex flex-col gap-3 xl:mb-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Supraja Infracon CRM</h1>
-            <p className="mt-1 text-slate-600">Lead Management Dashboard</p>
+            <h1 className="text-xl font-bold text-slate-900 sm:text-3xl">Supraja Infracon CRM</h1>
+            <p className="mt-1 text-sm text-slate-600">Lead Management Dashboard</p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="rounded-2xl border border-[#C9A227]/30 bg-white px-5 py-3 shadow-sm">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="min-w-0 flex-1 rounded-xl border border-[#C9A227]/30 bg-white px-3 py-2 shadow-sm sm:flex-none xl:px-5 xl:py-3">
               <p className="text-xs uppercase tracking-wide text-slate-500">Welcome</p>
               <p className="font-semibold text-[#0B1633]">{userName}</p>
               <p className="text-xs font-medium capitalize text-[#C9A227]">{userRole}</p>
@@ -415,23 +419,22 @@ export default function AdminClient({ shareProjects }: { shareProjects: SharePro
 
             {userRole === "admin" && (
               <>
-                <a href="/admin/clicks" className="rounded-xl border border-[#C9A227]/50 bg-white px-5 py-3 text-center font-semibold text-[#0B1633]">
+                <a href="/admin/clicks" className="hidden xl:block rounded-xl border border-[#C9A227]/50 bg-white px-5 py-3 text-center font-semibold text-[#0B1633]">
                   Website Clicks
                 </a>
-                <a href="/admin/whatsapp" className="rounded-xl border border-green-300 bg-white px-5 py-3 text-center font-semibold text-green-800">WhatsApp Activity</a>
-                <button onClick={exportCSV} className="rounded-xl bg-[#C9A227] px-5 py-3 font-semibold text-[#0B1633]">
+                <a href="/admin/whatsapp" className="hidden xl:block rounded-xl border border-green-300 bg-white px-5 py-3 text-center font-semibold text-green-800">WhatsApp Activity</a>
+                <button onClick={exportCSV} className="min-h-11 rounded-xl bg-[#C9A227] px-3 py-2 text-sm font-semibold xl:px-5 xl:py-3 text-[#0B1633]">
                   Export CSV
                 </button>
               </>
             )}
 
-            <button onClick={logout} className="rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white">
+            <button onClick={logout} className="min-h-11 rounded-xl bg-slate-900 px-3 py-2 text-sm font-semibold xl:px-5 xl:py-3 text-white">
               Logout
             </button>
           </div>
         </div>
 
-        {userRole === "admin" && <CaptureHealth />}
         {loadError && (
           <div role="alert" className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-red-300 bg-red-50 p-4 text-red-900">
             <span><strong>CRM refresh failed.</strong> {loadError}. Previously loaded leads may be stale.</span>
@@ -439,61 +442,132 @@ export default function AdminClient({ shareProjects }: { shareProjects: SharePro
           </div>
         )}
 
-        <div className="mb-8 grid gap-4 sm:grid-cols-4 xl:grid-cols-5">
-          <Card title={userRole === "admin" ? "Total" : "My Leads"} value={stats.total} />
-          <Card title="Today" value={stats.today} />
-          <Card title="7 Days" value={stats.week} />
-          <Card title="30 Days" value={stats.month} />
-          <Card title="Due Today" value={stats.dueToday} />
-          <Card title="Overdue" value={stats.overdue} />
-          <Card title="Converted" value={stats.converted} />
-          <Card title="Duplicates" value={stats.duplicate} />
-          <Card title="Plot Buyer Leads" value={stats.buyerLeads} />
-          <Card title="Channel Partners" value={stats.partnerLeads} />
-          <Card title="New, No Contact Logged" value={stats.newWithoutContact} />
-        </div>
+        <section className="mb-4" aria-label="Lead metrics">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-5 xl:gap-4">
+            <Card title={userRole === "admin" ? "Total Leads" : "My Leads"} value={stats.total} />
+            <Card title="New, No Contact Logged" value={stats.newWithoutContact} />
+            <Card title="Due Today" value={stats.dueToday} />
+            <Card title="Overdue" value={stats.overdue} />
+            <div className={showMetrics ? "contents" : "hidden xl:contents"}>
+              <Card title="Today" value={stats.today} />
+              <Card title="7 Days" value={stats.week} />
+              <Card title="30 Days" value={stats.month} />
+              <Card title="Converted" value={stats.converted} />
+              <Card title="Duplicates" value={stats.duplicate} />
+              <Card title="Plot Buyer Leads" value={stats.buyerLeads} />
+              <Card title="Channel Partners" value={stats.partnerLeads} />
+            </div>
+          </div>
+          <button type="button" aria-expanded={showMetrics} onClick={() => setShowMetrics(!showMetrics)} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border bg-white text-sm font-semibold text-slate-700 xl:hidden">
+            {showMetrics ? "Fewer metrics" : "All metrics"} <ChevronDown size={16} className={showMetrics ? "rotate-180" : ""} />
+          </button>
+        </section>
 
         {(stats.dueToday > 0 || stats.overdue > 0) && (
-          <div className="mb-6 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm xl:p-5 text-amber-900">
             <strong>Follow-up Alert:</strong> {stats.dueToday} due today and {stats.overdue} overdue.
           </div>
         )}
 
-        <div className="mb-6 grid gap-4 rounded-3xl bg-white p-5 shadow md:grid-cols-4">
+        {userRole === "admin" && <CaptureHealth />}
+        <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 xl:mb-6 xl:p-5">
+          <div className="flex items-center gap-2">
+            <div className="relative min-w-0 flex-1">
+              <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-            placeholder="Search by name, phone, email, project or assignee"
-            className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]"
+            aria-label="Search leads by name, phone, email, project or assignee"
+            placeholder="Search leads…"
+            className="min-h-11 w-full rounded-xl border border-slate-300 py-3 pl-10 pr-3 text-base outline-none focus:border-[#C9A227]"
           />
+            </div>
+            <button type="button" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)} className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-slate-300 px-3 text-sm font-semibold xl:hidden"><SlidersHorizontal size={16} /> Filters{[statusFilter, projectFilter, assigneeFilter].filter(value => value !== "All").length > 0 ? " (" + [statusFilter, projectFilter, assigneeFilter].filter(value => value !== "All").length + ")" : ""}</button>
+          </div>
+          <div className={`mt-2 gap-2 sm:grid-cols-3 xl:grid-cols-4 ${showFilters ? "grid" : "hidden xl:grid"}`}>
 
-          <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(0); }} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
+          <select aria-label="Filter by status" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(0); }} className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 px-3 py-2 text-base outline-none focus:border-[#C9A227]">
             <option value="All">All Statuses</option>
             {statuses.map((status) => <option key={status} value={status}>{status}</option>)}
           </select>
 
-          <select value={projectFilter} onChange={(e) => { setProjectFilter(e.target.value); setPage(0); }} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
+          <select aria-label="Filter by project" value={projectFilter} onChange={(e) => { setProjectFilter(e.target.value); setPage(0); }} className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 px-3 py-2 text-base outline-none focus:border-[#C9A227]">
             <option value="All">All Projects</option>
             {projects.map((project) => <option key={project} value={project}>{project}</option>)}
           </select>
 
           {userRole === "admin" && (
-            <select value={assigneeFilter} onChange={(e) => { setAssigneeFilter(e.target.value); setPage(0); }} className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#C9A227]">
+            <select aria-label="Filter by assignee" value={assigneeFilter} onChange={(e) => { setAssigneeFilter(e.target.value); setPage(0); }} className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 px-3 py-2 text-base outline-none focus:border-[#C9A227]">
               <option value="All">All Assignees</option>
               {salesTeam.map((person) => <option key={person} value={person}>{person}</option>)}
             </select>
           )}
+            <button type="button" onClick={() => { setSearch(""); setStatusFilter("All"); setProjectFilter("All"); setAssigneeFilter("All"); setPage(0); }} className="min-h-11 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700">Clear filters</button>
+          </div>
         </div>
 
-        <div className="overflow-hidden rounded-3xl bg-white shadow">
-          <div className="border-b p-5">
-            <h2 className="text-xl font-bold">Lead Enquiries</h2>
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-200 xl:rounded-3xl">
+          <div className="flex items-center justify-between border-b p-3 xl:p-5">
+            <h2 className="text-lg font-bold xl:text-xl">Lead Enquiries</h2>
+            {!loading && <span className="text-sm text-slate-500">{filteredLeads.length} results</span>}
           </div>
 
           {loading ? (
             <div className="p-10 text-center">Loading...</div>
           ) : (
-            <div className="max-h-[72vh] w-full overflow-auto">
+            <>
+              <div className="grid gap-3 bg-slate-50 p-2 sm:grid-cols-2 xl:hidden">
+                {visibleLeads.map((lead) => {
+                  const whatsappUrl = buildWhatsappUrl(lead.phone, shareProjects.length === 2 ? buildProjectPackMessage(lead.name, shareProjects) : "Hello, this is from Sri Supraja Infracon. Thank you for your enquiry.");
+                  const draft = noteDrafts[lead.id] || "";
+                  const saveState = noteSaveState[lead.id] || "idle";
+                  return (
+                    <article key={lead.id} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h3 className="break-words text-base font-bold text-[#0B1633]">{lead.name}</h3>
+                          <p className="mt-0.5 break-all text-sm font-medium text-slate-700">{lead.phone}</p>
+                        </div>
+                        {lead.duplicate_of && <span className="shrink-0 rounded-md bg-red-50 px-2 py-1 text-xs font-semibold text-red-700">Duplicate</span>}
+                      </div>
+                      <p className="mt-2 break-words text-sm font-semibold text-slate-700">{lead.project || "General"}</p>
+                      <p className="break-words text-xs text-slate-500">Assigned to {lead.assigned_to || "Unassigned"}</p>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        <a href={`tel:${lead.phone}`} onClick={() => handleContactClick(lead.id, "Call")} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0B1633] px-2 text-sm font-semibold text-white"><Phone size={16} /> Call</a>
+                        <a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => handleContactClick(lead.id, "WhatsApp")} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-green-700 px-2 text-sm font-semibold text-white"><MessageCircle size={16} /> WhatsApp</a>
+                      </div>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        <label className="min-w-0 text-xs font-semibold text-slate-600">Status<select value={lead.status} onChange={(e) => updateLead(lead.id, { status: e.target.value })} className={`mt-1 block min-h-11 w-full min-w-0 rounded-lg border px-2 text-sm font-semibold ${getStatusClassName(lead.status)}`}>{statuses.map(status => <option key={status} value={status}>{status}</option>)}</select></label>
+                        <label className="min-w-0 text-xs font-semibold text-slate-600">Follow-up<input type="date" value={lead.follow_up_date || ""} onChange={(e) => updateLead(lead.id, { follow_up_date: e.target.value || null })} className="mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-1 text-sm text-slate-800" /></label>
+                      </div>
+                      <details className="mt-3 border-t border-slate-100">
+                        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#0B1633]">Details, notes &amp; activity <ChevronDown size={16} /></summary>
+                        <div className="space-y-3 pb-1">
+                          <dl className="space-y-2 text-sm text-slate-600">
+                            <div><dt className="text-xs font-semibold">Email</dt><dd className="break-all">{lead.email || "No email"}</dd></div>
+                            {lead.source && <div><dt className="text-xs font-semibold">Source</dt><dd className="break-words">{lead.source}</dd></div>}
+                            {lead.message && <div><dt className="text-xs font-semibold">Enquiry</dt><dd className="whitespace-pre-wrap break-words">{lead.message}</dd></div>}
+                            <div><dt className="text-xs font-semibold">Received (IST)</dt><dd>{formatLeadReceivedAt(lead.created_at) || "-"}</dd></div>
+                            <div><dt className="text-xs font-semibold">Last contact</dt><dd>{lead.last_contacted_at ? new Date(lead.last_contacted_at).toLocaleString() : "Not logged"}</dd></div>
+                          </dl>
+                          {userRole === "admin" && <label className="block text-sm font-semibold">Assigned to<select value={lead.assigned_to || ""} onChange={e => updateLead(lead.id, { assigned_to: e.target.value || null })} className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 px-2 text-base"><option value="">Unassigned</option>{salesTeam.map(person => <option key={person} value={person}>{person}</option>)}</select></label>}
+                          <div>
+                            <h4 className="mb-2 text-sm font-semibold">Sales notes</h4>
+                            {lead.notes && <div className="mb-2 max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{lead.notes}</div>}
+                            <textarea aria-label="Add sales note" value={draft} onChange={e => { setNoteDrafts(current => ({...current, [lead.id]: e.target.value})); setNoteSaveState(current => ({...current, [lead.id]: "idle"})); }} placeholder="Add a new sales note" rows={3} className="w-full rounded-lg border border-slate-300 p-3 text-base" />
+                            <div className="mt-2 flex items-center gap-3"><button type="button" disabled={saveState === "saving" || !draft.trim()} onClick={() => saveNote(lead)} className="min-h-11 rounded-lg bg-[#0B1633] px-4 text-sm font-semibold text-white disabled:opacity-45">{saveState === "saving" ? "Saving…" : "Save note"}</button><span role="status" className={`text-sm ${saveState === "error" ? "text-red-700" : "text-green-700"}`}>{saveState === "saved" ? "Saved" : saveState === "error" ? "Save failed" : ""}</span></div>
+                          </div>
+                          <div><h4 className="mb-2 text-sm font-semibold">WhatsApp templates</h4><div className="flex flex-wrap gap-2">{whatsappTemplates.map(template => <a key={template.label} href={buildWhatsappUrl(lead.phone, template.text)} target="_blank" rel="noreferrer" onClick={() => handleContactClick(lead.id, "WhatsApp")} className="flex min-h-11 items-center rounded-lg border border-green-200 bg-green-50 px-3 text-sm font-semibold text-green-800">{template.label}</a>)}</div></div>
+                          <button type="button" aria-expanded={openTimeline === lead.id} onClick={() => { setActivities(null); setTimelineError(""); setOpenTimeline(openTimeline === lead.id ? null : lead.id); }} className="min-h-11 w-full rounded-lg border border-slate-300 text-sm font-semibold">{openTimeline === lead.id ? "Hide activity" : "View activity"}</button>
+                          {openTimeline === lead.id && <div className="space-y-3 rounded-lg bg-slate-50 p-3 text-sm">{timelineError ? <p role="alert" className="text-red-700">{timelineError}</p> : activities === null ? <p>Loading activity…</p> : activities.length === 0 ? <p>No activity yet.</p> : activities.map(activity => <div key={activity.id}><p className="break-words font-medium">{activity.activity}</p><p className="text-xs text-slate-500">{new Date(activity.created_at).toLocaleString()}</p></div>)}</div>}
+                        </div>
+                      </details>
+                    </article>
+                  );
+                })}
+                {filteredLeads.length === 0 && <p className="p-8 text-center text-sm text-slate-500 sm:col-span-2">No leads available.</p>}
+              </div>
+              <div className="hidden max-h-[72vh] w-full overflow-auto xl:block">
               <table className="w-full min-w-[1800px]">
                 <thead className="sticky top-0 z-20 bg-slate-100">
                   <tr>
@@ -675,14 +749,15 @@ export default function AdminClient({ shareProjects }: { shareProjects: SharePro
 
               {filteredLeads.length === 0 && <div className="p-10 text-center text-slate-500">No leads available.</div>}
             </div>
+            </>
           )}
           {!loading && filteredLeads.length > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t p-4 text-sm">
               <span>Showing {currentPage * PAGE_SIZE + 1}–{Math.min((currentPage + 1) * PAGE_SIZE, filteredLeads.length)} of {filteredLeads.length} leads</span>
               <div className="flex items-center gap-3">
-                <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="rounded-lg border px-3 py-2 disabled:opacity-40">Previous</button>
+                <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="min-h-11 rounded-lg border px-3 py-2 disabled:opacity-40">Previous</button>
                 <span>Page {currentPage + 1} of {pageCount}</span>
-                <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)} className="rounded-lg border px-3 py-2 disabled:opacity-40">Next</button>
+                <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)} className="min-h-11 rounded-lg border px-3 py-2 disabled:opacity-40">Next</button>
               </div>
             </div>
           )}
@@ -694,9 +769,9 @@ export default function AdminClient({ shareProjects }: { shareProjects: SharePro
 
 function Card({ title, value }: { title: string; value: number }) {
   return (
-    <div className="rounded-3xl bg-white p-5 shadow">
-      <p className="text-sm text-slate-500">{title}</p>
-      <h3 className="mt-2 text-3xl font-bold text-slate-900">{value}</h3>
+    <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm xl:rounded-3xl xl:p-5">
+      <p className="text-xs font-medium text-slate-600 sm:text-sm">{title}</p>
+      <h3 className="mt-1 text-2xl font-bold tabular-nums text-slate-900 xl:mt-2 xl:text-3xl">{value}</h3>
     </div>
   );
 }
