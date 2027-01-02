@@ -245,6 +245,17 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/crm-admin-sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
+      {
+        source: "/crm-app/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         source: "/manifest.webmanifest",
         headers: [
           {
